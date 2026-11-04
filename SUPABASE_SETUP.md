@@ -274,7 +274,7 @@ Architecture and access:
 Current live setup:
 - Migration `20261104000006_add_privacy_safe_storefront_analytics.sql` created the RLS-protected event table and admin aggregate RPC.
 - Migration `20261104000007_add_monthly_analytics_aggregation.sql` added monthly aggregation.
-- Edge Function `track-site-event` is ACTIVE (version 1).
+- Edge Function `track-site-event` is ACTIVE (version 2). Production events are accepted only from `outfitfever.store` and `www.outfitfever.store`; localhost and Cloudflare Pages previews are intentionally acknowledged but not stored.
 - Test page-view, product-view and Amazon-click events successfully wrote to Supabase; the test session was deleted afterwards, leaving no test counts in the live dashboard.
 - The same simulated admin session successfully read a 30-day report. Anonymous execute/read/insert privileges are denied.
 
@@ -298,8 +298,8 @@ New database migrations:
 - `20261104000006_add_privacy_safe_storefront_analytics.sql`
 - `20261104000007_add_monthly_analytics_aggregation.sql`
 
-The Edge Function is deployed and active as `track-site-event` version 1. No new client secret is required; it uses the existing public Supabase key and server-side Edge Function credentials.
+The Edge Function is deployed and active as `track-site-event` version 2. It stores events only from the final custom domain (`outfitfever.store` / `www.outfitfever.store`); localhost and Cloudflare Pages preview traffic returns `tracked:false` and does not pollute production counts. No new client secret is required; it uses the existing public Supabase key and server-side Edge Function credentials.
 
-Analytics begins when this release is deployed. No pre-deployment visitor history can be reconstructed. The session identifier is random and stored only in sessionStorage. No name, email, raw IP address or purchase detail is stored. The site's Privacy Policy describes this. Treat sessions as approximate counts; ad blockers or privacy tools may cause undercounting.
+Analytics begins when this release is deployed to the final custom domain. Localhost and Pages preview visits are excluded. No pre-deployment visitor history can be reconstructed. The session identifier is random and stored only in sessionStorage. No name, email, raw IP address or purchase detail is stored. The site's Privacy Policy describes this. Treat sessions as approximate counts; ad blockers or privacy tools may cause undercounting.
 
 The website tracks its own product views and outbound clicks. Actual Amazon-reported clicks, orders, shipped items, conversion and commission remain in Amazon Associates Central. Outbound website clicks must not be presented as Amazon orders or earnings.

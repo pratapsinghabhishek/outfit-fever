@@ -38,12 +38,12 @@ Working copy: outfit-fever-production-work
 - [x] Storage bucket is public-read with 5 MB max and JPEG/PNG/WebP/AVIF allow-list; admin write policies exist.
 - [x] Contact table has no public INSERT policy; contact rate-limit table and limiter RPC are unavailable to browser roles.
 - [x] Supabase Edge Function submit-contact is ACTIVE (version 2). It fails closed until Turnstile keys are configured.
-- [x] Supabase Edge Function track-site-event is ACTIVE (version 1).
+- [x] Supabase Edge Function track-site-event is ACTIVE (version 2); localhost and Pages previews are intentionally excluded.
 - [x] Analytics table: anonymous roles cannot SELECT/INSERT; anonymous cannot execute get_site_analytics_summary.
 - [x] Verified admin report RPC returns totals, daily/monthly trend and top-product data.
 - [x] Verified non-admin authenticated report RPC call is rejected with 42501 Administrator access required.
 - [x] Test page_view, product_view and amazon_click events were accepted by the Edge Function and appeared in admin summary; the test session was deleted afterwards.
-- [x] No test analytics events remain in the production database.
+- [x] No test analytics events remain in the production database; local and Pages preview traffic is excluded from production reporting.
 - [x] Security advisor only warns about leaked-password screening disabled on Free plan; use strong unique passwords and MFA where practical.
 - [x] Performance advisor shows expected unused-index INFO notices on this newly created database.
 

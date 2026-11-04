@@ -19,6 +19,13 @@ function allowedOrigin(origin: string): boolean {
   }
 }
 
+function isProductionOrigin(origin: string): boolean {
+  try {
+    const u = new URL(origin);
+    const host = u.hostname.toLowerCase();
+    return u.protocol === "https:" && (host === "outfitfever.store" || host === "www.outfitfever.store");
+  } catch { return false; }
+}
 function json(body: Record<string, unknown>, status: number, origin: string): Response {
   return new Response(JSON.stringify(body), {
     status,
@@ -42,6 +49,8 @@ Deno.serve(async (req: Request) => {
     });
   }
   if (req.method !== "POST") return json({ success: false, error: "Method not allowed." }, 405, origin);
+  // Localhost and Cloudflare Pages preview traffic must never pollute production analytics.
+  if (!isProductionOrigin(origin)) return json({ success: true, tracked: false }, 200, origin);
 
   const length = Number(req.headers.get("content-length") ?? "0");
   if (length > 4_000) return json({ success: false, error: "Request too large." }, 413, origin);
