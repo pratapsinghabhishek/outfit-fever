@@ -45,7 +45,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap">
           <span className="w-1.5 h-1.5 rounded-full bg-[#F36A2E] animate-pulse"></span>
           <span className="hidden sm:inline font-medium text-xs tracking-widest text-[#E8DFD1]">
-            Curated Fashion Discovery & Amazon Affiliates
+            Curated Fashion Discovery & Amazon Picks
           </span>
           <span className="sm:hidden font-semibold text-[10px] tracking-wider text-[#E8DFD1]">
             OUTFIT FEVER • AMAZON PICKS

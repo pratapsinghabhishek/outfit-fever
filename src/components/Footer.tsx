@@ -30,7 +30,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="pt-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-neutral-800 text-[11px] text-[#F36A2E] font-medium border border-neutral-700">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#F36A2E]"></span>
-                Curated Affiliate Platform
+                Curated Fashion Platform
               </span>
             </div>
             <div className="pt-4 space-y-2">
