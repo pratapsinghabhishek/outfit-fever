@@ -1,5 +1,5 @@
 import { Collection, Marketplace, OutfitComponent, ProductOutfit, ProductStatus, ContactMessage } from '../types';
-import { supabase, isSupabaseConfigured } from './supabase';
+import { supabase, isSupabaseConfigured, SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase';
 import { validateAmazonUrl } from './amazon';
 
 const MARKETPLACE_PREF_KEY = 'outfit_fever_selected_marketplace';
@@ -544,37 +544,23 @@ export async function deleteCollection(
  * Submit contact message to Supabase
  */
 export async function submitContactMessage(messageData: {
-  name: string;
-  email: string;
-  subject?: string;
-  message: string;
+  name: string; email: string; subject?: string; message: string;
+  turnstileToken: string; hp_company?: string;
 }): Promise<{ success: boolean; error?: string }> {
-  if (!isSupabaseConfigured || !supabase) {
-    return {
-      success: false,
-      error: 'Message submission is unavailable because database configuration is pending.',
-    };
-  }
-
+  if (!isSupabaseConfigured || !supabase) return { success: false, error: 'Contact service is unavailable.' };
+  if (!messageData.turnstileToken) return { success: false, error: 'Please complete the anti-spam verification.' };
   try {
-    const { error } = await supabase.from('contact_messages').insert([
-      {
-        name: messageData.name.trim(),
-        email: messageData.email.trim(),
-        subject: messageData.subject?.trim() || null,
-        message: messageData.message.trim(),
-        status: 'new',
-      },
-    ]);
-
-    if (error) {
-      return { success: false, error: error.message };
-    }
-
-    return { success: true };
-  } catch (err: any) {
-    return { success: false, error: err.message || 'Failed to send message.' };
-  }
+    const { data: sessionData } = await supabase.auth.getSession();
+    const accessToken = sessionData.session?.access_token || SUPABASE_ANON_KEY;
+    const response = await fetch(SUPABASE_URL + '/functions/v1/submit-contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + accessToken },
+      body: JSON.stringify({ name:messageData.name.trim(), email:messageData.email.trim(), subject:messageData.subject?.trim() || 'Editorial Inquiry', message:messageData.message.trim(), turnstileToken:messageData.turnstileToken, hp_company:messageData.hp_company || '' }),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) return { success:false, error:result.error || 'We could not send your message right now.' };
+    return { success:true };
+  } catch { return { success:false, error:'We could not send your message right now.' }; }
 }
 
 /**

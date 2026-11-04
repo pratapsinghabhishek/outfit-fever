@@ -175,7 +175,7 @@ export const Footer: React.FC<FooterProps> = ({
         {/* Amazon Associates Compliance Full Notice Box */}
         <div className="pt-8 text-neutral-400 text-[11px] leading-relaxed space-y-2.5 font-sans">
           <p className="font-semibold text-white tracking-wide">
-            As an Amazon Associate I earn from qualifying purchases.
+            Some product links may be affiliate links. When an approved, tagged link leads to a qualifying purchase, the site owner may earn a commission at no additional cost to the visitor.
           </p>
           <p>
             OUTFIT FEVER is an independent fashion discovery website. Some links may be affiliate links. When a visitor clicks a tagged link and makes a qualifying purchase, the site may earn a commission at no additional cost to the customer. Amazon handles product pricing, availability, checkout, delivery, returns, and customer support.

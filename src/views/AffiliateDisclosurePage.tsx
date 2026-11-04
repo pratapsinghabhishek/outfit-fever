@@ -32,10 +32,10 @@ export const AffiliateDisclosurePage: React.FC<AffiliateDisclosurePageProps> = (
       <div className="p-6 bg-white border-l-4 border-[#F36A2E] shadow-sm space-y-3">
         <h2 className="font-serif text-lg font-bold text-[#171717] flex items-center gap-2">
           <ShieldCheck className="w-5 h-5 text-[#F36A2E]" />
-          <span>Amazon Associates Program Statement</span>
+          <span>Affiliate Link Disclosure</span>
         </h2>
         <p className="text-base text-[#171717] font-semibold leading-relaxed font-sans">
-          As an Amazon Associate I earn from qualifying purchases.
+          Some product links may be affiliate links. A commission is earned only when an eligible, approved tracking link leads to a qualifying purchase.
         </p>
         <p className="text-sm text-[#2C261E] font-normal leading-relaxed font-sans">
           Some links on this site may be affiliate links. If a visitor clicks a tagged link and makes a qualifying purchase, the site owner may earn a commission at no additional cost to the visitor. The site owner must be approved by the applicable Amazon Associates programme before publishing tagged links for that marketplace.

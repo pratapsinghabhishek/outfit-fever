@@ -8,7 +8,7 @@ collections, contact messages and product-image storage.
 
 - A Cloudflare account.
 - The OUTFIT FEVER source repository pushed to a private GitHub repository.
-- A Supabase project with the schema and both new migrations applied.
+- A Supabase project with the full current schema and hardening migrations applied (see SUPABASE_SETUP.md).
 - The domain owner has access to the registrar account for outfitfever.store.
 
 ## 2. Connect the repository
@@ -39,10 +39,13 @@ Set these in both Production and Preview environments:
 | :--- | :--- |
 | VITE_SUPABASE_URL | The Supabase project URL |
 | VITE_SUPABASE_PUBLISHABLE_KEY | The Supabase publishable/anon key |
+| VITE_TURNSTILE_SITE_KEY | Cloudflare Turnstile public Site Key |
 
 Never put a Supabase service_role key, database password, or other server secret
 into a VITE_ variable or the browser bundle. The frontend uses the public key;
 database Row Level Security and admin membership policies protect data access.
+
+The Turnstile Secret Key and RATE_LIMIT_SALT belong only in Supabase Dashboard → Edge Functions → Secrets (not Cloudflare Pages). The Contact form remains disabled until those server secrets and the public Site Key are configured.
 
 ## 5. SPA routes and private admin
 
@@ -109,3 +112,15 @@ After the custom domain is live, add the website URL to both social profile bios
 - Pinterest bio: https://outfitfever.store/?utm_source=pinterest&utm_medium=social&utm_campaign=profile
 
 The website's social footer links open the social profiles; the profile bio links bring visitors back to the website. Analytics has not yet been connected, so campaign tags will only become measurable after a privacy-reviewed analytics tool is configured by the owner.
+
+## 8. Contact form Turnstile environment
+
+Add `VITE_TURNSTILE_SITE_KEY` to Cloudflare Pages Production and Preview variables.
+The public Site Key is safe to include in browser code. The matching Secret Key
+must be stored only in Supabase Dashboard → Edge Functions → Secrets as
+`TURNSTILE_SECRET_KEY`. Also add a separate random `RATE_LIMIT_SALT` secret.
+Never put either secret in a VITE_ variable, GitHub, or the browser bundle.
+
+The deployed `submit-contact` Edge Function validates the CAPTCHA server-side
+and applies a database-backed rate limit. It fails closed until the keys are set.
+See SUPABASE_SETUP.md for the full one-time configuration and hostname allow-list.

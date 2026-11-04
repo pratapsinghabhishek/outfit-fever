@@ -278,7 +278,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               Transparency & Affiliate Disclosure
             </p>
             <p className="leading-relaxed">
-              As an Amazon Associate, OUTFIT FEVER earns from qualifying purchases made via links on this page. All affiliate links are clearly marked with <span className="font-semibold text-[#171717]">(paid link)</span>. Prices, shipping options, and prime eligibility are authoritative on Amazon at checkout.
+              Some links may be affiliate links. When an approved tagged link is used and a qualifying purchase is made, the site owner may earn a commission at no extra cost. Any purchase is completed directly on Amazon.
             </p>
           </div>
         </div>

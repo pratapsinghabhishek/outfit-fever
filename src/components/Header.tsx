@@ -52,7 +52,7 @@ export const Header: React.FC<HeaderProps> = ({
           </span>
           <span className="hidden md:inline text-neutral-400">|</span>
           <span className="hidden md:inline text-[10px] text-neutral-300">
-            All Amazon links are paid affiliate links. No markup or cart.
+            Direct Amazon product links. No cart or on-site payments.
           </span>
         </div>
 

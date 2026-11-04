@@ -101,6 +101,27 @@ export type Database = {
         }
         Relationships: []
       }
+      contact_rate_limits: {
+        Row: {
+          attempts: number
+          ip_hash: string
+          updated_at: string
+          window_started_at: string
+        }
+        Insert: {
+          attempts?: number
+          ip_hash: string
+          updated_at?: string
+          window_started_at?: string
+        }
+        Update: {
+          attempts?: number
+          ip_hash?: string
+          updated_at?: string
+          window_started_at?: string
+        }
+        Relationships: []
+      }
       outfit_items: {
         Row: {
           affiliate_url_ca: string | null
@@ -227,6 +248,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      consume_contact_rate_limit: {
+        Args: { p_ip_hash: string }
+        Returns: {
+          allowed: boolean
+          remaining: number
+        }[]
+      }
       is_admin: { Args: never; Returns: boolean }
       save_product_with_items: {
         Args: { p_items: Json; p_product: Json; p_product_id?: string }

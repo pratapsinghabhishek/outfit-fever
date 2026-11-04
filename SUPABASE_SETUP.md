@@ -158,3 +158,95 @@ The first admin user has **not** been created yet. Do not share the admin passwo
 - Security advisor currently reports zero findings.
 - Storage bucket is public-read, 5 MB maximum, and restricted to JPEG/PNG/WebP/AVIF. Admin upload/update/delete policies are installed.
 - Admin login, real admin CRUD, real image upload, and anti-spam controls still require final setup/testing.
+
+
+## 12. Contact form anti-spam protection
+
+The contact form has been changed to a fail-closed, server-side flow:
+
+- Public browser roles no longer have an INSERT policy on `contact_messages`.
+- The deployed Supabase Edge Function `submit-contact` is the only public submission endpoint.
+- The function validates allowed origins, request size, name/email/subject/message fields and a Cloudflare Turnstile token server-side.
+- A database-backed limit allows at most 5 accepted submission attempts per IP hash per rolling hour.
+- Rate-limit hashes are salted; raw IP addresses are not stored in the rate-limit table.
+- The browser cannot read or write `contact_rate_limits`, nor call the rate-limit RPC.
+- The function returns HTTP 503 and the contact form remains disabled until Turnstile secrets/site key are configured.
+
+### One-time Cloudflare Turnstile setup still required
+
+1. Create a free Cloudflare account, then open Turnstile in the Cloudflare dashboard and create a Managed widget named `OUTFIT FEVER Contact Form`.
+2. Add these hostnames to the widget: `localhost`, `127.0.0.1`, `outfitfever.store`, `www.outfitfever.store`. Add the final `*.pages.dev` preview hostname only if you plan to use it.
+3. Copy the **Site Key** into the frontend build environment as `VITE_TURNSTILE_SITE_KEY`. It is public and belongs in Cloudflare Pages' environment variables; for local testing, add it to the ignored local `.env.local`.
+4. In Supabase Dashboard → Edge Functions → Secrets, add:
+   - `TURNSTILE_SECRET_KEY` = the Turnstile **Secret Key** (server-only; never put it in VITE_ variables).
+   - `RATE_LIMIT_SALT` = a newly generated random secret of at least 32 bytes. Do not reuse a password.
+5. Save the secrets, then rebuild/redeploy the frontend with `VITE_TURNSTILE_SITE_KEY` set. The Edge Function reads Supabase's server-injected project credentials automatically.
+6. Test a valid Turnstile submission, an invalid/expired token, a missing token, an off-domain origin, and more than five submissions in one hour.
+
+Turnstile requires both a browser site key and server-side Siteverify validation; the secret must stay in Supabase Edge Function Secrets. The Edge Function is already deployed, but because the real widget keys are not configured yet, the live endpoint currently fails closed with HTTP 503. No public contact message can be inserted directly into the table.
+
+Cloudflare's Turnstile setup guide: https://developers.cloudflare.com/turnstile/get-started/
+Supabase Edge Function secrets guide: https://supabase.com/docs/guides/functions/secrets
+
+## 13. Amazon Associates readiness
+
+The storefront can accept products later from the Admin Dashboard, but commission tracking requires valid Amazon Associates Special Links with the correct account tag. A generic Amazon URL may send visitors to Amazon but does not by itself prove commission tracking.
+
+For Amazon.in, apply using the site owner's own public website and exact eligible social profile URLs. Amazon's current review guidance says the website must be owned by the applicant, publicly available and recently updated; approximately 10 original posts is its rule of thumb. Amazon reviews after at least three qualifying sales within the first 180 days; personal orders do not qualify.
+
+Before enabling commission claims:
+- Confirm the account is enrolled/approved for the relevant Amazon marketplace.
+- Confirm the tag in each link belongs to that Associates account.
+- Add the exact required site statement: `As an Amazon Associate I earn from qualifying purchases.`
+- Keep `(paid link)` conspicuous next to each affiliate CTA.
+- Do not imply all regional marketplaces are approved unless the owner has active programmes for them.
+
+Amazon.in application review: https://affiliate-program.amazon.in/help/node/topic/G8TW5AE9XL2VX9VM
+Amazon.in link requirements: https://affiliate-program.amazon.in/help/operating/linking
+Amazon.in disclosure requirements: https://affiliate-program.amazon.in/help/node/topic/GPXFHVYZMTGPUMPE
+
+
+## 12. Contact form anti-spam protection
+
+The contact form has been changed to a fail-closed, server-side flow:
+
+- Public browser roles no longer have an INSERT policy on `contact_messages`.
+- The deployed Supabase Edge Function `submit-contact` is the only public submission endpoint.
+- The function validates allowed origins, request size, name/email/subject/message fields and a Cloudflare Turnstile token server-side.
+- A database-backed limit allows at most 5 accepted submission attempts per IP hash per rolling hour.
+- Rate-limit hashes are salted; raw IP addresses are not stored in the rate-limit table.
+- The browser cannot read or write `contact_rate_limits`, nor call the rate-limit RPC.
+- The function returns HTTP 503 and the contact form remains disabled until Turnstile secrets/site key are configured.
+
+### One-time Cloudflare Turnstile setup still required
+
+1. Create a Cloudflare account, then open Turnstile in the Cloudflare dashboard and create a Managed widget named `OUTFIT FEVER Contact Form`.
+2. Add these hostnames to the widget: `localhost`, `127.0.0.1`, `outfitfever.store`, `www.outfitfever.store`. Add the final `*.pages.dev` preview hostname only if you plan to use it.
+3. Copy the **Site Key** into the frontend build environment as `VITE_TURNSTILE_SITE_KEY`. It is public and belongs in Cloudflare Pages environment variables; for local testing, add it to the ignored local `.env.local`.
+4. In Supabase Dashboard → Edge Functions → Secrets, add:
+   - `TURNSTILE_SECRET_KEY` = the Turnstile **Secret Key** (server-only; never put it in a VITE_ variable).
+   - `RATE_LIMIT_SALT` = a newly generated random secret of at least 32 bytes. Do not reuse a password.
+5. Save the secrets, then rebuild/redeploy the frontend with `VITE_TURNSTILE_SITE_KEY` set. The Edge Function reads Supabase's server-injected project credentials automatically.
+6. Test a valid Turnstile submission, an invalid/expired token, a missing token, an off-domain origin, and more than five submissions in one hour.
+
+Turnstile requires both a browser site key and server-side Siteverify validation; the secret must stay in Supabase Edge Function Secrets. The Edge Function is already deployed, but because the real widget keys are not configured yet, the live endpoint currently fails closed with HTTP 503. No public contact message can be inserted directly into the table.
+
+Cloudflare's Turnstile setup guide: https://developers.cloudflare.com/turnstile/get-started/
+Supabase Edge Function secrets guide: https://supabase.com/docs/guides/functions/secrets
+
+## 13. Amazon Associates readiness
+
+The storefront can accept products later from the Admin Dashboard, but commission tracking requires valid Amazon Associates Special Links with the correct account tag. A generic Amazon URL may send visitors to Amazon but does not by itself prove commission tracking.
+
+For Amazon.in, apply using the site owner's own public website and exact eligible social profile URLs. Amazon's current review guidance says the website must be owned by the applicant, publicly available and recently updated; approximately 10 original posts is its rule of thumb. Amazon reviews after at least three qualifying sales within the first 180 days; personal orders do not qualify.
+
+Before enabling commission claims:
+- Confirm the account is enrolled/approved for the relevant Amazon marketplace.
+- Confirm the tag in each link belongs to that Associates account.
+- Add the exact required site statement: `As an Amazon Associate I earn from qualifying purchases.`
+- Keep `(paid link)` conspicuous next to each affiliate CTA.
+- Do not imply all regional marketplaces are approved unless the owner has active programmes for them.
+
+Amazon.in application review: https://affiliate-program.amazon.in/help/node/topic/G8TW5AE9XL2VX9VM
+Amazon.in link requirements: https://affiliate-program.amazon.in/help/operating/linking
+Amazon.in disclosure requirements: https://affiliate-program.amazon.in/help/node/topic/GPXFHVYZMTGPUMPE

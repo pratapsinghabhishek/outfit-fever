@@ -1,6 +1,16 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { submitContactMessage } from '../utils/storage';
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (container: HTMLElement, options: { sitekey: string; action: string; theme?: 'light' | 'dark' | 'auto'; callback: (token: string) => void; 'expired-callback'?: () => void; 'error-callback'?: () => void; }) => string;
+      reset: (widgetId?: string) => void;
+      remove: (widgetId?: string) => void;
+    };
+  }
+}
 
 interface ContactPageProps {
   onBack: () => void;
@@ -10,6 +20,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onBack }) => {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [captchaToken, setCaptchaToken] = useState('');
+  const [captchaError, setCaptchaError] = useState<string | null>(null);
+  const turnstileContainer = useRef<HTMLDivElement>(null);
+  const turnstileWidgetId = useRef<string | null>(null);
+  const turnstileSiteKey = (import.meta.env.VITE_TURNSTILE_SITE_KEY || '').trim();
 
   const [formData, setFormData] = useState({
     name: '',
@@ -20,9 +35,45 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onBack }) => {
     hp_company: '',
   });
 
+  useEffect(() => {
+    if (!turnstileSiteKey) return;
+    let cancelled = false;
+    let script: HTMLScriptElement | null = null;
+    const renderWidget = () => {
+      if (cancelled || !turnstileContainer.current || !window.turnstile || turnstileWidgetId.current) return;
+      try {
+        turnstileWidgetId.current = window.turnstile.render(turnstileContainer.current, {
+          sitekey: turnstileSiteKey, action: 'contact_submit', theme: 'light',
+          callback: (token) => { setCaptchaToken(token); setCaptchaError(null); },
+          'expired-callback': () => setCaptchaToken(''),
+          'error-callback': () => { setCaptchaToken(''); setCaptchaError('Anti-spam check could not load. Refresh and try again.'); },
+        });
+      } catch { setCaptchaError('Anti-spam check could not load. Refresh and try again.'); }
+    };
+    const onLoad = () => renderWidget();
+    const onError = () => setCaptchaError('Anti-spam check could not load. Refresh and try again.');
+    if (window.turnstile) renderWidget();
+    else {
+      script = document.querySelector<HTMLScriptElement>('#cloudflare-turnstile-script');
+      const shouldAppend = !script;
+      if (!script) {
+        script = document.createElement('script'); script.id = 'cloudflare-turnstile-script';
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true; script.defer = true;
+      }
+      script.addEventListener('load', onLoad); script.addEventListener('error', onError);
+      if (shouldAppend) document.head.appendChild(script);
+    }
+    return () => {
+      cancelled = true; script?.removeEventListener('load', onLoad); script?.removeEventListener('error', onError);
+      if (turnstileWidgetId.current && window.turnstile) window.turnstile.remove(turnstileWidgetId.current);
+      turnstileWidgetId.current = null;
+    };
+  }, [turnstileSiteKey]);
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
+    if (!turnstileSiteKey || !captchaToken) { setErrorMessage('Please complete the anti-spam verification before submitting.'); return; }
 
     // Bot detection via honeypot
     if (formData.hp_company.trim().length > 0) {
@@ -64,14 +115,22 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onBack }) => {
         email,
         subject: formData.subject,
         message,
+        turnstileToken: captchaToken,
+        hp_company: formData.hp_company,
       });
 
       if (result.success) {
         setSubmitted(true);
+        setCaptchaToken('');
+        if (turnstileWidgetId.current && window.turnstile) window.turnstile.reset(turnstileWidgetId.current);
       } else {
-        setErrorMessage('We could not send your message right now. Please try again shortly.');
+        setCaptchaToken('');
+        if (turnstileWidgetId.current && window.turnstile) window.turnstile.reset(turnstileWidgetId.current);
+        setErrorMessage(result.error || 'We could not send your message right now. Please try again shortly.');
       }
     } catch (err: any) {
+      setCaptchaToken('');
+      if (turnstileWidgetId.current && window.turnstile) window.turnstile.reset(turnstileWidgetId.current);
       setErrorMessage('We could not send your message right now. Please try again shortly.');
     } finally {
       setSubmitting(false);
@@ -210,9 +269,19 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onBack }) => {
             />
           </div>
 
+          {!turnstileSiteKey && (
+            <div className="p-3.5 bg-amber-50 border border-amber-200 text-xs text-amber-900 rounded" role="status">
+              Contact submissions are temporarily paused while anti-spam protection is being configured.
+            </div>
+          )}
+          {captchaError && <p className="text-xs text-red-700" role="alert">{captchaError}</p>}
+          {turnstileSiteKey && <div className="space-y-2">
+            <div ref={turnstileContainer} aria-label="Anti-spam verification" />
+            {!captchaToken && <p className="text-[10px] text-[#888073]">Complete the anti-spam check to send your message.</p>}
+          </div>}
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || !turnstileSiteKey || !captchaToken}
             className="w-full py-3.5 bg-[#171717] hover:bg-[#F36A2E] text-white text-xs uppercase tracking-[0.2em] font-bold transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {submitting ? (
