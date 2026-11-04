@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useCallback } from 'react';
 import {
   Collection,
   ContactMessage,
@@ -29,18 +29,18 @@ import { getAdminAuthState, logoutAdmin } from './utils/supabase';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 
-// Views
-import { HomePage } from './views/HomePage';
-import { MenPage } from './views/MenPage';
-import { WomenPage } from './views/WomenPage';
-import { CollectionsPage } from './views/CollectionsPage';
-import { ProductDetailPage } from './views/ProductDetailPage';
-import { AboutPage } from './views/AboutPage';
-import { ContactPage } from './views/ContactPage';
-import { AffiliateDisclosurePage } from './views/AffiliateDisclosurePage';
-import { LegalPages } from './views/LegalPages';
-import { AdminLoginPage } from './views/AdminLoginPage';
-import { AdminDashboard } from './views/AdminDashboard';
+// Route-split views keep the private dashboard out of the initial visitor bundle.
+const HomePage = lazy(() => import('./views/HomePage').then((m) => ({ default: m.HomePage })));
+const MenPage = lazy(() => import('./views/MenPage').then((m) => ({ default: m.MenPage })));
+const WomenPage = lazy(() => import('./views/WomenPage').then((m) => ({ default: m.WomenPage })));
+const CollectionsPage = lazy(() => import('./views/CollectionsPage').then((m) => ({ default: m.CollectionsPage })));
+const ProductDetailPage = lazy(() => import('./views/ProductDetailPage').then((m) => ({ default: m.ProductDetailPage })));
+const AboutPage = lazy(() => import('./views/AboutPage').then((m) => ({ default: m.AboutPage })));
+const ContactPage = lazy(() => import('./views/ContactPage').then((m) => ({ default: m.ContactPage })));
+const AffiliateDisclosurePage = lazy(() => import('./views/AffiliateDisclosurePage').then((m) => ({ default: m.AffiliateDisclosurePage })));
+const LegalPages = lazy(() => import('./views/LegalPages').then((m) => ({ default: m.LegalPages })));
+const AdminLoginPage = lazy(() => import('./views/AdminLoginPage').then((m) => ({ default: m.AdminLoginPage })));
+const AdminDashboard = lazy(() => import('./views/AdminDashboard').then((m) => ({ default: m.AdminDashboard })));
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState<string>(() => {
@@ -458,7 +458,9 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="flex-1">
-        {renderCurrentView()}
+        <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center bg-[#F6F1E8] text-[#6E675C] text-xs uppercase tracking-[0.2em]" role="status">Loading OUTFIT FEVER…</div>}>
+          {renderCurrentView()}
+        </Suspense>
       </main>
 
       {/* Hide public footer on dedicated admin dashboard */}

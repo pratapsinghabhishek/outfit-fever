@@ -277,7 +277,7 @@ export async function saveProduct(
   }));
   try {
     const { data: savedId, error } = await supabase.rpc('save_product_with_items', {
-      p_product_id: productData.id || null,
+      p_product_id: productData.id || undefined,
       p_product: payload,
       p_items: itemsPayload,
     });
@@ -377,7 +377,7 @@ export async function duplicateProduct(id: string): Promise<{
       affiliate_url_gb: item.affiliate_url_gb, affiliate_url_ca: item.affiliate_url_ca, sort_order: item.sort_order,
     }));
     const { data: duplicatedId, error: duplicateError } = await supabase.rpc('save_product_with_items', {
-      p_product_id: null, p_product: newProductPayload, p_items: clonedItems,
+      p_product: newProductPayload, p_items: clonedItems,
     });
     if (duplicateError) return { success: false, error: duplicateError.message };
     if (!duplicatedId) return { success: false, error: 'The database did not confirm the duplicate.' };
@@ -474,9 +474,15 @@ export async function saveCollection(
     return { success: false, error: 'Supabase is not configured.' };
   }
 
+  const collectionName = collection.name?.trim() || '';
+  const collectionSlug = collection.slug?.trim() || '';
+  if (!collectionName || !collectionSlug) {
+    return { success: false, error: 'Collection name and slug are required.' };
+  }
+
   const payload = {
-    name: collection.name?.trim(),
-    slug: collection.slug?.trim(),
+    name: collectionName,
+    slug: collectionSlug,
     description: collection.description?.trim() || null,
     audience: collection.audience || 'all',
     season: collection.season?.trim() || null,

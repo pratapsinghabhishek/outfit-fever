@@ -109,3 +109,52 @@ To verify:
 2. Navigate to `/admin/login`.
 3. Enter the email and password you created in Step 4.
 4. You will be authenticated against Supabase Auth, authorized via `public.admin_users`, and redirected to the **OUTFIT FEVER** Admin Dashboard (`/admin`).
+
+
+## 8. Current OUTFIT FEVER Supabase project
+
+The current project has already been created in the connected organization:
+
+- Project name: `outfit-fever`
+- Project ref: `stavjzwkgneprewiyppe`
+- Region: Mumbai (`ap-south-1`)
+- Plan quoted at creation: Free, $0/month
+- Project status at setup: `ACTIVE_HEALTHY`
+
+The initial schema and hardening migrations have already been applied to this project. Do not create a second project or blindly re-run the initial schema.
+
+Applied database migrations:
+1. `initial_outfit_fever_schema`
+2. `harden_admin_functions_and_rls_performance`
+3. `make_product_id_optional_for_rpc`
+
+The local working copy has a `.env.local` file configured with this project's URL and publishable key. It is excluded by `.gitignore` and must never be committed. The publishable key is intended for frontend use; never put a service-role key in the browser.
+
+## 9. Safe migration path for a different project
+
+For a brand-new separate project, apply `supabase/schema.sql` once; it includes the consolidated schema and later hardening definitions.
+
+For an existing database which already has the initial schema, take a backup and then apply the numbered migrations in order:
+- `20261104000000_atomic_product_save.sql` (if the product save RPC is not already present)
+- `20261104000001_contact_and_storage_hardening.sql`
+- `20261104000002_harden_admin_functions_and_rls_performance.sql`
+- `20261104000003_make_product_id_optional_for_rpc.sql`
+
+Do not apply both the consolidated schema and its later migrations to the same existing database without reviewing its current state.
+
+## 10. Public registration and first admin
+
+Public self-registration must remain disabled. The first admin must be created manually in Supabase Authentication → Users, then their Auth UUID must be inserted into `public.admin_users` using the SQL in Step 4B.
+
+The first admin user has **not** been created yet. Do not share the admin password or any secret in chat. Use the intended administrator's email address and set their password directly in Supabase.
+
+## 11. Current verification notes
+
+- All five public tables exist with RLS enabled.
+- Anonymous RLS test: published products visible; draft products and admin membership rows hidden.
+- Anonymous `is_admin()` returns false; anonymous execute permission for the product-write RPC is false.
+- A regular authenticated user without an admin membership sees no admin rows, `is_admin()` returns false, and the write RPC rejects the call with `42501 Administrator access required`.
+- Contact-message INSERT accepts valid data without returning private inbox rows; invalid short/bad-email data is rejected.
+- Security advisor currently reports zero findings.
+- Storage bucket is public-read, 5 MB maximum, and restricted to JPEG/PNG/WebP/AVIF. Admin upload/update/delete policies are installed.
+- Admin login, real admin CRUD, real image upload, and anti-spam controls still require final setup/testing.
