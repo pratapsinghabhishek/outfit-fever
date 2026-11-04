@@ -62,3 +62,10 @@ Working copy: outfit-fever-production-work
 ## Status
 
 The frontend is locally buildable and the live Supabase schema/RLS baseline is configured and tested. This is **not a public launch yet**: administrator provisioning, real admin CRUD/storage testing, anti-spam controls, Amazon approvals/tags, real catalogue, GitHub remote, Cloudflare deployment and the custom domain remain pending.
+
+
+## Additional bundle/performance verification
+
+- [x] Public views and Admin Dashboard are route-split with React lazy loading/Suspense. The final Vite build reports a 477.5 KB main JS chunk and a separate 47.9 KB Admin Dashboard chunk; no chunk-size warning remains.
+- [x] Connected Supabase preview was rendered in headless Chrome with the real project URL/publishable key; the public homepage renders without any setup/debug notice. There are no catalogue entries yet, by design.
+- [x] Local Git repository is clean after commits. `.env.local` is ignored and excluded from release packaging.
