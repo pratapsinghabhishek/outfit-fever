@@ -18,6 +18,7 @@ interface ProductDetailPageProps {
   outfit: ProductOutfit;
   selectedMarketplace: Marketplace;
   onSelectMarketplace: (m: Marketplace) => void;
+  onAmazonClick: (productSlug: string, marketplace: Marketplace) => void;
   onBack: () => void;
   onNavigateToCollection: (slug: string) => void;
 }
@@ -26,6 +27,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   outfit,
   selectedMarketplace,
   onSelectMarketplace,
+  onAmazonClick,
   onBack,
   onNavigateToCollection,
 }) => {
@@ -238,6 +240,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                         <div className="flex items-center flex-wrap gap-2">
                           <a
                             href={url}
+                            onClick={() => onAmazonClick(outfit.slug, selectedMarketplace)}
                             target={AFFILIATE_LINK_TARGET}
                             rel={AFFILIATE_LINK_REL}
                             className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#171717] hover:bg-[#F36A2E] text-white text-xs uppercase tracking-widest font-bold transition-all shadow-sm hover:shadow-md cursor-pointer rounded-none group"

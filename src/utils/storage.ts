@@ -621,3 +621,58 @@ export async function updateContactMessageStatus(
     return { success: false, error: err.message || 'Failed to update message status.' };
   }
 }
+
+export interface SiteAnalyticsDailyRow {
+  date: string;
+  visitors: number;
+  page_views: number;
+  product_views: number;
+  amazon_clicks: number;
+}
+
+export interface SiteAnalyticsMonthlyRow {
+  month: string;
+  visitors: number;
+  page_views: number;
+  product_views: number;
+  amazon_clicks: number;
+}
+
+export interface SiteAnalyticsProductRow {
+  product_id: string | null;
+  slug: string;
+  title: string;
+  views: number;
+  clicks: number;
+}
+
+export interface SiteAnalyticsSummary {
+  totals: {
+    visitors: number;
+    page_views: number;
+    product_views: number;
+    amazon_clicks: number;
+  };
+  daily: SiteAnalyticsDailyRow[];
+  monthly: SiteAnalyticsMonthlyRow[];
+  top_products: SiteAnalyticsProductRow[];
+}
+
+export async function fetchSiteAnalyticsSummary(
+  from: string,
+  to: string,
+): Promise<{ data: SiteAnalyticsSummary | null; error?: string }> {
+  if (!isSupabaseConfigured || !supabase) {
+    return { data: null, error: 'Analytics service is not configured.' };
+  }
+  try {
+    const { data, error } = await supabase.rpc('get_site_analytics_summary', {
+      p_from: from,
+      p_to: to,
+    });
+    if (error) return { data: null, error: error.message };
+    return { data: (data as unknown as SiteAnalyticsSummary) || null };
+  } catch (err: any) {
+    return { data: null, error: err.message || 'Could not load analytics.' };
+  }
+}

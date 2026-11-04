@@ -49,7 +49,12 @@ export const LegalPages: React.FC<LegalPageProps> = ({ type, onBack }) => {
               When you click on shoppable outbound links to Amazon marketplaces, Amazon may employ tracking cookies to record qualifying referral sales in accordance with the Amazon Associates Operating Agreement. Please review Amazon&apos;s Privacy Notice for complete details regarding how they process customer data.
             </p>
 
-            <h2 className="font-serif text-xl font-bold text-[#171717]">4. Contact & Editorial Inquiries</h2>
+            <h2 className="font-serif text-xl font-bold text-[#171717]">4. Anonymous Storefront Analytics</h2>
+            <p>
+              We collect limited first-party storefront activity counts such as public page views, product detail views and clicks on outbound Amazon links. A random session identifier is stored in sessionStorage for the current browser tab session so we can count approximate sessions; it is not linked to your name or email. We do not store raw IP addresses, names, email addresses or the products you purchase. Some browsers or privacy tools may block these events, so counts are estimates rather than a complete record of every visitor. Analytics records are accessible only to authorized administrators and are used to understand storefront performance.
+            </p>
+
+            <h2 className="font-serif text-xl font-bold text-[#171717]">5. Contact & Editorial Inquiries</h2>
             <p>
               If you submit our contact form, we collect your name, email address, inquiry subject and message. These details are stored in our Supabase contact inbox and are accessible to authorized site administrators so they can respond. We do not use contact submissions for advertising. Messages should be deleted when they are no longer needed for the inquiry or legitimate business records.
             </p>

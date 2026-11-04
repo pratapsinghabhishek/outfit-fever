@@ -13,6 +13,7 @@ import {
 import { validateAmazonUrl } from '../utils/amazon';
 import { slugify } from '../utils/slugify';
 import { uploadStorageImage } from '../utils/supabase';
+import { AnalyticsPanel } from './AnalyticsPanel';
 import {
   Plus,
   Search,
@@ -38,6 +39,7 @@ import {
   AlertCircle,
   Loader2,
   Image as ImageIcon,
+  Activity,
 } from 'lucide-react';
 
 interface AdminDashboardProps {
@@ -77,7 +79,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   onViewProduct,
   onBackToStore,
 }) => {
-  const [activeTab, setActiveTab] = useState<'products' | 'editor' | 'collections' | 'messages'>('products');
+  const [activeTab, setActiveTab] = useState<'products' | 'editor' | 'collections' | 'messages' | 'analytics'>('products');
   const [searchFilter, setSearchFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | ProductStatus>('all');
   const [audienceFilter, setAudienceFilter] = useState<'all' | Audience>('all');
@@ -206,6 +208,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       if (prod) {
         openEditProduct(prod);
       }
+    } else if (activeSubRoute === '/admin/analytics') {
+      setActiveTab('analytics');
     } else if (activeSubRoute === '/admin/collections') {
       setActiveTab('collections');
     } else if (activeSubRoute === '/admin/messages') {
@@ -558,6 +562,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </button>
 
             <button
+              onClick={() => { setActiveTab('analytics'); setActionNotice(null); }}
+              className={activeTab === 'analytics' ? 'px-4 py-2 text-xs uppercase tracking-wider font-bold cursor-pointer transition-colors flex items-center gap-1.5 bg-[#171717] text-white' : 'px-4 py-2 text-xs uppercase tracking-wider font-bold cursor-pointer transition-colors flex items-center gap-1.5 bg-white border border-[#DDD3C2] text-[#5C5549] hover:text-[#171717]'}
+            >
+              <Activity className="w-3.5 h-3.5" />
+              <span>Analytics</span>
+            </button>
+            <button
               onClick={openNewProductForm}
               className={`px-4 py-2 text-xs uppercase tracking-wider font-bold cursor-pointer transition-colors flex items-center gap-1.5 ${
                 activeTab === 'editor' && !editingProductId
@@ -602,6 +613,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </button>
           </div>
         </div>
+
+        {activeTab === 'analytics' && <AnalyticsPanel />}
 
         {/* TAB 1: PRODUCT CATALOG */}
         {activeTab === 'products' && (

@@ -250,3 +250,56 @@ Before enabling commission claims:
 Amazon.in application review: https://affiliate-program.amazon.in/help/node/topic/G8TW5AE9XL2VX9VM
 Amazon.in link requirements: https://affiliate-program.amazon.in/help/operating/linking
 Amazon.in disclosure requirements: https://affiliate-program.amazon.in/help/node/topic/GPXFHVYZMTGPUMPE
+
+
+## 14. Storefront analytics (admin-only)
+
+The storefront now records privacy-minimised first-party events:
+
+- `page_view`: public route opened.
+- `product_view`: a published product detail page opened.
+- `amazon_click`: visitor clicked a shoppable Amazon CTA, with marketplace code.
+
+Each browser tab session receives a random UUID in `sessionStorage`. The analytics event table stores only that random session UUID, event type, public route, product ID/slug/title snapshot, optional marketplace code and timestamp. It does not store visitor names, emails, raw IP addresses, referrers or purchase details. The Privacy Policy explains this collection.
+
+Architecture and access:
+- Public events are submitted to the deployed Supabase Edge Function `track-site-event` (verify_jwt=false, explicit origin allow-list, request schema validation and per-session event cap).
+- The Edge Function resolves the product slug against published products and inserts events using server credentials.
+- Public/anon roles cannot select or insert analytics rows.
+- Only verified admins can call `get_site_analytics_summary`; it returns aggregate counts, daily/monthly trends and top products.
+- Website analytics reports approximate browser sessions, not guaranteed unique people. Privacy tools or blocked requests may undercount activity.
+- Amazon orders, dispatched items and commission totals are NOT inferred from outbound clicks. These are available in the owner's Amazon Associates Central reporting dashboard. They are not automatically synchronized into OUTFIT FEVER.
+- Tracking history starts when the analytics release is deployed. Visits/clicks from before that date cannot be reconstructed.
+
+Current live setup:
+- Migration `20261104000006_add_privacy_safe_storefront_analytics.sql` created the RLS-protected event table and admin aggregate RPC.
+- Migration `20261104000007_add_monthly_analytics_aggregation.sql` added monthly aggregation.
+- Edge Function `track-site-event` is ACTIVE (version 1).
+- Test page-view, product-view and Amazon-click events successfully wrote to Supabase; the test session was deleted afterwards, leaving no test counts in the live dashboard.
+- The same simulated admin session successfully read a 30-day report. Anonymous execute/read/insert privileges are denied.
+
+No additional frontend environment secrets are needed for analytics; it uses the existing Supabase publishable key and server-side Edge Function credentials.
+
+
+## 15. Storefront analytics dashboard
+
+The private Admin Dashboard now has an **Analytics** tab:
+
+- Visitor sessions (anonymous per-tab sessions, not verified unique people)
+- Public page views
+- Product detail views
+- Amazon outbound CTA clicks
+- Today, last 7 days, last 30 days, this month, lifetime and custom date filters
+- Daily/monthly trends and top products by clicks
+
+The dashboard uses `get_site_analytics_summary` and can only be read by verified admins. Public visitor events are written by the `track-site-event` Edge Function. The function validates allowed origins, event names, session UUID, public route and published product slug, and caps each browser session at 240 events/hour.
+
+New database migrations:
+- `20261104000006_add_privacy_safe_storefront_analytics.sql`
+- `20261104000007_add_monthly_analytics_aggregation.sql`
+
+The Edge Function is deployed and active as `track-site-event` version 1. No new client secret is required; it uses the existing public Supabase key and server-side Edge Function credentials.
+
+Analytics begins when this release is deployed. No pre-deployment visitor history can be reconstructed. The session identifier is random and stored only in sessionStorage. No name, email, raw IP address or purchase detail is stored. The site's Privacy Policy describes this. Treat sessions as approximate counts; ad blockers or privacy tools may cause undercounting.
+
+The website tracks its own product views and outbound clicks. Actual Amazon-reported clicks, orders, shipped items, conversion and commission remain in Amazon Associates Central. Outbound website clicks must not be presented as Amazon orders or earnings.

@@ -243,6 +243,50 @@ export type Database = {
           },
         ]
       }
+      site_analytics_events: {
+        Row: {
+          created_at: string
+          event_type: string
+          id: number
+          marketplace: string | null
+          path: string
+          product_id: string | null
+          product_slug: string | null
+          product_title: string | null
+          session_id: string
+        }
+        Insert: {
+          created_at?: string
+          event_type: string
+          id?: never
+          marketplace?: string | null
+          path: string
+          product_id?: string | null
+          product_slug?: string | null
+          product_title?: string | null
+          session_id: string
+        }
+        Update: {
+          created_at?: string
+          event_type?: string
+          id?: never
+          marketplace?: string | null
+          path?: string
+          product_id?: string | null
+          product_slug?: string | null
+          product_title?: string | null
+          session_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "site_analytics_events_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -254,6 +298,10 @@ export type Database = {
           allowed: boolean
           remaining: number
         }[]
+      }
+      get_site_analytics_summary: {
+        Args: { p_from: string; p_to: string }
+        Returns: Json
       }
       is_admin: { Args: never; Returns: boolean }
       save_product_with_items: {

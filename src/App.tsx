@@ -24,6 +24,7 @@ import {
   updateContactMessageStatus,
 } from './utils/storage';
 import { getAdminAuthState, logoutAdmin } from './utils/supabase';
+import { trackSiteEvent } from './utils/analytics';
 
 // Components
 import { Header } from './components/Header';
@@ -84,6 +85,15 @@ export default function App() {
     robots.content = adminRoute ? 'noindex, nofollow' : 'index, follow';
     document.title = adminRoute ? 'Private Admin | OUTFIT FEVER' : 'OUTFIT FEVER — Curated Fashion Discovery';
   }, [currentPath]);
+  // Record public page and product views. Admin routes are excluded.
+  useEffect(() => {
+    if (currentPath.startsWith('/admin')) return;
+    const path = currentPath.split('?')[0].slice(0, 200) || '/';
+    trackSiteEvent('page_view', path);
+    const match = path.match(/^\/p\/([a-z0-9]+(?:-[a-z0-9]+)*)$/);
+    if (match) trackSiteEvent('product_view', path, match[1]);
+  }, [currentPath]);
+
   // Sync browser popstate (back/forward navigation)
   useEffect(() => {
     const handlePopState = () => {
@@ -288,6 +298,7 @@ export default function App() {
           outfit={outfit}
           selectedMarketplace={selectedMarketplace}
           onSelectMarketplace={handleSelectMarketplace}
+          onAmazonClick={(slug, market) => trackSiteEvent('amazon_click', currentPath, slug, market)}
           onBack={() => navigate('/')}
           onNavigateToCollection={(colSlug) => navigate(`/collections/${colSlug}`)}
         />
