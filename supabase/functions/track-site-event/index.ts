@@ -23,7 +23,7 @@ function isProductionOrigin(origin: string): boolean {
   try {
     const u = new URL(origin);
     const host = u.hostname.toLowerCase();
-    return u.protocol === "https:" && (host === "outfitfever.store" || host === "www.outfitfever.store");
+    return u.protocol === "https:" && (host === "outfit-fever.pages.dev" || host === "outfitfever.store" || host === "www.outfitfever.store");
   } catch { return false; }
 }
 function json(body: Record<string, unknown>, status: number, origin: string): Response {
