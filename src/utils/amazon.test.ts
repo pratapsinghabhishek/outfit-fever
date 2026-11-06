@@ -73,33 +73,33 @@ test('validateAmazonUrl catches marketplace mismatch when specified', () => {
   assert.match(mismatch2.error || '', /Domain matches GB marketplace/);
 });
 
-test('getComponentMarketplaceLink uses clearly labelled US fallback for UK and Canada only', () => {
+test('getComponentMarketplaceLink uses only the exact selected marketplace link', () => {
   const urls = {
+    IN: 'https://amazon.in/dp/12345',
     US: 'https://amazon.com/dp/12345',
     GB: 'https://amazon.co.uk/dp/12345',
+    CA: 'https://amazon.ca/dp/12345',
   };
 
-  const resIN = getComponentMarketplaceLink(urls, 'IN');
-  assert.equal(resIN.isAvailable, false);
-  assert.equal(resIN.url, null);
+  for (const market of ['IN', 'US', 'GB', 'CA'] as const) {
+    const result = getComponentMarketplaceLink(urls, market);
+    assert.equal(result.isAvailable, true);
+    assert.equal(result.url, urls[market]);
+    assert.equal(result.linkMarketplace, market);
+    assert.equal(result.isFallback, false);
+  }
+});
 
-  const resCA = getComponentMarketplaceLink(urls, 'CA');
-  assert.equal(resCA.isAvailable, true);
-  assert.equal(resCA.url, 'https://amazon.com/dp/12345');
-  assert.equal(resCA.linkMarketplace, 'US');
-  assert.equal(resCA.isFallback, true);
+test('getComponentMarketplaceLink never falls back to the US link for missing regional links', () => {
+  const urls = { US: 'https://amazon.com/dp/12345' };
 
-  const resGB = getComponentMarketplaceLink(urls, 'GB');
-  assert.equal(resGB.isAvailable, true);
-  assert.equal(resGB.url, 'https://amazon.com/dp/12345');
-  assert.equal(resGB.linkMarketplace, 'US');
-  assert.equal(resGB.isFallback, true);
-
-  const resUS = getComponentMarketplaceLink(urls, 'US');
-  assert.equal(resUS.isAvailable, true);
-  assert.equal(resUS.url, 'https://amazon.com/dp/12345');
-  assert.equal(resUS.linkMarketplace, 'US');
-  assert.equal(resUS.isFallback, false);
+  for (const market of ['IN', 'GB', 'CA'] as const) {
+    const result = getComponentMarketplaceLink(urls, market);
+    assert.equal(result.isAvailable, false);
+    assert.equal(result.url, null);
+    assert.equal(result.linkMarketplace, market);
+    assert.equal(result.isFallback, false);
+  }
 });
 
 test('AFFILIATE_LINK_REL enforces sponsored nofollow', () => {
