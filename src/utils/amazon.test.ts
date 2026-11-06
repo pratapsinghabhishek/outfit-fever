@@ -20,7 +20,7 @@ test('validateAmazonUrl accepts valid Amazon regional domains', () => {
   assert.equal(caRes.matchedMarketplace, 'CA');
 });
 
-test('validateAmazonUrl accepts India shortlinks but rejects generic amzn.to in regional fields', () => {
+test('validateAmazonUrl accepts India shortlinks including link.amazon but rejects generic shortlinks in other regional fields', () => {
   const shortToGeneric = validateAmazonUrl('https://amzn.to/3xyz789');
   assert.equal(shortToGeneric.isValid, true);
 
@@ -33,6 +33,11 @@ test('validateAmazonUrl accepts India shortlinks but rejects generic amzn.to in 
   assert.equal(shortIn.matchedMarketplace, 'IN');
 
   assert.equal(validateAmazonUrl('https://amzn.in/d/abc1234', 'US').isValid, false);
+
+  const linkAmazon = validateAmazonUrl('https://link.amazon/B0101CwmB', 'IN');
+  assert.equal(linkAmazon.isValid, true);
+  assert.equal(linkAmazon.matchedMarketplace, 'IN');
+  assert.equal(validateAmazonUrl('https://link.amazon/B0101CwmB', 'GB').isValid, false);
 });
 
 test('validateAmazonUrl rejects malicious lookalike and suffix subdomains', () => {
