@@ -98,20 +98,25 @@ export const AFFILIATE_LINK_TARGET = '_blank';
 
 /**
  * Resolves the affiliate link for a given component and selected marketplace.
- * STRICT: Does NOT fallback or redirect to another marketplace if unavailable!
+ * UK and Canada may use the US affiliate listing as an explicitly labelled fallback.
+ * India never falls back to another marketplace.
  */
 export function getComponentMarketplaceLink(
   urls: Partial<Record<Marketplace, string>>,
   marketplace: Marketplace
-): { url: string | null; isAvailable: boolean } {
+): { url: string | null; isAvailable: boolean; linkMarketplace: Marketplace; isFallback: boolean } {
   if (!urls) {
-    return { url: null, isAvailable: false };
+    return { url: null, isAvailable: false, linkMarketplace: marketplace, isFallback: false };
   }
 
   const rawUrl = urls[marketplace]?.trim();
   if (rawUrl && rawUrl.length > 0) {
-    return { url: rawUrl, isAvailable: true };
+    return { url: rawUrl, isAvailable: true, linkMarketplace: marketplace, isFallback: false };
   }
 
-  return { url: null, isAvailable: false };
+  if ((marketplace === 'GB' || marketplace === 'CA') && urls.US?.trim()) {
+    return { url: urls.US.trim(), isAvailable: true, linkMarketplace: 'US', isFallback: true };
+  }
+
+  return { url: null, isAvailable: false, linkMarketplace: marketplace, isFallback: false };
 }
