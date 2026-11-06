@@ -82,7 +82,7 @@ export function validateAmazonUrl(inputUrl: string, expectedMarketplace?: Market
     return {
       isValid: false,
       hostname,
-      error: 'Short links cannot be verified for this marketplace. Paste a link generated from the matching country's Associates account.',
+      error: 'Short links cannot be verified for this marketplace. Paste a link generated from the matching marketplace Associates account.',
     };
   }
 
