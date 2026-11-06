@@ -11,6 +11,7 @@ export const VALID_AMAZON_HOSTS = new Set([
   'www.amazon.ca',
   'amzn.to',
   'amzn.in',
+  'link.amazon',
 ]);
 
 export interface AmazonValidationResult {
@@ -57,13 +58,13 @@ export function validateAmazonUrl(inputUrl: string, expectedMarketplace?: Market
     return {
       isValid: false,
       hostname,
-      error: `Invalid domain: "${hostname}". Allowed domains: amazon.in, amazon.com, amazon.co.uk, amazon.ca, amzn.to, amzn.in.`,
+      error: `Invalid domain: "${hostname}". Allowed domains: amazon.in, amazon.com, amazon.co.uk, amazon.ca, amzn.to, amzn.in, link.amazon.`,
     };
   }
 
   // Detect which marketplace this domain corresponds to
   let matchedMarketplace: Marketplace | undefined;
-  if (hostname.endsWith('amazon.in') || hostname === 'amzn.in') {
+  if (hostname.endsWith('amazon.in') || hostname === 'amzn.in' || hostname === 'link.amazon') {
     matchedMarketplace = 'IN';
   } else if (hostname.endsWith('amazon.com')) {
     matchedMarketplace = 'US';
@@ -74,12 +75,14 @@ export function validateAmazonUrl(inputUrl: string, expectedMarketplace?: Market
   }
 
   // Generic amzn.to links hide their destination, so they cannot be safely assigned
-  // to a specific regional field. amzn.in is explicitly treated as India above.
-  if (hostname === 'amzn.to' && expectedMarketplace) {
+  // to a specific regional field. Amazon's link.amazon short links are accepted in the
+  // India field when generated from the Indian Associates account; the destination
+  // should still be checked to confirm it opens the intended Amazon.in product.
+  if ((hostname === 'amzn.to' || hostname === 'link.amazon') && expectedMarketplace && expectedMarketplace !== 'IN') {
     return {
       isValid: false,
       hostname,
-      error: 'Generic amzn.to links cannot be verified for a specific country. Paste the full regional Amazon URL instead.',
+      error: 'Short links cannot be verified for this marketplace. Paste a link generated from the matching country's Associates account.',
     };
   }
 
