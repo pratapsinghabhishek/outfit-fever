@@ -36,7 +36,7 @@ export const MARKETPLACES: Record<Marketplace, MarketplaceConfig> = {
     code: 'GB',
     name: 'United Kingdom',
     shortName: 'UK',
-    flag: '🇬🇧',
+    flag: 'UK',
     currency: '£',
     currencyCode: 'GBP',
     domain: 'amazon.co.uk',
