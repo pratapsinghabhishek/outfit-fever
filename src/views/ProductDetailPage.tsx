@@ -308,9 +308,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                             <span className="font-semibold text-[#171717]">
                               No direct Amazon {currentMarket.shortName} link for this piece.
                             </span>{' '}
-                            {selectedMarketplace === 'GB' || selectedMarketplace === 'CA'
-                              ? 'A US Amazon listing is not available either. Try another outfit piece or marketplace.'
-                              : 'This piece does not currently have an affiliate listing for this store. Try another available marketplace.'}
+                            This piece does not currently have an affiliate listing for this store. Try another available marketplace.
                           </div>
                         </div>
                       )}
