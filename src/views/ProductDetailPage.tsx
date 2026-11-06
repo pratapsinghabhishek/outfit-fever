@@ -34,6 +34,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   const currentMarket = MARKETPLACES[selectedMarketplace] || MARKETPLACES.IN;
   const [copied, setCopied] = React.useState(false);
 
+  // Keep shared URLs origin-relative so the same product slug works on pages.dev and the custom domain.
   const getProductShareUrl = () => {
     if (typeof window === 'undefined') return '';
     // Use the current origin so shared links automatically use the custom domain
