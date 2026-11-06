@@ -1221,6 +1221,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         <label className="block text-[11px] uppercase tracking-wider font-bold text-[#171717] mb-2">
                           Amazon Regional Affiliate URLs:
                         </label>
+                        <p className="text-[10px] text-[#6E675C] mb-2">
+                          Paste the matching product's affiliate link from each country's Associates account. Each marketplace uses its own link and tracking ID; missing regional links stay unavailable (no US fallback).
+                        </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           {(Object.keys(MARKETPLACES) as Marketplace[]).map((mKey) => {
                             const market = MARKETPLACES[mKey];
