@@ -64,8 +64,14 @@ export const Header: React.FC<HeaderProps> = ({
             aria-label="Select shopping marketplace"
             aria-expanded={marketDropdownOpen}
           >
-            <span className="text-sm">{activeMarket.flag}</span>
-            <span>{activeMarket.shortName}</span>
+            {selectedMarketplace === 'GB' ? (
+              <span className="text-sm font-semibold">UK</span>
+            ) : (
+              <>
+                <span className="text-sm">{activeMarket.flag}</span>
+                <span>{activeMarket.shortName}</span>
+              </>
+            )}
             <span className="text-[10px] text-[#F36A2E] font-mono">({activeMarket.domain})</span>
             <ChevronDown className="w-3 h-3 text-neutral-400" />
           </button>
