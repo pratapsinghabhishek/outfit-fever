@@ -34,13 +34,42 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   const currentMarket = MARKETPLACES[selectedMarketplace] || MARKETPLACES.IN;
   const [copied, setCopied] = React.useState(false);
 
-  const handleShare = () => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(window.location.href);
+  const getProductShareUrl = () => {
+    if (typeof window === 'undefined') return '';
+    // Use the current origin so shared links automatically use the custom domain
+    // after it is connected, without changing product slugs or stored data.
+    return new URL(`/p/${encodeURIComponent(outfit.slug)}`, window.location.origin).toString();
+  };
+
+  const handleCopyLink = async () => {
+    const shareUrl = getProductShareUrl();
+    if (!shareUrl) return;
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+      } else {
+        const input = document.createElement('textarea');
+        input.value = shareUrl;
+        input.setAttribute('readonly', '');
+        input.style.position = 'absolute';
+        input.style.left = '-9999px';
+        document.body.appendChild(input);
+        input.select();
+        const copiedSuccessfully = document.execCommand('copy');
+        document.body.removeChild(input);
+        if (!copiedSuccessfully) throw new Error('Clipboard copy failed');
+      }
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
     }
   };
+
+  const whatsappShareUrl = `https://wa.me/?text=${encodeURIComponent(
+    `${outfit.title} — ${getProductShareUrl()}`
+  )}`;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-in fade-in duration-200">
@@ -54,13 +83,24 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           <span>Back to Discovery</span>
         </button>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
+          <a
+            href={whatsappShareUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Share ${outfit.title} on WhatsApp`}
+            className="inline-flex items-center gap-1.5 text-xs text-[#5C5549] hover:text-[#171717] px-3 py-1.5 border border-[#DDD3C2] bg-white rounded transition-colors"
+          >
+            <Share2 className="w-3.5 h-3.5" />
+            <span className="text-[11px] uppercase tracking-wider">WhatsApp</span>
+          </a>
           <button
-            onClick={handleShare}
+            type="button"
+            onClick={handleCopyLink}
             className="inline-flex items-center gap-1.5 text-xs text-[#5C5549] hover:text-[#171717] px-3 py-1.5 border border-[#DDD3C2] bg-white rounded cursor-pointer transition-colors"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5" />}
-            <span className="text-[11px] uppercase tracking-wider">{copied ? 'Link Copied' : 'Share Look'}</span>
+            <span className="text-[11px] uppercase tracking-wider">{copied ? 'Link Copied' : 'Copy Link'}</span>
           </button>
         </div>
       </div>
