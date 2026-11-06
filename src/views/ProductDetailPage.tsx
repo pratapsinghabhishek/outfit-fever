@@ -233,7 +233,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
             <div className="space-y-4">
               {outfit.components.map((component, index) => {
-                const { url, isAvailable } = getComponentMarketplaceLink(
+                const { url, isAvailable, linkMarketplace, isFallback } = getComponentMarketplaceLink(
                   component.affiliateUrls,
                   selectedMarketplace
                 );
@@ -281,12 +281,12 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                         <div className="flex items-center flex-wrap gap-2">
                           <a
                             href={url}
-                            onClick={() => onAmazonClick(outfit.slug, selectedMarketplace)}
+                            onClick={() => onAmazonClick(outfit.slug, linkMarketplace)}
                             target={AFFILIATE_LINK_TARGET}
                             rel={AFFILIATE_LINK_REL}
                             className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#171717] hover:bg-[#F36A2E] text-white text-xs uppercase tracking-widest font-bold transition-all shadow-sm hover:shadow-md cursor-pointer rounded-none group"
                           >
-                            <span>Shop on {currentMarket.domain}</span>
+                            <span>Shop on {isFallback ? 'Amazon US' : currentMarket.domain}</span>
                             <span className="text-[#F36A2E] group-hover:text-white font-normal lowercase tracking-normal text-[11px]">
                               (paid link)
                             </span>
@@ -294,7 +294,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                           </a>
 
                           <span className="text-[10px] text-[#807769] uppercase tracking-wider font-medium">
-                            Opens Amazon product page
+                            {isFallback ? 'Opens the US Amazon listing; price, stock and international delivery are set by Amazon' : 'Opens Amazon product page'}
                           </span>
                         </div>
                       ) : (
@@ -302,10 +302,11 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                           <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                           <div>
                             <span className="font-semibold text-[#171717]">
-                              Not available for Amazon {currentMarket.name}.
+                              No direct Amazon {currentMarket.shortName} link for this piece.
                             </span>{' '}
-                            This specific piece does not currently have an affiliate listing for {currentMarket.domain}.
-                            Switch your country selector at the top to view options for USA, UK, or Canada.
+                            {selectedMarketplace === 'GB' || selectedMarketplace === 'CA'
+                              ? 'A US Amazon listing is not available either. Try another outfit piece or marketplace.'
+                              : 'This piece does not currently have an affiliate listing for this store. Try another available marketplace.'}
                           </div>
                         </div>
                       )}
