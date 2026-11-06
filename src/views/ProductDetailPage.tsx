@@ -212,7 +212,11 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                         : 'bg-neutral-800 text-neutral-300 hover:bg-neutral-700'
                     }`}
                   >
-                    <span>{m.flag}</span> <span className="text-[10px] uppercase font-mono">{m.code}</span>
+                    {mKey === 'GB' ? (
+                      <span className="text-[10px] uppercase font-mono">UK</span>
+                    ) : (
+                      <><span>{m.flag}</span> <span className="text-[10px] uppercase font-mono">{m.code}</span></>
+                    )}
                   </button>
                 );
               })}
