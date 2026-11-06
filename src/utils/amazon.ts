@@ -97,26 +97,23 @@ export const AFFILIATE_LINK_REL = 'sponsored nofollow noopener noreferrer';
 export const AFFILIATE_LINK_TARGET = '_blank';
 
 /**
- * Resolves the affiliate link for a given component and selected marketplace.
- * UK and Canada may use the US affiliate listing as an explicitly labelled fallback.
- * India never falls back to another marketplace.
+ * Returns only the affiliate URL entered for the visitor's selected marketplace.
+ * Each regional URL must be created from the matching Amazon Associates account.
+ * Never silently send a UK or Canada visitor to the US store.
  */
 export function getComponentMarketplaceLink(
   urls: Partial<Record<Marketplace, string>>,
   marketplace: Marketplace
 ): { url: string | null; isAvailable: boolean; linkMarketplace: Marketplace; isFallback: boolean } {
-  if (!urls) {
+  const rawUrl = urls?.[marketplace]?.trim();
+  if (!rawUrl) {
     return { url: null, isAvailable: false, linkMarketplace: marketplace, isFallback: false };
   }
 
-  const rawUrl = urls[marketplace]?.trim();
-  if (rawUrl && rawUrl.length > 0) {
-    return { url: rawUrl, isAvailable: true, linkMarketplace: marketplace, isFallback: false };
-  }
-
-  if ((marketplace === 'GB' || marketplace === 'CA') && urls.US?.trim()) {
-    return { url: urls.US.trim(), isAvailable: true, linkMarketplace: 'US', isFallback: true };
-  }
-
-  return { url: null, isAvailable: false, linkMarketplace: marketplace, isFallback: false };
+  return {
+    url: rawUrl,
+    isAvailable: true,
+    linkMarketplace: marketplace,
+    isFallback: false,
+  };
 }
