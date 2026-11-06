@@ -1,5 +1,6 @@
 import React from 'react';
 import { Marketplace, MARKETPLACES, ProductOutfit } from '../types';
+import { getComponentMarketplaceLink } from '../utils/amazon';
 import { EditorialPlaceholder } from './EditorialPlaceholder';
 import { ArrowUpRight, Layers, CheckCircle2, AlertCircle } from 'lucide-react';
 
@@ -18,7 +19,7 @@ export const OutfitCard: React.FC<OutfitCardProps> = ({
 
   // Check how many components have affiliate links for the selected marketplace
   const availableCount = outfit.components.filter(
-    (c) => c.affiliateUrls[selectedMarketplace]?.trim()
+    (c) => getComponentMarketplaceLink(c.affiliateUrls, selectedMarketplace).isAvailable
   ).length;
 
   const totalComponents = outfit.components.length;
