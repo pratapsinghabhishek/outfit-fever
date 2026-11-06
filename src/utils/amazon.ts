@@ -73,7 +73,16 @@ export function validateAmazonUrl(inputUrl: string, expectedMarketplace?: Market
     matchedMarketplace = 'CA';
   }
 
-  // If amzn.to was used, it can point to any country (common Amazon global shortlink)
+  // Generic amzn.to links hide their destination, so they cannot be safely assigned
+  // to a specific regional field. amzn.in is explicitly treated as India above.
+  if (hostname === 'amzn.to' && expectedMarketplace) {
+    return {
+      isValid: false,
+      hostname,
+      error: 'Generic amzn.to links cannot be verified for a specific country. Paste the full regional Amazon URL instead.',
+    };
+  }
+
   if (expectedMarketplace && matchedMarketplace && matchedMarketplace !== expectedMarketplace) {
     return {
       isValid: false,
