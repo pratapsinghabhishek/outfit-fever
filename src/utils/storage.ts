@@ -317,13 +317,14 @@ export async function toggleProductStatus(
   const nextStatus: ProductStatus = currentStatus === 'published' ? 'draft' : 'published';
   try {
     if (nextStatus === 'published') {
-      const { data: product, error: productError } = await supabase.from('products').select('title, category, description, cover_image_path').eq('id', id).single();
+      const { data: product, error: productError } = await supabase.from('products').select('title, category, description, cover_image_path, product_type').eq('id', id).single();
       if (productError || !product) return { success: false, error: productError?.message || 'Product not found.' };
       if (!product.title?.trim() || !product.category?.trim() || !product.description?.trim()) return { success: false, error: 'Add a title, category, and description before publishing.' };
       if (!product.cover_image_path) return { success: false, error: 'Upload a cover image before publishing.' };
       const { data: items, error: itemsError } = await supabase.from('outfit_items').select('name, affiliate_url_in, affiliate_url_us, affiliate_url_gb, affiliate_url_ca').eq('product_id', id);
       if (itemsError) return { success: false, error: itemsError.message };
-      const marketFields = [['IN', 'affiliate_url_in'], ['US', 'affiliate_url_us'], ['GB', 'affiliate_url_gb'], ['CA', 'affiliate_url_ca']] as const;
+      if (product.product_type === 'combo' && (items || []).length < 2) return { success: false, error: 'A Combo Outfit needs at least two shoppable pieces.' };
+      const marketFields = [['IN', 'affiliate_url_in'], ['US', 'affiliate_url_us']] as const;
       let hasValidAffiliateUrl = false;
       for (const item of items || []) {
         const urls = marketFields.map(([market, field]) => ({ market, url: item[field] })).filter((entry) => Boolean(entry.url?.trim()));
