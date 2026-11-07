@@ -7,7 +7,7 @@ import { ArrowRight, Sparkles, AlertCircle, Compass, Layers, ShieldCheck, Tag, R
 interface HomePageProps {
   products: ProductOutfit[];
   collections: Collection[];
-  selectedMarketplace: Marketplace;
+  selectedMarketplace: Marketplace;\n  isDiwali?: boolean;
   searchQuery: string;
   isConfigured: boolean;
   isLoading: boolean;
@@ -107,17 +107,19 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="lg:col-span-7 min-w-0 space-y-6 text-center lg:text-left">
               <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 px-3.5 py-1 bg-white/10 text-white rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.25em] font-semibold backdrop-blur-sm border border-white/10">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#F36A2E] animate-pulse"></span>
-                <span>Issue 01 • Curated Amazon Capsule Wardrobes</span>
+                <span>{isDiwali ? 'Diwali Special • The Festival of Light' : 'Issue 01 • Curated Amazon Capsule Wardrobes'}</span>
               </div>
 
               <h1 className="max-w-full break-words font-serif text-3xl sm:text-6xl md:text-7xl font-black tracking-tight uppercase leading-[0.98] sm:leading-[0.95] text-white">
-                SILHOUETTES <br />
-                <span className="text-[#F36A2E] font-serif italic lowercase font-normal">for the</span> <br />
-                DISCERNING EYE.
+                {isDiwali ? (
+                  <>THE FESTIVAL <br /><span className="text-[#F36A2E] font-serif italic lowercase font-normal">of light &amp; style</span><br />BEGINS HERE.</>
+                ) : (
+                  <>SILHOUETTES <br /><span className="text-[#F36A2E] font-serif italic lowercase font-normal">for the</span> <br />DISCERNING EYE.</>
+                )}
               </h1>
 
               <p className="max-w-xl text-sm sm:text-base text-neutral-300 font-sans leading-relaxed tracking-wide">
-                High-fashion editorial discovery without the boutique markup. Explore cohesive, runway-inspired outfits with direct links to the relevant Amazon marketplace when a piece is available in your region.
+                {isDiwali ? 'Celebrate the season of light with thoughtfully curated looks, warm festive details and direct links to the relevant Amazon marketplace when a piece is available in your region.' : 'High-fashion editorial discovery without the boutique markup. Explore cohesive, runway-inspired outfits with direct links to the relevant Amazon marketplace when a piece is available in your region.'}
               </p>
 
               <div className="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-4">
@@ -169,10 +171,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </div>
                   <div className="text-center space-y-1">
                     <h3 className="font-serif text-2xl font-bold uppercase tracking-wider text-white">
-                      Curated Runway Capsules
+                      {isDiwali ? 'The Diwali Edit' : 'Curated Runway Capsules'}
                     </h3>
                     <p className="text-xs text-neutral-400 max-w-xs mx-auto leading-relaxed">
-                      Considered outfit edits with direct links to regional Amazon storefronts where available.
+                      {isDiwali ? 'A little extra glow for your festive wardrobe. Discover considered looks for the celebrations.' : 'Considered outfit edits with direct links to regional Amazon storefronts where available.'}
                     </p>
                   </div>
                 </div>
