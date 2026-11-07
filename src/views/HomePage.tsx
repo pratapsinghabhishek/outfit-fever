@@ -53,7 +53,8 @@ export const HomePage: React.FC<HomePageProps> = ({
     return matchesSearch && matchesCategory;
   });
 
-  const featuredOutfits = publishedProducts.filter((p) => p.featured);
+  const featuredOutfits = publishedProducts.filter((p) => p.featured && p.productType !== 'combo');
+  const comboSets = publishedProducts.filter((p) => p.productType === 'combo');
 
   const categories = [
     { id: 'all', label: 'All Curations' },
@@ -142,7 +143,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <span>•</span>
                 <span>No Cart Markup</span>
                 <span>•</span>
-                <span>IN • US • UK • CA</span>
+                <span>INDIA • US + ONELINK</span>
               </div>
             </div>
 
@@ -267,6 +268,27 @@ export const HomePage: React.FC<HomePageProps> = ({
                 selectedMarketplace={selectedMarketplace}
                 onSelect={onSelectOutfit}
               />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Dedicated Combo Sets Showcase */}
+      {comboSets.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E5DDD0] pb-4">
+            <div>
+              <span className="text-[10px] tracking-[0.3em] uppercase text-[#F36A2E] font-bold">Styled Together</span>
+              <h2 className="font-serif text-2xl sm:text-3xl font-black text-[#171717] tracking-tight uppercase mt-1">Combo Sets</h2>
+              <p className="text-xs text-[#6B6356] mt-2">Complete looks with separately shoppable pieces.</p>
+            </div>
+            <button onClick={() => onNavigate('/combos')} className="text-xs uppercase tracking-widest font-bold text-[#171717] hover:text-[#F36A2E] flex items-center gap-1 cursor-pointer">
+              <span>Explore All Combo Sets</span><ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {comboSets.slice(0, 3).map((combo) => (
+              <OutfitCard key={combo.id} outfit={combo} selectedMarketplace={selectedMarketplace} onSelect={onSelectOutfit} />
             ))}
           </div>
         </section>
@@ -409,7 +431,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             Curated Taste. Direct Amazon Commerce.
           </h3>
           <p className="text-xs sm:text-sm text-[#5C5549] max-w-xl mx-auto leading-relaxed">
-            We eliminate hours of scrolling through endless product pages. Every outfit is styled as a complete ensemble with distinct links for India, USA, UK, and Canada so you can buy single pieces or complete head-to-toe aesthetics.
+            We eliminate hours of scrolling through endless product pages. Every look is styled as a complete ensemble. India uses its local Amazon link, while eligible international shoppers can be redirected through Amazon OneLink.
           </p>
           <div className="pt-2">
             <button
