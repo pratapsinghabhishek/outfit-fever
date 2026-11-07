@@ -15,7 +15,11 @@ import {
   fetchAllProductsAdmin,
   fetchActiveCollections,
   fetchContactMessagesAdmin,
-  fetchPublishedProducts,\n  fetchStorefrontThemeSettings,\n  saveStorefrontThemeSetting,\n  DEFAULT_THEME_SETTINGS,\n  StorefrontThemeSettings,
+  fetchPublishedProducts,
+  fetchStorefrontThemeSettings,
+  saveStorefrontThemeSetting,
+  DEFAULT_THEME_SETTINGS,
+  StorefrontThemeSettings,
   getSavedMarketplace,
   saveCollection,
   saveProduct,
@@ -82,10 +86,17 @@ export default function App() {
 
   // Visitor Preferences
   const [selectedMarketplace, setSelectedMarketplace] = useState<Marketplace>(getSavedMarketplace());
-  const [searchQuery, setSearchQuery] = useState('');\n  const [themeSettings, setThemeSettings] = useState<StorefrontThemeSettings>(DEFAULT_THEME_SETTINGS);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [themeSettings, setThemeSettings] = useState<StorefrontThemeSettings>(DEFAULT_THEME_SETTINGS);
   const seasonalTheme = getSeasonalTheme(selectedMarketplace, themeSettings);
 
-  useEffect(() => {\n    let cancelled = false;\n    fetchStorefrontThemeSettings().then((settings) => { if (!cancelled) setThemeSettings(settings); });\n    return () => { cancelled = true; };\n  }, []);\n\n  // Detect the visitor's country at Cloudflare's edge. India uses its own Associates
+  useEffect(() => {
+    let cancelled = false;
+    fetchStorefrontThemeSettings().then((settings) => { if (!cancelled) setThemeSettings(settings); });
+    return () => { cancelled = true; };
+  }, []);
+
+  // Detect the visitor's country at Cloudflare's edge. India uses its own Associates
   // link; all other regions use the US source link, where Amazon OneLink can localize
   // eligible destinations such as the UK and Canada.
   useEffect(() => {
