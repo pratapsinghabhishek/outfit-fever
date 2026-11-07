@@ -53,6 +53,9 @@ export const OutfitCard: React.FC<OutfitCardProps> = ({
           <span className="px-2 py-0.5 text-[9px] uppercase tracking-[0.2em] font-bold bg-[#171717] text-white rounded-none shadow-sm">
             {outfit.audience}
           </span>
+          {outfit.productType === 'combo' && (
+            <span className="px-2 py-0.5 text-[9px] uppercase tracking-[0.2em] font-bold bg-[#F36A2E] text-white rounded-none shadow-sm">Combo Set</span>
+          )}
           {outfit.featured && (
             <span className="px-2 py-0.5 text-[9px] uppercase tracking-[0.2em] font-bold bg-[#F36A2E] text-white rounded-none shadow-sm">
               Featured Edit
