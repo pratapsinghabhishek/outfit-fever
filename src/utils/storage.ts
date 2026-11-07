@@ -35,10 +35,11 @@ export function getSavedMarketplace(): Marketplace {
 /**
  * Save visitor's marketplace selection
  */
-export function saveSelectedMarketplace(marketplace: Marketplace): void {
+export function saveSelectedMarketplace(marketplace: Marketplace, manualSelection = true): void {
   if (typeof window === 'undefined') return;
   try {
     localStorage.setItem(MARKETPLACE_PREF_KEY, marketplace);
+    if (manualSelection) localStorage.setItem('outfit_fever_marketplace_manual', '1');
   } catch {
     // ignore
   }
