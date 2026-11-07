@@ -38,3 +38,63 @@
 .editorial-card {
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+/* Country-aware seasonal storefront skins: subtle, premium and fully reversible. */
+[data-season="diwali"] {
+  background-color: #F7F0E3 !important;
+}
+[data-season="diwali"] .seasonal-topbar {
+  background: #21180E;
+  border-bottom: 1px solid rgba(218, 173, 91, 0.55);
+}
+[data-season="diwali"] .seasonal-dot {
+  background: #E8B95F;
+  box-shadow: 0 0 10px rgba(232, 185, 95, 0.8);
+}
+[data-season="diwali"] .seasonal-hero {
+  background-color: #1D160E;
+  background-image:
+    radial-gradient(ellipse at 82% 18%, rgba(190, 132, 49, 0.30), transparent 42%),
+    radial-gradient(ellipse at 8% 92%, rgba(125, 70, 28, 0.24), transparent 38%),
+    linear-gradient(115deg, #17120D 0%, #2A1D11 52%, #17120D 100%);
+  border-bottom-color: rgba(218, 173, 91, 0.5);
+}
+[data-season="diwali"] .seasonal-hero h1 span {
+  color: #E8B95F !important;
+}
+[data-season="diwali"] .seasonal-hero button:first-of-type {
+  background-color: #B98232;
+}
+[data-season="diwali"] .seasonal-hero button:first-of-type:hover {
+  background-color: #F4E2BC;
+  color: #21180E;
+}
+[data-season="halloween"] {
+  background-color: #F2EEF7 !important;
+}
+[data-season="halloween"] .seasonal-topbar {
+  background: #191322;
+  border-bottom: 1px solid rgba(154, 111, 207, 0.55);
+}
+[data-season="halloween"] .seasonal-dot {
+  background: #F18A36;
+  box-shadow: 0 0 10px rgba(241, 138, 54, 0.75);
+}
+[data-season="halloween"] .seasonal-hero {
+  background-color: #17121F;
+  background-image:
+    radial-gradient(ellipse at 84% 18%, rgba(119, 75, 160, 0.34), transparent 42%),
+    radial-gradient(ellipse at 8% 92%, rgba(226, 105, 34, 0.20), transparent 38%),
+    linear-gradient(115deg, #17121F 0%, #251A32 52%, #17121F 100%);
+  border-bottom-color: rgba(154, 111, 207, 0.55);
+}
+[data-season="halloween"] .seasonal-hero h1 span {
+  color: #F18A36 !important;
+}
+[data-season="halloween"] .seasonal-hero button:first-of-type {
+  background-color: #E8752E;
+}
+[data-season="halloween"] .seasonal-hero button:first-of-type:hover {
+  background-color: #F2EAFB;
+  color: #21172C;
+}
