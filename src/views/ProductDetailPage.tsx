@@ -208,7 +208,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               </div>
               <div className="text-sm font-semibold flex items-center gap-2 mt-0.5">
                 <span>{currentMarket.flag}</span>
-                <span>{currentMarket.name} ({currentMarket.domain})</span>
+                <span>{selectedMarketplace === 'US' ? 'Amazon US source link + OneLink' : 'India (amazon.in)'}</span>
               </div>
             </div>
 
@@ -227,11 +227,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                         : 'bg-neutral-800 text-neutral-300 hover:bg-neutral-700'
                     }`}
                   >
-                    {mKey === 'GB' ? (
-                      <span className="text-[10px] uppercase font-mono">UK</span>
-                    ) : (
-                      <><span>{m.flag}</span> <span className="text-[10px] uppercase font-mono">{m.code}</span></>
-                    )}
+                    <><span>{m.flag}</span> <span className="text-[10px] uppercase font-mono">{m.code}</span></>
                   </button>
                 );
               })}
