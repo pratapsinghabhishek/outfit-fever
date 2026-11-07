@@ -80,6 +80,14 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button
+                  onClick={() => onNavigate('/combos')}
+                  className="hover:text-[#F36A2E] transition-colors cursor-pointer"
+                >
+                  Combo Sets
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={() => onNavigate('/')}
                   className="hover:text-[#F36A2E] transition-colors cursor-pointer"
                 >
