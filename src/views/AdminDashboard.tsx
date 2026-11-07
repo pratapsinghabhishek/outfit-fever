@@ -734,7 +734,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                 /p/{prod.slug}
                               </div>
                               <div className="text-[10px] text-[#5C5549] mt-0.5">
-                                {prod.components.length} shoppable pieces
+                                {prod.productType === 'combo' ? 'Combo set • ' : ''}{prod.components.length} shoppable pieces
                               </div>
                             </div>
                           </td>
@@ -887,7 +887,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   {editingProductId ? 'Edit Product' : 'Create New Product'}
                 </span>
                 <h2 className="font-serif text-2xl font-bold text-[#171717]">
-                  {editingProductId ? `Edit: ${formData.title}` : 'New Curated Outfit'}
+                  {editingProductId ? `Edit: ${formData.title}` : formData.productType === 'combo' ? 'New Combo Set' : 'New Curated Outfit'}
                 </h2>
               </div>
 
@@ -976,9 +976,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     onChange={(e) => setFormData({ ...formData, productType: e.target.value as any })}
                     className="w-full px-3.5 py-2.5 text-xs border border-[#DDD3C2] bg-white rounded-none focus:outline-none text-[#171717]"
                   >
-                    <option value="outfit">Curated Outfit (Multi-Piece)</option>
+                    <option value="outfit">Single Outfit / Look</option>
                     <option value="single_item">Single Fashion Item</option>
-                    <option value="combo">Combo Outfit (Multiple Styled Pieces)</option>
+                    <option value="combo">Combo Outfit (2+ Shoppable Pieces)</option>
                   </select>
                 </div>
 
