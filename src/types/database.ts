@@ -187,6 +187,7 @@ export type Database = {
           category: string | null
           collection_id: string | null
           cover_image_path: string | null
+          gallery_image_paths: string[]
           created_at: string
           description: string | null
           editorial_notes: string | null
