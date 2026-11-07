@@ -33,6 +33,7 @@ import { trackSiteEvent } from './utils/analytics';
 // Components
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { SeasonalExperience } from './components/SeasonalExperience';
 
 // Route-split views keep the private dashboard out of the initial visitor bundle.
 const HomePage = lazy(() => import('./views/HomePage').then((m) => ({ default: m.HomePage })));
@@ -532,6 +533,8 @@ export default function App() {
           onSearchChange={setSearchQuery}
         />
       )}
+
+      {!isAdminView && <SeasonalExperience active={seasonalTheme === 'diwali'} />}
 
       {/* Main Content Area */}
       <main className="flex-1">
