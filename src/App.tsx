@@ -44,6 +44,25 @@ const LegalPages = lazy(() => import('./views/LegalPages').then((m) => ({ defaul
 const AdminLoginPage = lazy(() => import('./views/AdminLoginPage').then((m) => ({ default: m.AdminLoginPage })));
 const AdminDashboard = lazy(() => import('./views/AdminDashboard').then((m) => ({ default: m.AdminDashboard })));
 
+type SeasonalTheme = 'diwali' | 'halloween' | 'none';
+
+function getSeasonalTheme(marketplace: Marketplace): SeasonalTheme {
+  const timeZone = marketplace === 'IN' ? 'Asia/Kolkata' : 'America/New_York';
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    month: 'numeric',
+    day: 'numeric',
+  }).formatToParts(new Date());
+  const month = Number(parts.find((part) => part.type === 'month')?.value || 0);
+  const day = Number(parts.find((part) => part.type === 'day')?.value || 0);
+
+  // Diwali 2026: Nov 8. Keep the India festive treatment for the celebration window.
+  if (marketplace === 'IN' && month === 11 && day >= 1 && day <= 10) return 'diwali';
+  // Halloween storefront treatment runs each October for US visitors.
+  if (marketplace === 'US' && month === 10) return 'halloween';
+  return 'none';
+}
+
 export default function App() {
   const [currentPath, setCurrentPath] = useState<string>(() => {
     if (typeof window !== 'undefined') {
@@ -64,6 +83,7 @@ export default function App() {
   // Visitor Preferences
   const [selectedMarketplace, setSelectedMarketplace] = useState<Marketplace>(getSavedMarketplace());
   const [searchQuery, setSearchQuery] = useState('');
+  const seasonalTheme = getSeasonalTheme(selectedMarketplace);
 
   // Detect the visitor's country at Cloudflare's edge. India uses its own Associates
   // link; all other regions use the US source link, where Amazon OneLink can localize
@@ -483,7 +503,7 @@ export default function App() {
   const isAdminView = currentPath.startsWith('/admin') && adminAuth.isAdmin;
 
   return (
-    <div className="min-h-screen bg-[#F6F1E8] text-[#171717] flex flex-col font-sans">
+    <div data-season={seasonalTheme} className="min-h-screen bg-[#F6F1E8] text-[#171717] flex flex-col font-sans transition-colors duration-500">
       {/* Hide public header on dedicated admin dashboard */}
       {!isAdminView && (
         <Header
