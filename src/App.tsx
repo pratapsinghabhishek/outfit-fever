@@ -35,6 +35,7 @@ const HomePage = lazy(() => import('./views/HomePage').then((m) => ({ default: m
 const MenPage = lazy(() => import('./views/MenPage').then((m) => ({ default: m.MenPage })));
 const WomenPage = lazy(() => import('./views/WomenPage').then((m) => ({ default: m.WomenPage })));
 const CollectionsPage = lazy(() => import('./views/CollectionsPage').then((m) => ({ default: m.CollectionsPage })));
+const ComboSetsPage = lazy(() => import('./views/ComboSetsPage').then((m) => ({ default: m.ComboSetsPage })));
 const ProductDetailPage = lazy(() => import('./views/ProductDetailPage').then((m) => ({ default: m.ProductDetailPage })));
 const AboutPage = lazy(() => import('./views/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ContactPage = lazy(() => import('./views/ContactPage').then((m) => ({ default: m.ContactPage })));
@@ -305,7 +306,12 @@ export default function App() {
       );
     }
 
-    // 2. Collection Detail Page: /collections/:slug
+    // 2. Dedicated Combo Sets catalogue
+    if (currentPath === '/combos') {
+      return <ComboSetsPage products={products} selectedMarketplace={selectedMarketplace} onSelectOutfit={(slug) => navigate(`/p/${slug}`)} onNavigate={navigate} />;
+    }
+
+    // 3. Collection Detail Page: /collections/:slug
     if (currentPath.startsWith('/collections/')) {
       const colSlug = currentPath.replace('/collections/', '').replace(/\/$/, '');
       return (
