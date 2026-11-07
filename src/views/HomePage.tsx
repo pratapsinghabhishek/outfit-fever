@@ -7,7 +7,8 @@ import { ArrowRight, Sparkles, AlertCircle, Compass, Layers, ShieldCheck, Tag, R
 interface HomePageProps {
   products: ProductOutfit[];
   collections: Collection[];
-  selectedMarketplace: Marketplace;\n  isDiwali?: boolean;
+  selectedMarketplace: Marketplace;
+  isDiwali?: boolean;
   searchQuery: string;
   isConfigured: boolean;
   isLoading: boolean;
@@ -22,6 +23,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   products,
   collections,
   selectedMarketplace,
+  isDiwali = false,
   searchQuery,
   isConfigured,
   isLoading,
