@@ -71,15 +71,15 @@ export default function App() {
   useEffect(() => {
     let cancelled = false;
     try {
-      const saved = window.localStorage.getItem('outfit_fever_selected_marketplace');
-      if (saved === 'IN' || saved === 'US') return;
+      const manualPreference = window.localStorage.getItem('outfit_fever_marketplace_manual');
+      if (manualPreference === '1') return;
       fetch('/api/geo', { headers: { Accept: 'application/json' } })
         .then((response) => response.ok ? response.json() : null)
         .then((data) => {
           if (cancelled || !data?.country) return;
           const market: Marketplace = data.country === 'IN' ? 'IN' : 'US';
           setSelectedMarketplace(market);
-          saveSelectedMarketplace(market);
+          saveSelectedMarketplace(market, false);
         })
         .catch(() => undefined);
     } catch {
