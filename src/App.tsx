@@ -506,6 +506,7 @@ export default function App() {
         products={products}
         collections={collections}
         selectedMarketplace={selectedMarketplace}
+        isDiwali={seasonalTheme === 'diwali'}
         searchQuery={searchQuery}
         isConfigured={isConfigured}
         isLoading={loading}
