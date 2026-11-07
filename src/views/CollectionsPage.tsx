@@ -23,7 +23,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
   onSelectOutfit,
   onNavigate,
 }) => {
-  const publishedProducts = products.filter((p) => p.status === 'published');
+  const publishedProducts = products.filter((p) => p.status === 'published' && p.productType !== 'combo');
 
   // If a specific collection is selected
   const activeCollection = collections.find((c) => c.slug === activeCollectionSlug);
