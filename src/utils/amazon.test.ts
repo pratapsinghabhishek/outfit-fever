@@ -26,7 +26,9 @@ test('validateAmazonUrl accepts India shortlinks including link.amazon but rejec
 
   const shortToRegional = validateAmazonUrl('https://amzn.to/3xyz789', 'GB');
   assert.equal(shortToRegional.isValid, false);
-  assert.match(shortToRegional.error || '', /cannot be verified for a specific country/);
+  assert.match(shortToRegional.error || '', /Short links cannot be verified/);
+  assert.equal(validateAmazonUrl('https://amzn.to/3xyz789', 'US').isValid, true);
+  assert.equal(validateAmazonUrl('https://amzn.to/3xyz789', 'IN').isValid, false);
 
   const shortIn = validateAmazonUrl('https://amzn.in/d/abc1234', 'IN');
   assert.equal(shortIn.isValid, true);
