@@ -91,7 +91,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       )}
 
       {/* Premium Editorial Hero Campaign Section */}
-      <section className="relative bg-[#171717] text-[#F6F1E8] overflow-hidden py-24 sm:py-32 border-b border-neutral-800">
+      <section className="seasonal-hero relative bg-[#171717] text-[#F6F1E8] overflow-hidden py-24 sm:py-32 border-b border-neutral-800">
         {/* Subtle geometric luxury grid overlay */}
         <div className="absolute inset-0 opacity-[0.07] pointer-events-none">
           <div className="w-full h-full border border-white/20 grid grid-cols-4 sm:grid-cols-8">
@@ -273,26 +273,38 @@ export const HomePage: React.FC<HomePageProps> = ({
         </section>
       )}
 
-      {/* Dedicated Combo Sets Showcase */}
-      {comboSets.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E5DDD0] pb-4">
+      {/* Dedicated Combo Wardrobe — always visible, independent of the regular wardrobe */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden border border-[#CFC2AB] bg-[#EDE4D5] p-6 sm:p-10 lg:p-12">
+          <div className="absolute -right-12 -top-16 w-64 h-64 rounded-full border border-[#BDA77F]/40 pointer-events-none" />
+          <div className="absolute -right-4 -top-8 w-44 h-44 rounded-full border border-[#BDA77F]/30 pointer-events-none" />
+          <div className="relative flex flex-col sm:flex-row sm:items-end justify-between gap-5 border-b border-[#CFC2AB] pb-6">
             <div>
-              <span className="text-[10px] tracking-[0.3em] uppercase text-[#F36A2E] font-bold">Styled Together</span>
-              <h2 className="font-serif text-2xl sm:text-3xl font-black text-[#171717] tracking-tight uppercase mt-1">Combo Sets</h2>
-              <p className="text-xs text-[#6B6356] mt-2">Complete looks with separately shoppable pieces.</p>
+              <span className="text-[10px] tracking-[0.3em] uppercase text-[#A36B24] font-bold">Styled Together • Complete Looks</span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-black text-[#211D18] tracking-tight uppercase mt-2">The Combo Wardrobe</h2>
+              <p className="text-sm text-[#655B4D] mt-2 max-w-xl leading-relaxed">Thoughtfully paired shirts, trousers, shoes and accessories — one complete look, with every piece shoppable individually.</p>
             </div>
-            <button onClick={() => onNavigate('/combos')} className="text-xs uppercase tracking-widest font-bold text-[#171717] hover:text-[#F36A2E] flex items-center gap-1 cursor-pointer">
-              <span>Explore All Combo Sets</span><ArrowRight className="w-3.5 h-3.5" />
+            <button onClick={() => onNavigate('/combos')} className="shrink-0 inline-flex items-center gap-2 px-5 py-3 bg-[#211D18] text-white hover:bg-[#A36B24] text-[11px] uppercase tracking-[0.18em] font-bold transition-colors cursor-pointer">
+              Explore Combo Wardrobe <ArrowRight className="w-4 h-4" />
             </button>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {comboSets.slice(0, 3).map((combo) => (
-              <OutfitCard key={combo.id} outfit={combo} selectedMarketplace={selectedMarketplace} onSelect={onSelectOutfit} />
-            ))}
-          </div>
-        </section>
-      )}
+          {comboSets.length > 0 ? (
+            <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 pt-8">
+              {comboSets.slice(0, 3).map((combo) => (
+                <OutfitCard key={combo.id} outfit={combo} selectedMarketplace={selectedMarketplace} onSelect={onSelectOutfit} />
+              ))}
+            </div>
+          ) : (
+            <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6">
+              <div>
+                <p className="font-serif text-xl sm:text-2xl font-bold text-[#29231B]">Our first complete looks are being styled.</p>
+                <p className="text-xs text-[#655B4D] mt-1">New combo outfits will appear here as soon as they are published.</p>
+              </div>
+              <span className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] font-bold text-[#8C642F] border border-[#C8B48E] px-3 py-2 w-fit">Coming Soon</span>
+            </div>
+          )}
+        </div>
+      </section>
 
       {/* Curated Theme Collections Showcase */}
       {collections.length > 0 && (
