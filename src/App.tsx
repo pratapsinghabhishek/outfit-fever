@@ -65,6 +65,29 @@ export default function App() {
   const [selectedMarketplace, setSelectedMarketplace] = useState<Marketplace>(getSavedMarketplace());
   const [searchQuery, setSearchQuery] = useState('');
 
+  // Detect the visitor's country at Cloudflare's edge. India uses its own Associates
+  // link; all other regions use the US source link, where Amazon OneLink can localize
+  // eligible destinations such as the UK and Canada.
+  useEffect(() => {
+    let cancelled = false;
+    try {
+      const saved = window.localStorage.getItem('outfit_fever_selected_marketplace');
+      if (saved === 'IN' || saved === 'US') return;
+      fetch('/api/geo', { headers: { Accept: 'application/json' } })
+        .then((response) => response.ok ? response.json() : null)
+        .then((data) => {
+          if (cancelled || !data?.country) return;
+          const market: Marketplace = data.country === 'IN' ? 'IN' : 'US';
+          setSelectedMarketplace(market);
+          saveSelectedMarketplace(market);
+        })
+        .catch(() => undefined);
+    } catch {
+      // Keep the safe default marketplace if location detection is unavailable.
+    }
+    return () => { cancelled = true; };
+  }, []);
+
   // Authentication & System State
   const [adminAuth, setAdminAuth] = useState<{ isAdmin: boolean; email: string | null }>({
     isAdmin: false,
