@@ -162,11 +162,18 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
 
                 <div className="space-y-4 py-4">
-                  <div className="w-full h-[112px] sm:h-[128px] bg-white rounded-sm overflow-hidden border border-white/10 shadow-lg">
+                  <div className="editorial-logo-frame w-full h-[112px] sm:h-[128px] bg-white rounded-sm overflow-hidden border border-white/10 shadow-lg relative">
                     <img
                       src="/assets/outfit-fever-brand-banner.png"
                       alt="OUTFIT FEVER — Fashion, Apparel, Collection"
-                      className="w-full h-full object-cover object-center"
+                      className="editorial-logo-normal w-full h-full object-cover object-center"
+                      loading="eager"
+                      decoding="async"
+                    />
+                    <img
+                      src="/assets/diwali-brand-banner.jpg"
+                      alt="OUTFIT FEVER Diwali — Fashion, Apparel, Collection"
+                      className="editorial-logo-diwali w-full h-full object-cover object-center"
                       loading="eager"
                       decoding="async"
                     />
