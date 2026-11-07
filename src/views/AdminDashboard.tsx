@@ -1314,7 +1314,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                 {mKey === 'US' && (
                                   <p className="text-[9px] leading-relaxed text-[#6E675C]">For eligible shoppers in the UK, Canada and other supported countries, Amazon OneLink may redirect this US link to their local Amazon store once the country and tracking ID are connected in Associates Central.</p>
                                 )}
-                                )}
                               </div>
                             );
                           })}
