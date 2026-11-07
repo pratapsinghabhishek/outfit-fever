@@ -98,3 +98,283 @@
   background-color: #F2EAFB;
   color: #21172C;
 }
+
+/* DIWALI STOREFRONT — full-page festive palette and visual details */
+[data-season="diwali"] {
+  background-color: #F7F0E3 !important;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(177, 119, 40, .10) 1px, transparent 0);
+  background-size: 34px 34px;
+}
+[data-season="diwali"] .seasonal-topbar {
+  background: linear-gradient(90deg, #211307, #3B210D 52%, #211307) !important;
+  border-bottom: 1px solid rgba(225, 177, 91, .6);
+}
+[data-season="diwali"] .seasonal-dot {
+  background: #F4C66D !important;
+  box-shadow: 0 0 12px rgba(255, 192, 76, .95);
+}
+[data-season="diwali"] header.sticky {
+  background: rgba(250, 242, 225, .96) !important;
+  border-bottom-color: #D9B779 !important;
+  box-shadow: 0 5px 24px rgba(85, 48, 12, .08);
+}
+[data-season="diwali"] .seasonal-hero {
+  background-color: #211307 !important;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 188, 72, .25), transparent 48%),
+    radial-gradient(ellipse at 90% 85%, rgba(185, 91, 21, .24), transparent 38%),
+    linear-gradient(125deg, #1A1008 0%, #38200F 48%, #211307 100%) !important;
+  border-bottom: 1px solid rgba(228, 177, 88, .6) !important;
+}
+[data-season="diwali"] .seasonal-hero h1 span { color: #F3C36B !important; }
+[data-season="diwali"] .seasonal-hero button:first-of-type {
+  background: linear-gradient(110deg, #D99B3D, #F0C875) !important;
+  color: #281707 !important;
+  box-shadow: 0 8px 28px rgba(210, 147, 49, .22);
+}
+[data-season="diwali"] .seasonal-hero button:first-of-type:hover {
+  background: #FFF0C9 !important;
+  color: #281707 !important;
+}
+[data-season="diwali"] main {
+  background-image: radial-gradient(ellipse at 50% 12%, rgba(228, 183, 103, .12), transparent 42%);
+}
+[data-season="diwali"] main section:not(.seasonal-hero) h2,
+[data-season="diwali"] main section:not(.seasonal-hero) h3 {
+  text-decoration-color: rgba(184, 126, 42, .4);
+}
+[data-season="diwali"] .editorial-card {
+  border-color: #DDC89F;
+  box-shadow: 0 8px 24px rgba(89, 55, 19, .07);
+}
+[data-season="diwali"] .editorial-card:hover {
+  box-shadow: 0 16px 34px rgba(89, 55, 19, .13);
+}
+[data-season="diwali"] footer {
+  border-top: 2px solid #A9752E !important;
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(190, 131, 48, .16), transparent 50%);
+}
+[data-season="diwali"] .diwali-wish-strip {
+  background: linear-gradient(90deg, #4A260D, #8B4A16 48%, #4A260D);
+}
+.diwali-wish-strip {
+  position: relative;
+  z-index: 20;
+  min-height: 37px;
+  padding: 8px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: #FFE9B5;
+  border-bottom: 1px solid rgba(239, 193, 107, .5);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-align: center;
+}
+.diwali-wish-strip strong { color: #FFD47E; letter-spacing: .22em; }
+.diwali-wish-strip span:last-child { color: #F4C66D; }
+.diwali-fireworks-button {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 17px;
+  border: 1px solid #E8BD6D;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #4B260E, #8A4A19);
+  color: #FFF0C9;
+  box-shadow: 0 8px 28px rgba(73, 37, 12, .32);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.diwali-fireworks-button:hover { transform: translateY(-3px); box-shadow: 0 12px 34px rgba(73, 37, 12, .4); }
+.diwali-fireworks-button:disabled { opacity: .9; cursor: default; }
+.diwali-fireworks-icon { font-size: 18px; }
+.diwali-fireworks-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  overflow: hidden;
+}
+.diwali-fireworks-layer i {
+  position: absolute;
+  bottom: -12px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: hsl(var(--spark-hue), 100%, 65%);
+  box-shadow: 0 0 9px 3px hsla(var(--spark-hue), 100%, 60%, .65);
+  animation: diwaliSparkBurst 1.55s cubic-bezier(.12,.72,.24,1) forwards;
+}
+@keyframes diwaliSparkBurst {
+  0% { transform: translate3d(0, 0, 0) scale(.2); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate3d(var(--spark-drift), -105vh, 0) scale(.05); opacity: 0; }
+}
+
+/* Five-second diya-to-wordmark opening sequence, inspired by the supplied MP4. */
+.diwali-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 54%, rgba(208, 118, 35, .3), transparent 35%),
+    radial-gradient(ellipse at 50% 100%, rgba(102, 50, 17, .55), transparent 50%),
+    #090604;
+  animation: diwaliIntroExit 5.3s ease-in-out forwards;
+}
+.diwali-intro::before,
+.diwali-intro::after {
+  content: "✿";
+  position: absolute;
+  color: rgba(238, 173, 75, .62);
+  font-size: clamp(42px, 8vw, 100px);
+  text-shadow: 0 0 24px rgba(237, 162, 63, .45);
+}
+.diwali-intro::before { left: 5%; top: 8%; }
+.diwali-intro::after { right: 5%; bottom: 8%; }
+.diwali-intro-stars {
+  position: absolute;
+  inset: 0;
+  opacity: .65;
+  background-image:
+    radial-gradient(circle, #FFE5A4 1px, transparent 1.8px),
+    radial-gradient(circle, #E9A64A 1px, transparent 1.8px);
+  background-size: 83px 91px, 137px 127px;
+  background-position: 0 0, 34px 49px;
+  animation: diwaliStarDrift 5s linear infinite;
+}
+.diwali-intro-marigolds {
+  position: absolute;
+  top: 7%;
+  color: #E5A044;
+  letter-spacing: .8em;
+  font-size: clamp(14px, 3vw, 26px);
+  opacity: .85;
+  text-shadow: 0 0 22px rgba(232, 156, 55, .5);
+}
+.diwali-intro-diya-scene {
+  position: absolute;
+  width: min(75vw, 590px);
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: diwaliDiyaZoom 3.55s cubic-bezier(.18,.72,.22,1) forwards;
+}
+.diwali-intro-halo {
+  position: absolute;
+  width: 75%;
+  aspect-ratio: 1;
+  left: 12%;
+  top: -28%;
+  border-radius: 50%;
+  background: #F6A33B;
+  filter: blur(75px);
+  opacity: .28;
+  animation: diwaliHaloPulse 1.8s ease-in-out infinite alternate;
+}
+.diwali-intro-diya { position: relative; width: 100%; overflow: visible; filter: drop-shadow(0 0 26px rgba(255, 174, 67, .48)); }
+.diwali-intro-brand {
+  position: absolute;
+  top: 51%;
+  left: 50%;
+  width: 94%;
+  text-align: center;
+  color: #2D1708;
+  opacity: 0;
+  transform: translate(-50%, -42%) scale(.65);
+  animation: diwaliBrandReveal 1.45s cubic-bezier(.16,.75,.22,1) 3.55s forwards;
+}
+.diwali-intro-overline {
+  display: block;
+  color: #8B4A19;
+  font-size: clamp(7px, 1.1vw, 11px);
+  font-weight: 800;
+  letter-spacing: .28em;
+  margin-bottom: 14px;
+}
+.diwali-intro-logo {
+  color: #211307;
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 7vw, 78px);
+  font-weight: 900;
+  letter-spacing: .12em;
+  white-space: nowrap;
+  text-shadow: 0 2px 0 rgba(255,255,255,.3);
+}
+.diwali-intro-logo b { color: #B75C21; font-family: Arial, sans-serif; font-weight: 300; }
+.diwali-intro-subtitle {
+  margin-top: 4px;
+  color: #6B3B1A;
+  font-size: clamp(7px, 1vw, 10px);
+  letter-spacing: .42em;
+  font-weight: 700;
+}
+.diwali-intro-greeting {
+  margin-top: 30px;
+  color: #7C3F16;
+  font-size: clamp(8px, 1.25vw, 12px);
+  font-weight: 800;
+  letter-spacing: .24em;
+}
+.diwali-intro-skip {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 224, 166, .45);
+  color: #FFE7B5;
+  background: rgba(20, 10, 4, .5);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+@keyframes diwaliIntroExit {
+  0%, 88% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+@keyframes diwaliDiyaZoom {
+  0% { opacity: 0; transform: translate(-50%, 12%) scale(.48); }
+  13% { opacity: 1; transform: translate(-50%, 0) scale(.78); }
+  42% { opacity: 1; transform: translate(-50%, -4%) scale(1.02); }
+  72% { opacity: .9; transform: translate(-50%, -7%) scale(2.7); }
+  100% { opacity: 0; transform: translate(-50%, -9%) scale(3.8); }
+}
+@keyframes diwaliBrandReveal {
+  0% { opacity: 0; transform: translate(-50%, -42%) scale(.65); filter: blur(12px); }
+  65% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0); }
+}
+@keyframes diwaliStarDrift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-35px); }
+}
+@keyframes diwaliHaloPulse {
+  from { opacity: .18; transform: scale(.8); }
+  to { opacity: .45; transform: scale(1.12); }
+}
+@media (max-width: 640px) {
+  .diwali-wish-strip { gap: 7px; font-size: 8px; letter-spacing: .05em; flex-wrap: wrap; }
+  .diwali-fireworks-button { right: 12px; bottom: 14px; padding: 10px 13px; font-size: 9px; }
+  .diwali-intro-diya-scene { width: 96vw; top: 43%; }
+  .diwali-intro-brand { top: 53%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .diwali-intro, .diwali-intro-diya-scene, .diwali-intro-brand, .diwali-intro-stars,
+  .diwali-intro-halo, .diwali-fireworks-layer i { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
