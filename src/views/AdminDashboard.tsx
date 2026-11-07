@@ -330,6 +330,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       errors.slug = 'Slug is required';
     }
 
+    if (formData.productType === 'combo' && formComponents.length < 2) {
+      errors.components = 'A Combo Outfit needs at least two shoppable pieces. Add the shirt, trousers, shoes, or other items in this set.';
+    }
+
     // Publishing requirements
     if (finalStatus === 'published') {
       if (!formData.category?.trim()) {
@@ -695,7 +699,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       <th className="py-3 px-4">Audience / Category</th>
                       <th className="py-3 px-4">Collection</th>
                       <th className="py-3 px-4">Status</th>
-                      <th className="py-3 px-4">Regional Links</th>
+                      <th className="py-3 px-4">India / OneLink</th>
                       <th className="py-3 px-4 text-right">Actions</th>
                     </tr>
                   </thead>
@@ -704,8 +708,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       const isPub = prod.status === 'published';
                       const hasIN = prod.components.some((c) => c.affiliateUrls.IN);
                       const hasUS = prod.components.some((c) => c.affiliateUrls.US);
-                      const hasGB = prod.components.some((c) => c.affiliateUrls.GB);
-                      const hasCA = prod.components.some((c) => c.affiliateUrls.CA);
+
 
                       return (
                         <tr key={prod.id} className="hover:bg-[#FAF7F2] transition-colors">
@@ -786,22 +789,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               >
                                 US
                               </span>
-                              <span
-                                className={`px-1.5 py-0.5 rounded border ${
-                                  hasGB ? 'bg-emerald-100 text-emerald-900 border-emerald-300' : 'bg-neutral-100 text-neutral-400 border-neutral-200'
-                                }`}
-                                title="UK (amazon.co.uk)"
-                              >
-                                GB
-                              </span>
-                              <span
-                                className={`px-1.5 py-0.5 rounded border ${
-                                  hasCA ? 'bg-emerald-100 text-emerald-900 border-emerald-300' : 'bg-neutral-100 text-neutral-400 border-neutral-200'
-                                }`}
-                                title="Canada (amazon.ca)"
-                              >
-                                CA
-                              </span>
+
                             </div>
                           </td>
 
