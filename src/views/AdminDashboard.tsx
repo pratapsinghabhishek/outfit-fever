@@ -13,7 +13,7 @@ import {
 import { validateAmazonUrl } from '../utils/amazon';
 import { slugify } from '../utils/slugify';
 import { uploadStorageImage } from '../utils/supabase';
-import { AnalyticsPanel } from './AnalyticsPanel';
+import { AnalyticsPanel } from './AnalyticsPanel';\nimport type { StorefrontThemeSettings } from '../utils/storage';
 import {
   Plus,
   Search,
@@ -58,7 +58,7 @@ interface AdminDashboardProps {
   onRefreshData: () => Promise<void>;
   onLogout: () => void;
   onViewProduct: (slug: string) => void;
-  onBackToStore: () => void;
+  onBackToStore: () => void;\n  themeSettings: StorefrontThemeSettings;\n  onSaveThemeSetting: (market: 'IN' | 'US', enabled: boolean) => Promise<{ success: boolean; error?: string }>;
 }
 
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({
@@ -79,7 +79,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   onViewProduct,
   onBackToStore,
 }) => {
-  const [activeTab, setActiveTab] = useState<'products' | 'editor' | 'collections' | 'messages' | 'analytics'>('products');
+  const [activeTab, setActiveTab] = useState<'products' | 'editor' | 'collections' | 'messages' | 'analytics' | 'theme'>('products');
   const [searchFilter, setSearchFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | ProductStatus>('all');
   const [audienceFilter, setAudienceFilter] = useState<'all' | Audience>('all');
@@ -628,6 +628,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </button>
 
             <button
+              onClick={() => { setActiveTab('theme'); setActionNotice(null); }}
+              className={activeTab === 'theme' ? 'px-4 py-2 text-xs uppercase tracking-wider font-bold cursor-pointer transition-colors flex items-center gap-1.5 bg-[#171717] text-white' : 'px-4 py-2 text-xs uppercase tracking-wider font-bold cursor-pointer transition-colors flex items-center gap-1.5 bg-white border border-[#DDD3C2] text-[#5C5549] hover:text-[#171717]'}
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Theme</span>
+            </button>
+
+            <button
               onClick={() => {
                 setActiveTab('messages');
                 setActionNotice(null);
@@ -647,7 +655,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           </div>
         </div>
 
-        {activeTab === 'analytics' && <AnalyticsPanel />}
+        {activeTab === 'analytics' && <AnalyticsPanel />}\n\n        {activeTab === 'theme' && (
+          <ThemeSettingsPanel settings={themeSettings} onSave={onSaveThemeSetting} />
+        )}
 
         {/* TAB 1: PRODUCT CATALOG */}
         {activeTab === 'products' && (
