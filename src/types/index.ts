@@ -57,7 +57,7 @@ export const MARKETPLACES: Record<Marketplace, MarketplaceConfig> = {
 export type Audience = 'men' | 'women' | 'unisex';
 export type CollectionAudience = 'men' | 'women' | 'unisex' | 'all';
 export type ProductStatus = 'draft' | 'published';
-export type ProductType = 'single_item' | 'outfit';
+export type ProductType = 'single_item' | 'outfit' | 'combo';
 
 export interface OutfitComponent {
   id: string;
@@ -86,6 +86,8 @@ export interface ProductOutfit {
   productType: ProductType;
   coverImagePath?: string | null;
   coverImageUrl?: string | null;
+  galleryImagePaths?: string[];
+  galleryImageUrls?: string[];
   status: ProductStatus;
   featured: boolean;
   sortOrder: number;
