@@ -456,6 +456,12 @@ export default function App() {
         <AdminLoginPage
           onLoginSuccess={handleLoginSuccess}
           onBackToStore={() => navigate('/')}
+          themeSettings={themeSettings}
+          onSaveThemeSetting={async (market, enabled) => {
+            const result = await saveStorefrontThemeSetting(market, enabled);
+            if (result.success) setThemeSettings((current) => ({ ...current, ...(market === 'IN' ? { indiaDiwaliEnabled: enabled } : { usHalloweenEnabled: enabled }) }));
+            return result;
+          }}
         />
       );
     }
