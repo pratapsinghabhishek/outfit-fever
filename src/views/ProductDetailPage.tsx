@@ -116,7 +116,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               {galleryImages.length > 1 && (
                 <div className="hidden sm:flex flex-col gap-2 w-16 shrink-0 max-h-[620px] overflow-y-auto">
                   {galleryImages.map((image, index) => (
-                    <button key={image + index} type="button" onClick={() => setActiveImageIndex(index)} className={"w-16 aspect-[3/4] overflow-hidden border-2 rounded-sm " + (activeImageIndex === index ? "border-[#F36A2E]" : "border-[#DDD3C2"])} aria-label={"View photo " + (index + 1)}>
+                    <button key={image + index} type="button" onClick={() => setActiveImageIndex(index)} className={"w-16 aspect-[3/4] overflow-hidden border-2 rounded-sm " + (activeImageIndex === index ? "border-[#F36A2E]" : "border-[#DDD3C2]")} aria-label={"View photo " + (index + 1)}>
                       <img src={image} alt={outfit.title + " view " + (index + 1)} className="w-full h-full object-cover" />
                     </button>
                   ))}
