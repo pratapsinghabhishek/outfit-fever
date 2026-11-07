@@ -13,7 +13,8 @@ import {
 import { validateAmazonUrl } from '../utils/amazon';
 import { slugify } from '../utils/slugify';
 import { uploadStorageImage } from '../utils/supabase';
-import { AnalyticsPanel } from './AnalyticsPanel';\nimport type { StorefrontThemeSettings } from '../utils/storage';
+import { AnalyticsPanel } from './AnalyticsPanel';
+import type { StorefrontThemeSettings } from '../utils/storage';
 import {
   Plus,
   Search,
@@ -40,6 +41,7 @@ import {
   Loader2,
   Image as ImageIcon,
   Activity,
+  Sparkles,
 } from 'lucide-react';
 
 interface AdminDashboardProps {
@@ -58,7 +60,9 @@ interface AdminDashboardProps {
   onRefreshData: () => Promise<void>;
   onLogout: () => void;
   onViewProduct: (slug: string) => void;
-  onBackToStore: () => void;\n  themeSettings: StorefrontThemeSettings;\n  onSaveThemeSetting: (market: 'IN' | 'US', enabled: boolean) => Promise<{ success: boolean; error?: string }>;
+  onBackToStore: () => void;
+  themeSettings: StorefrontThemeSettings;
+  onSaveThemeSetting: (market: 'IN' | 'US', enabled: boolean) => Promise<{ success: boolean; error?: string }>;
 }
 
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({
@@ -655,7 +659,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           </div>
         </div>
 
-        {activeTab === 'analytics' && <AnalyticsPanel />}\n\n        {activeTab === 'theme' && (
+        {activeTab === 'analytics' && <AnalyticsPanel />}
+
+        {activeTab === 'theme' && (
           <ThemeSettingsPanel settings={themeSettings} onSave={onSaveThemeSetting} />
         )}
 
@@ -1695,6 +1701,66 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           </div>
         </div>
       )}
+    </div>
+  );
+};
+
+
+const ThemeSettingsPanel: React.FC<{
+  settings: StorefrontThemeSettings;
+  onSave: (market: 'IN' | 'US', enabled: boolean) => Promise<{ success: boolean; error?: string }>;
+}> = ({ settings, onSave }) => {
+  const [saving, setSaving] = useState<'IN' | 'US' | null>(null);
+  const [notice, setNotice] = useState<string>('');
+
+  const change = async (market: 'IN' | 'US', enabled: boolean) => {
+    setSaving(market);
+    setNotice('');
+    const result = await onSave(market, enabled);
+    setNotice(result.success
+      ? `${market === 'IN' ? 'India Diwali' : 'US Halloween'} theme ${enabled ? 'enabled' : 'disabled'} successfully.`
+      : result.error || 'Could not save theme settings.');
+    setSaving(null);
+  };
+
+  const controls = [
+    { market: 'IN' as const, title: 'India · Diwali Experience', description: 'Festive gold storefront, Diwali intro, wishes, diyas and celebration effects.', enabled: settings.indiaDiwaliEnabled, tag: 'DIWALI' },
+    { market: 'US' as const, title: 'United States · Halloween', description: 'Independent seasonal switch. Halloween styling is not being redesigned in this update.', enabled: settings.usHalloweenEnabled, tag: 'HALLOWEEN' },
+  ];
+
+  return (
+    <div className="max-w-4xl space-y-6">
+      <div className="bg-[#171717] text-white p-6 sm:p-8 rounded-sm">
+        <div className="flex items-center gap-2 text-[#E9B85B] text-[10px] uppercase tracking-[0.25em] font-bold"><Sparkles className="w-4 h-4" /> Storefront appearance</div>
+        <h2 className="font-serif text-2xl sm:text-3xl font-bold mt-3">Seasonal Theme Controls</h2>
+        <p className="text-sm text-neutral-300 mt-2 max-w-2xl">Control each visitor region independently. Changes are saved centrally and apply to visitors in that marketplace without affecting product or affiliate data.</p>
+      </div>
+
+      {controls.map((item) => (
+        <div key={item.market} className="bg-white border border-[#DDD3C2] p-5 sm:p-6 rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div className="space-y-2">
+            <span className="inline-flex px-2 py-1 bg-[#F6F1E8] text-[#8A622B] text-[9px] font-bold tracking-[0.2em]">{item.tag}</span>
+            <h3 className="font-serif text-xl font-bold text-[#171717]">{item.title}</h3>
+            <p className="text-xs text-[#6B6356] max-w-xl leading-relaxed">{item.description}</p>
+            <p className={`text-[10px] uppercase tracking-wider font-bold ${item.enabled ? 'text-emerald-700' : 'text-neutral-400'}`}>{item.enabled ? 'Theme is ON' : 'Theme is OFF'}</p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={item.enabled}
+            disabled={saving !== null}
+            onClick={() => change(item.market, !item.enabled)}
+            className={`shrink-0 inline-flex items-center gap-3 px-4 py-3 border transition-colors disabled:opacity-50 ${item.enabled ? 'bg-[#21180E] border-[#B98232] text-white' : 'bg-neutral-100 border-neutral-300 text-neutral-700'}`}
+          >
+            <span className={`relative w-10 h-5 rounded-full transition-colors ${item.enabled ? 'bg-[#D8A64F]' : 'bg-neutral-400'}`}>
+              <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-transform ${item.enabled ? 'translate-x-5' : 'translate-x-0.5'}`} />
+            </span>
+            <span className="text-[10px] uppercase tracking-widest font-bold">{saving === item.market ? 'Saving…' : item.enabled ? 'ON' : 'OFF'}</span>
+          </button>
+        </div>
+      ))}
+      {notice && <p role="status" className="text-xs text-[#5C5549] bg-white border border-[#DDD3C2] p-3">{notice}</p>}
+      <p className="text-[11px] text-[#81796D]">India and US switches are independent. The storefront automatically uses the matching setting after country detection; visitors can still manually switch their shopping marketplace.</p>
     </div>
   );
 };
