@@ -128,6 +128,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   // Contact inbox filter
   const [messageFilter, setMessageFilter] = useState<'all' | 'new' | 'read' | 'archived'>('all');
 
+  useEffect(() => {
+    if (actionNotice) {
+      actionNoticeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [actionNotice]);
+
+  const actionNoticeRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const galleryFileInputRef = useRef<HTMLInputElement>(null);
   const collectionImageInputRef = useRef<HTMLInputElement>(null);
@@ -383,7 +390,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
     if (Object.keys(errors).length > 0) {
       setFormErrors(errors);
-      setActionNotice({ type: 'error', message: 'Please correct the validation errors below before saving.' });
+      const firstError = Object.values(errors)[0];
+      setActionNotice({
+        type: 'error',
+        message: `Cannot publish yet: ${firstError}. Check the highlighted fields in the editor.`,
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
@@ -507,6 +519,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         {/* Real Action Notice Banner */}
         {actionNotice && (
           <div
+            ref={actionNoticeRef}
+            role="status"
+            aria-live="polite"
             className={`p-4 rounded text-xs flex items-center justify-between gap-3 ${
               actionNotice.type === 'success'
                 ? 'bg-emerald-50 border border-emerald-200 text-emerald-900'
@@ -1366,11 +1381,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                 <button
                   type="button"
-                  disabled={saving}
+                  disabled={saving || uploadingImage}
                   onClick={() => handleSave('published')}
                   className="px-8 py-2.5 bg-[#171717] hover:bg-[#F36A2E] text-white text-xs uppercase tracking-wider font-bold transition-all shadow-md cursor-pointer disabled:opacity-50"
                 >
-                  {saving ? 'Saving...' : 'Publish to Storefront'}
+                  {saving ? 'Publishing...' : uploadingImage ? 'Image uploading...' : 'Publish to Storefront'}
                 </button>
               </div>
             </div>
