@@ -22,7 +22,7 @@ export const MenPage: React.FC<MenPageProps> = ({
   const [activeCategory, setActiveCategory] = useState<string>('all');
 
   const menProducts = products.filter(
-    (p) => p.status === 'published' && (p.audience === 'men' || p.audience === 'unisex')
+    (p) => p.status === 'published' && p.productType !== 'combo' && (p.audience === 'men' || p.audience === 'unisex')
   );
 
   const filtered = menProducts.filter((p) => {
