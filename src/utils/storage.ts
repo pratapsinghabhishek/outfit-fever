@@ -2,7 +2,55 @@ import { Collection, Marketplace, OutfitComponent, ProductOutfit, ProductStatus,
 import { supabase, isSupabaseConfigured, SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase';
 import { validateAmazonUrl } from './amazon';
 
-const MARKETPLACE_PREF_KEY = 'outfit_fever_selected_marketplace';
+const MARKETPLACE_PREF_KEY = 'outfit_fever_selected_marketplace';\n
+export interface StorefrontThemeSettings {
+  indiaDiwaliEnabled: boolean;
+  usHalloweenEnabled: boolean;
+}
+
+export const DEFAULT_THEME_SETTINGS: StorefrontThemeSettings = {
+  indiaDiwaliEnabled: true,
+  usHalloweenEnabled: false,
+};
+
+/** Public read; database RLS only allows administrators to change these flags. */
+export async function fetchStorefrontThemeSettings(): Promise<StorefrontThemeSettings> {
+  if (!supabase) return DEFAULT_THEME_SETTINGS;
+  try {
+    const { data, error } = await (supabase as any)
+      .from('site_theme_settings')
+      .select('india_diwali_enabled, us_halloween_enabled')
+      .eq('id', 'global')
+      .maybeSingle();
+    if (error || !data) return DEFAULT_THEME_SETTINGS;
+    return {
+      indiaDiwaliEnabled: Boolean(data.india_diwali_enabled),
+      usHalloweenEnabled: Boolean(data.us_halloween_enabled),
+    };
+  } catch {
+    return DEFAULT_THEME_SETTINGS;
+  }
+}
+
+export async function saveStorefrontThemeSetting(
+  market: 'IN' | 'US',
+  enabled: boolean,
+): Promise<{ success: boolean; error?: string }> {
+  if (!supabase) return { success: false, error: 'Theme settings service is unavailable.' };
+  const column = market === 'IN' ? 'india_diwali_enabled' : 'us_halloween_enabled';
+  try {
+    const { error } = await (supabase as any)
+      .from('site_theme_settings')
+      .update({ [column]: enabled, updated_at: new Date().toISOString() })
+      .eq('id', 'global');
+    if (error) return { success: false, error: error.message };
+    return { success: true };
+  } catch (err: any) {
+    return { success: false, error: err.message || 'Could not save theme setting.' };
+  }
+}
+
+
 
 /**
  * Resolves a storage image path to a public CDN URL using Supabase Storage.
