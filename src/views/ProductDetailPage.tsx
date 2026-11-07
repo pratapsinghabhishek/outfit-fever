@@ -313,7 +313,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                           </span>
                           {selectedMarketplace === 'US' && (
                             <p className="basis-full text-[11px] leading-relaxed text-[#6E675C]">
-                              Shopping from the UK, Canada or another supported country? Tap the link above. If Amazon OneLink is enabled for your country, Amazon will redirect you to the matching local store.
+                              Shopping from the UK, Canada or another supported country? Tap the link above. If OneLink is enabled for your country, Amazon may open the same product or the closest local match on your Amazon store.
                             </p>
                           )}
                         </div>
