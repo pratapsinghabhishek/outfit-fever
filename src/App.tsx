@@ -15,7 +15,7 @@ import {
   fetchAllProductsAdmin,
   fetchActiveCollections,
   fetchContactMessagesAdmin,
-  fetchPublishedProducts,
+  fetchPublishedProducts,\n  fetchStorefrontThemeSettings,\n  saveStorefrontThemeSetting,\n  DEFAULT_THEME_SETTINGS,\n  StorefrontThemeSettings,
   getSavedMarketplace,
   saveCollection,
   saveProduct,
@@ -46,7 +46,7 @@ const AdminDashboard = lazy(() => import('./views/AdminDashboard').then((m) => (
 
 type SeasonalTheme = 'diwali' | 'halloween' | 'none';
 
-function getSeasonalTheme(marketplace: Marketplace): SeasonalTheme {
+function getSeasonalTheme(marketplace: Marketplace, settings: StorefrontThemeSettings): SeasonalTheme {
   const timeZone = marketplace === 'IN' ? 'Asia/Kolkata' : 'America/New_York';
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone,
@@ -57,9 +57,9 @@ function getSeasonalTheme(marketplace: Marketplace): SeasonalTheme {
   const day = Number(parts.find((part) => part.type === 'day')?.value || 0);
 
   // Diwali 2026: Nov 8. Keep the India festive treatment for the celebration window.
-  if (marketplace === 'IN' && month === 11 && day >= 1 && day <= 10) return 'diwali';
+  if (marketplace === 'IN' && settings.indiaDiwaliEnabled) return 'diwali';
   // Halloween storefront treatment runs each October for US visitors.
-  if (marketplace === 'US' && month === 10) return 'halloween';
+  if (marketplace === 'US' && settings.usHalloweenEnabled && month === 10) return 'halloween';
   return 'none';
 }
 
