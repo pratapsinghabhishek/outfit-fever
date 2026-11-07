@@ -82,6 +82,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   onLogout,
   onViewProduct,
   onBackToStore,
+  themeSettings,
+  onSaveThemeSetting,
 }) => {
   const [activeTab, setActiveTab] = useState<'products' | 'editor' | 'collections' | 'messages' | 'analytics' | 'theme'>('products');
   const [searchFilter, setSearchFilter] = useState('');
