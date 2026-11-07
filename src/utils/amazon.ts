@@ -78,7 +78,7 @@ export function validateAmazonUrl(inputUrl: string, expectedMarketplace?: Market
   // to a specific regional field. Amazon's link.amazon short links are accepted in the
   // India field when generated from the Indian Associates account; the destination
   // should still be checked to confirm it opens the intended Amazon.in product.
-  if ((hostname === 'amzn.to' || hostname === 'link.amazon') && expectedMarketplace && expectedMarketplace !== 'IN') {
+  if ((hostname === 'amzn.to' && expectedMarketplace && expectedMarketplace !== 'US') || (hostname === 'link.amazon' && expectedMarketplace && expectedMarketplace !== 'IN')) {
     return {
       isValid: false,
       hostname,
