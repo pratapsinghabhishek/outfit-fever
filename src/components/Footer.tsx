@@ -95,7 +95,7 @@ export const Footer: React.FC<FooterProps> = ({
               Shop On Amazon
             </h4>
             <div className="space-y-2 text-xs">
-              {(Object.keys(MARKETPLACES) as Marketplace[]).map((key) => {
+              {(['IN', 'US'] as Marketplace[]).map((key) => {
                 const item = MARKETPLACES[key];
                 const isActive = key === selectedMarketplace;
                 return (
