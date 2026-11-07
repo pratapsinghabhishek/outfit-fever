@@ -2,7 +2,8 @@ import { Collection, Marketplace, OutfitComponent, ProductOutfit, ProductStatus,
 import { supabase, isSupabaseConfigured, SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase';
 import { validateAmazonUrl } from './amazon';
 
-const MARKETPLACE_PREF_KEY = 'outfit_fever_selected_marketplace';\n
+const MARKETPLACE_PREF_KEY = 'outfit_fever_selected_marketplace';
+
 export interface StorefrontThemeSettings {
   indiaDiwaliEnabled: boolean;
   usHalloweenEnabled: boolean;
