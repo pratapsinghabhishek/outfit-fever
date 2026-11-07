@@ -100,6 +100,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     productType: 'outfit',
     coverImagePath: null,
     coverImageUrl: null,
+    galleryImagePaths: [],
     status: 'draft',
     featured: false,
     sortOrder: 0,
@@ -122,6 +123,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [messageFilter, setMessageFilter] = useState<'all' | 'new' | 'read' | 'archived'>('all');
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const galleryFileInputRef = useRef<HTMLInputElement>(null);
   const collectionImageInputRef = useRef<HTMLInputElement>(null);
 
   // Analytics Metrics
@@ -170,6 +172,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       productType: 'outfit',
       coverImagePath: null,
       coverImageUrl: null,
+      galleryImagePaths: [],
       status: 'draft',
       featured: false,
       sortOrder: products.length,
@@ -191,7 +194,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
   const openEditProduct = (prod: ProductOutfit) => {
     setEditingProductId(prod.id);
-    setFormData({ ...prod });
+    setFormData({ ...prod, galleryImagePaths: prod.galleryImagePaths || [] });
     setFormComponents(prod.components ? [...prod.components] : []);
     setFormErrors({});
     setActionNotice(null);
@@ -248,6 +251,31 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         message: uploadRes.error || 'Failed to upload image. Please verify file format and size.',
       });
     }
+  };
+
+  const handleGalleryFilesUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    setUploadingImage(true);
+    setActionNotice(null);
+    const uploadedPaths: string[] = [];
+    const errors: string[] = [];
+    for (const file of files) {
+      const result = await uploadStorageImage(file, 'products');
+      if (result.success && result.storagePath) uploadedPaths.push(result.storagePath);
+      else errors.push(result.error || file.name + ' failed to upload');
+    }
+    setFormData((prev) => ({ ...prev, galleryImagePaths: [...(prev.galleryImagePaths || []), ...uploadedPaths] }));
+    setUploadingImage(false);
+    e.target.value = '';
+    setActionNotice({
+      type: errors.length ? 'error' : 'success',
+      message: errors.length ? uploadedPaths.length + ' gallery image(s) uploaded. ' + errors.join('; ') : uploadedPaths.length + ' gallery image(s) uploaded successfully.',
+    });
+  };
+
+  const removeGalleryImage = (index: number) => {
+    setFormData((prev) => ({ ...prev, galleryImagePaths: (prev.galleryImagePaths || []).filter((_, i) => i !== index) }));
   };
 
   const addComponentRow = () => {
@@ -364,6 +392,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         collectionId: formData.collectionId || null,
         productType: formData.productType || 'outfit',
         coverImagePath: formData.coverImagePath || null,
+        galleryImagePaths: formData.galleryImagePaths || [],
         status: finalStatus,
         featured: Boolean(formData.featured),
         sortOrder: Number(formData.sortOrder) || 0,
@@ -961,6 +990,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   >
                     <option value="outfit">Curated Outfit (Multi-Piece)</option>
                     <option value="single_item">Single Fashion Item</option>
+                    <option value="combo">Combo Outfit (Multiple Styled Pieces)</option>
                   </select>
                 </div>
 
@@ -1120,6 +1150,31 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 </div>
               </div>
 
+              {/* Section 2B: Additional Product Gallery */}
+              <div className="space-y-4 pt-4 border-t border-[#F0EAE0]">
+                <h3 className="font-serif text-lg font-bold text-[#171717]">Additional Product Photos</h3>
+                <p className="text-[11px] text-[#5C5549]">Upload multiple angles or detail shots. Visitors can switch photos using thumbnails beside the main image.</p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <input ref={galleryFileInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple className="hidden" onChange={handleGalleryFilesUpload} />
+                  <button type="button" disabled={uploadingImage} onClick={() => galleryFileInputRef.current?.click()} className="px-4 py-2 bg-[#171717] hover:bg-[#F36A2E] text-white text-xs uppercase font-bold tracking-wider rounded cursor-pointer disabled:opacity-50">
+                    <Upload className="w-3.5 h-3.5 inline mr-1.5" />Add Gallery Photos
+                  </button>
+                  <span className="text-[11px] text-[#888073]">{(formData.galleryImagePaths || []).length} additional photo(s)</span>
+                </div>
+                {(formData.galleryImagePaths || []).length > 0 && (
+                  <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 gap-3">
+                    {(formData.galleryImagePaths || []).map((path, index) => {
+                      const previewUrl = path.startsWith('http') ? path : uploadStorageImage;
+                      const publicUrl = path.startsWith('http') ? path : `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/product-images/${path}`;
+                      return <div key={path + index} className="relative aspect-[3/4] border border-[#DDD3C2] bg-[#EFE9DF] overflow-hidden rounded">
+                        <img src={publicUrl} alt={`Gallery photo ${index + 1}`} className="w-full h-full object-cover" />
+                        <button type="button" onClick={() => removeGalleryImage(index)} className="absolute top-1 right-1 bg-white text-red-600 rounded-full p-1 shadow" aria-label="Remove gallery photo"><X className="w-3 h-3" /></button>
+                      </div>;
+                    })}
+                  </div>
+                )}
+              </div>
+
               {/* Section 3: Shoppable Outfit Components */}
               <div className="space-y-4 pt-4 border-t border-[#F0EAE0]">
                 <div className="flex items-center justify-between">
@@ -1128,7 +1183,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       3. Shoppable Outfit Pieces ({formComponents.length})
                     </h3>
                     <p className="text-xs text-[#5C5549]">
-                      Each component contains independent Amazon affiliate URLs for India, USA, UK, and Canada.
+                      Add one piece for a single look or multiple pieces for a combo set. Add one India link and one US source link per piece; Amazon OneLink may localize eligible US-link clicks.
                     </p>
                   </div>
 
@@ -1222,10 +1277,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           Amazon Regional Affiliate URLs:
                         </label>
                         <p className="text-[10px] text-[#6E675C] mb-2">
-                          Paste the matching product's affiliate link from each country's Associates account. Each marketplace uses its own link and tracking ID; missing regional links stay unavailable (no US fallback).
+                          India uses its India Associates link. For US, UK and Canada shoppers, use the US Associates link; Amazon OneLink handles eligible international redirection when Adarsh has completed the OneLink country and tracking-ID setup.
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          {(Object.keys(MARKETPLACES) as Marketplace[]).map((mKey) => {
+                          {(['IN', 'US'] as Marketplace[]).map((mKey) => {
                             const market = MARKETPLACES[mKey];
                             const currentUrl = comp.affiliateUrls[mKey] || '';
                             const errorForUrl = formErrors[`comp_${idx}_url_${mKey}`];
