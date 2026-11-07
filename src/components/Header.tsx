@@ -29,6 +29,7 @@ export const Header: React.FC<HeaderProps> = ({
     { label: 'Men', path: '/men' },
     { label: 'Women', path: '/women' },
     { label: 'Collections', path: '/collections' },
+    { label: 'Combo Sets', path: '/combos' },
     { label: 'About', path: '/about' },
   ];
 
@@ -82,7 +83,7 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="px-3 py-1.5 border-b border-neutral-800 text-[10px] uppercase tracking-wider text-neutral-400 font-bold">
                 Select Shopping Destination
               </div>
-              {(Object.keys(MARKETPLACES) as Marketplace[]).map((key) => {
+              {(['IN', 'US'] as Marketplace[]).map((key) => {
                 const item = MARKETPLACES[key];
                 const isSelected = key === selectedMarketplace;
                 return (
@@ -112,7 +113,7 @@ export const Header: React.FC<HeaderProps> = ({
                 );
               })}
               <div className="p-2 border-t border-neutral-800 text-[10px] text-neutral-400 leading-tight">
-                Amazon links will direct exclusively to the selected store.
+                India uses Amazon.in. The US link can use Amazon OneLink to redirect eligible international shoppers to their local Amazon store.
               </div>
             </div>
           )}
