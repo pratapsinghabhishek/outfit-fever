@@ -42,9 +42,9 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="sticky top-0 z-40 bg-[#F6F1E8]/95 backdrop-blur-md border-b border-[#E7DFD1] transition-all duration-200">
       {/* Top micro banner: Amazon Affiliate statement & Selected Marketplace */}
-      <div className="bg-[#171717] text-[#F6F1E8] text-[11px] py-1.5 px-4 tracking-wider uppercase flex items-center justify-between font-sans">
+      <div className="seasonal-topbar bg-[#171717] text-[#F6F1E8] text-[11px] py-1.5 px-4 tracking-wider uppercase flex items-center justify-between font-sans">
         <div className="flex items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#F36A2E] animate-pulse"></span>
+          <span className="seasonal-dot w-1.5 h-1.5 rounded-full bg-[#F36A2E] animate-pulse"></span>
           <span className="hidden sm:inline font-medium text-xs tracking-widest text-[#E8DFD1]">
             Curated Fashion Discovery & Amazon Picks
           </span>
