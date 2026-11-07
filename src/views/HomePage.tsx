@@ -36,7 +36,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const publishedProducts = products.filter((p) => p.status === 'published');
 
   // Filter by search and category
-  const filteredProducts = publishedProducts.filter((p) => {
+  const filteredProducts = publishedProducts.filter((p) => p.productType !== 'combo').filter((p) => {
     const matchesSearch =
       !searchQuery ||
       p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
