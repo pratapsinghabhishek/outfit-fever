@@ -374,7 +374,12 @@ export async function toggleProductStatus(
       const { data: items, error: itemsError } = await supabase.from('outfit_items').select('name, affiliate_url_in, affiliate_url_us, affiliate_url_gb, affiliate_url_ca').eq('product_id', id);
       if (itemsError) return { success: false, error: itemsError.message };
       if (product.product_type === 'combo' && (items || []).length < 2) return { success: false, error: 'A Combo Outfit needs at least two shoppable pieces.' };
-      const marketFields = [['IN', 'affiliate_url_in'], ['US', 'affiliate_url_us']] as const;
+      const marketFields = [
+        ['IN', 'affiliate_url_in'],
+        ['US', 'affiliate_url_us'],
+        ['GB', 'affiliate_url_gb'],
+        ['CA', 'affiliate_url_ca'],
+      ] as const;
       let hasValidAffiliateUrl = false;
       for (const item of items || []) {
         const urls = marketFields.map(([market, field]) => ({ market, url: item[field] })).filter((entry) => Boolean(entry.url?.trim()));
