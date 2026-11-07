@@ -36,7 +36,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="pt-4 space-y-2">
               <h4 className="text-[10px] font-bold tracking-[0.25em] uppercase text-white">Follow the Edit</h4>
               <div className="flex flex-wrap gap-3 text-xs text-neutral-400">
-                <a href="https://www.instagram.com/mod_fashionista/" target="_blank" rel="noopener noreferrer" aria-label="Follow OUTFIT FEVER on Instagram" className="inline-flex items-center gap-1.5 hover:text-[#F36A2E] transition-colors">
+                <a href="https://www.instagram.com/outfitfever.offical/" target="_blank" rel="noopener noreferrer" aria-label="Follow OUTFIT FEVER on Instagram" className="inline-flex items-center gap-1.5 hover:text-[#F36A2E] transition-colors">
                   <Instagram className="w-4 h-4" />
                   Instagram
                 </a>
@@ -45,6 +45,13 @@ export const Footer: React.FC<FooterProps> = ({
                   Pinterest
                 </a>
               </div>
+            </div>
+            <div className="pt-3 border-t border-neutral-800">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-1">Website crafted by</p>
+              <a href="https://www.instagram.com/w.builderji/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs text-neutral-300 hover:text-[#F36A2E] transition-colors">
+                <Instagram className="w-3.5 h-3.5" /> w.builderji
+                <ExternalLink className="w-3 h-3" />
+              </a>
             </div>
           </div>
 
