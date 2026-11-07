@@ -917,7 +917,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <div>
                 <span className="font-bold">Amazon Associates Tag Notice:</span>
                 <p className="mt-0.5 leading-relaxed">
-                  URL validation verifies approved Amazon hostnames (<code>amazon.in</code>, <code>amazon.com</code>, <code>amazon.co.uk</code>, <code>amazon.ca</code>, <code>amzn.to</code>, <code>amzn.in</code>), but cannot verify your Associates program approval or tracking tag status. Ensure every link has been generated through your active Associates account.
+                  URL validation checks approved Amazon hostnames, including Amazon regional domains and supported Amazon short links, but cannot verify your Associates program approval or tracking tag status. Ensure every link has been generated through your active Associates account.
                 </p>
               </div>
             </div>
@@ -1164,7 +1164,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 {(formData.galleryImagePaths || []).length > 0 && (
                   <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 gap-3">
                     {(formData.galleryImagePaths || []).map((path, index) => {
-                      const previewUrl = path.startsWith('http') ? path : uploadStorageImage;
                       const publicUrl = path.startsWith('http') ? path : `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/product-images/${path}`;
                       return <div key={path + index} className="relative aspect-[3/4] border border-[#DDD3C2] bg-[#EFE9DF] overflow-hidden rounded">
                         <img src={publicUrl} alt={`Gallery photo ${index + 1}`} className="w-full h-full object-cover" />
@@ -1309,8 +1308,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                   <p className="text-[10px] text-red-600">{errorForUrl}</p>
                                 ) : (
                                   <p className="text-[9px] text-[#888073]">
-                                    Accepts {market.domain} or amzn shortlink
+                                    Accepts {market.domain} or supported Amazon shortlinks
                                   </p>
+                                )}
+                                {mKey === 'US' && (
+                                  <p className="text-[9px] leading-relaxed text-[#6E675C]">For eligible shoppers in the UK, Canada and other supported countries, Amazon OneLink may redirect this US link to their local Amazon store once the country and tracking ID are connected in Associates Central.</p>
+                                )}
                                 )}
                               </div>
                             );
