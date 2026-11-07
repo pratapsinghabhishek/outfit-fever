@@ -378,3 +378,9 @@
   .diwali-intro, .diwali-intro-diya-scene, .diwali-intro-brand, .diwali-intro-stars,
   .diwali-intro-halo, .diwali-fireworks-layer i { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Swap only the editorial campaign artwork during the Diwali theme. */
+.editorial-logo-diwali { display: none; }
+[data-season="diwali"] .editorial-logo-frame { background: transparent; border-color: rgba(236, 184, 87, .55); }
+[data-season="diwali"] .editorial-logo-normal { display: none; }
+[data-season="diwali"] .editorial-logo-diwali { display: block; }
