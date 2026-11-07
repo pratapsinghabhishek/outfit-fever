@@ -24,9 +24,8 @@ export function getSavedMarketplace(): Marketplace {
   if (typeof window === 'undefined') return 'IN';
   try {
     const saved = localStorage.getItem(MARKETPLACE_PREF_KEY) as Marketplace | null;
-    if (saved && (saved === 'IN' || saved === 'US' || saved === 'GB' || saved === 'CA')) {
-      return saved;
-    }
+    if (saved === 'IN' || saved === 'US') return saved;
+    if (saved === 'GB' || saved === 'CA') return 'US';
   } catch {
     // ignore
   }
@@ -84,6 +83,8 @@ function mapProductRecord(row: any, items: any[] = []): ProductOutfit {
     productType: row.product_type || 'outfit',
     coverImagePath: row.cover_image_path || null,
     coverImageUrl: getStorageImageUrl(row.cover_image_path),
+    galleryImagePaths: Array.isArray(row.gallery_image_paths) ? row.gallery_image_paths : [],
+    galleryImageUrls: (Array.isArray(row.gallery_image_paths) ? row.gallery_image_paths : []).map((path: string) => getStorageImageUrl(path)).filter(Boolean) as string[],
     status: row.status as ProductStatus,
     featured: Boolean(row.featured),
     sortOrder: row.sort_order || 0,
@@ -283,6 +284,8 @@ export async function saveProduct(
     });
     if (error) return { success: false, error: error.message };
     if (!savedId) return { success: false, error: 'The database did not confirm the product save.' };
+    const { error: galleryError } = await supabase.from('products').update({ gallery_image_paths: productData.galleryImagePaths || [] }).eq('id', savedId);
+    if (galleryError) return { success: false, error: 'Product saved, but gallery images could not be saved: ' + galleryError.message };
     const { data: refreshed } = await fetchProductBySlug(payload.slug || '');
     return { success: true, data: refreshed || undefined };
   } catch (err: any) {
@@ -381,6 +384,8 @@ export async function duplicateProduct(id: string): Promise<{
     });
     if (duplicateError) return { success: false, error: duplicateError.message };
     if (!duplicatedId) return { success: false, error: 'The database did not confirm the duplicate.' };
+    const { error: galleryError } = await supabase.from('products').update({ gallery_image_paths: original.gallery_image_paths || [] }).eq('id', duplicatedId);
+    if (galleryError) return { success: false, error: 'Duplicate created, but gallery images could not be copied: ' + galleryError.message };
     const { data: finalDuplicated } = await fetchProductBySlug(newSlug);
     return { success: true, data: finalDuplicated || undefined };
   } catch (err: any) {
