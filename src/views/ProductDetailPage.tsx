@@ -33,6 +33,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 }) => {
   const currentMarket = MARKETPLACES[selectedMarketplace] || MARKETPLACES.IN;
   const [copied, setCopied] = React.useState(false);
+  const galleryImages = [outfit.coverImageUrl || outfit.coverImagePath, ...(outfit.galleryImageUrls || [])].filter(Boolean) as string[];
+  const [activeImageIndex, setActiveImageIndex] = React.useState(0);
 
   // Keep shared URLs origin-relative so the same product slug works on pages.dev and the custom domain.
   const getProductShareUrl = () => {
@@ -110,21 +112,34 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
         {/* Left Column: Visual Showcase (Sticky on large screens) */}
         <div className="lg:col-span-5 xl:col-span-5">
           <div className="sticky top-28 space-y-4">
-            <div className="relative rounded-sm overflow-hidden border border-[#DDD3C2] bg-[#EFE9DF] shadow-md">
-              {(outfit.coverImageUrl || outfit.coverImagePath) ? (
-                <img
-                  src={outfit.coverImageUrl || outfit.coverImagePath || ''}
-                  alt={outfit.title}
-                  className="w-full aspect-[3/4] object-cover"
-                />
-              ) : (
-                <EditorialPlaceholder
-                  title={outfit.title}
-                  category={outfit.category}
-                  aspectRatio="portrait"
-                  showWatermark={true}
-                />
+            <div className="flex gap-3">
+              {galleryImages.length > 1 && (
+                <div className="hidden sm:flex flex-col gap-2 w-16 shrink-0 max-h-[620px] overflow-y-auto">
+                  {galleryImages.map((image, index) => (
+                    <button key={image + index} type="button" onClick={() => setActiveImageIndex(index)} className={"w-16 aspect-[3/4] overflow-hidden border-2 rounded-sm " + (activeImageIndex === index ? "border-[#F36A2E]" : "border-[#DDD3C2"])} aria-label={"View photo " + (index + 1)}>
+                      <img src={image} alt={outfit.title + " view " + (index + 1)} className="w-full h-full object-cover" />
+                    </button>
+                  ))}
+                </div>
               )}
+              <div className="min-w-0 flex-1">
+                <div className="relative rounded-sm overflow-hidden border border-[#DDD3C2] bg-[#EFE9DF] shadow-md">
+                  {galleryImages.length ? (
+                    <img src={galleryImages[Math.min(activeImageIndex, galleryImages.length - 1)]} alt={outfit.title} className="w-full aspect-[3/4] object-cover" />
+                  ) : (
+                    <EditorialPlaceholder title={outfit.title} category={outfit.category} aspectRatio="portrait" showWatermark={true} />
+                  )}
+                </div>
+                {galleryImages.length > 1 && (
+                  <div className="sm:hidden flex gap-2 overflow-x-auto py-2">
+                    {galleryImages.map((image, index) => (
+                      <button key={image + index} type="button" onClick={() => setActiveImageIndex(index)} className={"w-14 shrink-0 aspect-[3/4] overflow-hidden border-2 rounded-sm " + (activeImageIndex === index ? "border-[#F36A2E]" : "border-[#DDD3C2"])} aria-label={"View photo " + (index + 1)}>
+                        <img src={image} alt={outfit.title + " view " + (index + 1)} className="w-full h-full object-cover" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Editorial Capsule Notice */}
@@ -134,7 +149,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 <span>Outfit Editorial Notes</span>
               </div>
               <p className="leading-relaxed">
-                This curation contains {outfit.components.length} separately shoppable pieces. Where a link is available for your selected marketplace, the piece opens its Amazon product page. This site does not process payments or add checkout markups.
+                This {outfit.productType === 'combo' ? 'combo set' : 'curation'} contains {outfit.components.length} separately shoppable pieces. Where a link is available for your selected marketplace, the piece opens its Amazon product page. This site does not process payments or add checkout markups.
               </p>
             </div>
           </div>
@@ -199,7 +214,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
             {/* Quick Country Pill Switchers */}
             <div className="flex flex-wrap items-center gap-1.5">
-              {(Object.keys(MARKETPLACES) as Marketplace[]).map((mKey) => {
+              {(['IN', 'US'] as Marketplace[]).map((mKey) => {
                 const isSelected = mKey === selectedMarketplace;
                 const m = MARKETPLACES[mKey];
                 return (
@@ -228,7 +243,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             <div className="flex items-center justify-between">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#171717] flex items-center gap-2">
                 <Layers className="w-5 h-5 text-[#F36A2E]" />
-                <span>Shoppable Outfit Pieces ({outfit.components.length})</span>
+                <span>{outfit.productType === 'combo' ? 'Shoppable Combo Pieces' : 'Shoppable Outfit Pieces'} ({outfit.components.length})</span>
               </h2>
               <span className="text-xs text-[#6B6356] font-medium hidden sm:inline">
                 Direct Amazon Links
@@ -300,6 +315,11 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                           <span className="text-[10px] text-[#807769] uppercase tracking-wider font-medium">
                             {isFallback ? 'Opens the US Amazon listing; price, stock and international delivery are set by Amazon' : 'Opens Amazon product page'}
                           </span>
+                          {selectedMarketplace === 'US' && (
+                            <p className="basis-full text-[11px] leading-relaxed text-[#6E675C]">
+                              Shopping from the UK, Canada or another supported country? Tap the link above. If Amazon OneLink is enabled for your country, Amazon will redirect you to the matching local store.
+                            </p>
+                          )}
                         </div>
                       ) : (
                         <div className="p-3 bg-[#FAF7F2] border border-[#E8DFC2] text-xs text-[#6B6150] rounded-sm w-full flex items-start gap-2">
