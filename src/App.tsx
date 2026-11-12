@@ -151,7 +151,8 @@ export default function App() {
     const meta = product
       ? { title: product.title + ' | OUTFIT FEVER', description: product.description.slice(0, 155) }
       : routeMeta[path] || { title: 'OUTFIT FEVER — Independent Fashion Lookbook', description: 'Independent fashion discovery, considered outfit edits and individual style finds.' };
-    const canonicalUrl = 'https://outfitfever.store' + (adminRoute ? '/admin' : path);
+    const canonicalPath = path === '/' ? '/' : path + '/';
+    const canonicalUrl = 'https://outfitfever.store' + (adminRoute ? '/admin/' : canonicalPath);
     const setMeta = (selector: string, attribute: string, value: string) => {
       let element = document.querySelector(selector) as HTMLMetaElement | null;
       if (!element) {
@@ -168,7 +169,8 @@ export default function App() {
       robots.name = 'robots';
       document.head.appendChild(robots);
     }
-    robots.content = adminRoute ? 'noindex, nofollow' : 'index, follow';
+    const emptyComboPage = path === '/combos' && !products.some((item) => item.status === 'published' && item.productType === 'combo');
+    robots.content = adminRoute ? 'noindex, nofollow' : emptyComboPage ? 'noindex, follow' : 'index, follow';
     document.title = adminRoute ? 'Private Admin | OUTFIT FEVER' : meta.title;
     setMeta('meta[name="description"]', 'content', meta.description);
     setMeta('meta[property="og:title"]', 'content', meta.title);
