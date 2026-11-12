@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Collection, Marketplace, ProductOutfit } from '../types';
+import { Collection, Marketplace, MARKETPLACES, ProductOutfit } from '../types';
 import { OutfitCard } from '../components/OutfitCard';
 import { EmptyState } from '../components/EmptyState';
 import { ArrowRight, Sparkles, AlertCircle, Compass, Layers, ShieldCheck, Tag, RefreshCw } from 'lucide-react';
