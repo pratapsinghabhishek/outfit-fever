@@ -41,7 +41,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
     if (typeof window === 'undefined') return '';
     // Use the current origin so shared links automatically use the custom domain
     // after it is connected, without changing product slugs or stored data.
-    return new URL(`/p/${encodeURIComponent(outfit.slug)}`, window.location.origin).toString();
+    return new URL(`/p/${encodeURIComponent(outfit.slug)}/`, window.location.origin).toString();
   };
 
   const handleCopyLink = async () => {
