@@ -27,7 +27,7 @@ export const LegalPages: React.FC<LegalPageProps> = ({ type, onBack }) => {
           {isPrivacy ? 'Privacy Policy' : 'Terms of Service'}
         </h1>
         <p className="text-sm text-[#5C5549] font-sans">
-          Effective Date: November 4, 2026
+          Effective Date: November 12, 2026
         </p>
       </div>
 
@@ -51,7 +51,7 @@ export const LegalPages: React.FC<LegalPageProps> = ({ type, onBack }) => {
 
             <h2 className="font-serif text-xl font-bold text-[#171717]">4. Anonymous Storefront Analytics</h2>
             <p>
-              We collect limited first-party storefront activity counts such as public page views, product detail views and clicks on outbound Amazon links. A random session identifier is stored in sessionStorage for the current browser tab session so we can count approximate sessions; it is not linked to your name or email. We do not store raw IP addresses, names, email addresses or the products you purchase. Some browsers or privacy tools may block these events, so counts are estimates rather than a complete record of every visitor. Analytics records are accessible only to authorized administrators and are used to understand storefront performance.
+              We collect limited first-party storefront activity counts such as public page views, product detail views and clicks on outbound Amazon links. A random session identifier is stored in sessionStorage for the current browser tab session so we can count approximate sessions; it is not linked to your name or email. Our analytics table does not store raw IP addresses, names, email addresses or the products you purchase. For contact-form abuse prevention, Cloudflare Turnstile processes an anti-spam verification request and may receive your IP address and browser/device signals. Our server also derives a salted, one-way SHA-256 hash from the network identifier for rate limiting; the hash, rather than the raw address, is stored in a restricted rate-limit table. Some browsers or privacy tools may block analytics events, so counts are estimates rather than a complete record of every visitor. Analytics records are accessible only to authorized administrators and are used to understand storefront performance.
             </p>
 
             <h2 className="font-serif text-xl font-bold text-[#171717]">5. Contact & Editorial Inquiries</h2>
