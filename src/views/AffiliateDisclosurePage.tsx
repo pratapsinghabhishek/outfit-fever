@@ -24,7 +24,7 @@ export const AffiliateDisclosurePage: React.FC<AffiliateDisclosurePageProps> = (
           Affiliate Disclosure
         </h1>
         <p className="text-sm text-[#5C5549] font-sans">
-          Last updated: November 4, 2026
+          Last updated: November 12, 2026
         </p>
       </div>
 
@@ -35,7 +35,10 @@ export const AffiliateDisclosurePage: React.FC<AffiliateDisclosurePageProps> = (
           <span>Affiliate Link Disclosure</span>
         </h2>
         <p className="text-base text-[#171717] font-semibold leading-relaxed font-sans">
-          Some product links may be affiliate links. A commission is earned only when an eligible, approved tracking link leads to a qualifying purchase.
+          As an Amazon Associate I earn from qualifying purchases.
+        </p>
+        <p className="text-sm text-[#2C261E] font-normal leading-relaxed font-sans">
+          Some product links are affiliate links and are marked “(paid link)”. If you click one and make a qualifying purchase, the site operator may earn a commission at no additional cost to you.
         </p>
         <p className="text-sm text-[#2C261E] font-normal leading-relaxed font-sans">
           Some links on this site may be affiliate links. If a visitor clicks a tagged link and makes a qualifying purchase, the site owner may earn a commission at no additional cost to the visitor. The site owner must be approved by the applicable Amazon Associates programme before publishing tagged links for that marketplace.
