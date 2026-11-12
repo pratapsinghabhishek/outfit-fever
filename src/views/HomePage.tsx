@@ -394,11 +394,12 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-[#E5DDD0] pb-6">
           <div>
             <span className="text-[10px] tracking-[0.3em] uppercase text-[#888073] font-bold">
-              The Wardrobe Catalog
+              The Individual Wardrobe
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl font-black text-[#171717] tracking-tight uppercase mt-1">
-              Curated Outfits
+              Individual Pieces &amp; Outfit Edits
             </h2>
+            <p className="mt-2 max-w-xl text-xs leading-relaxed text-[#6B6356]">A focused edit of single pieces and complete outfit ideas. Combo Sets are kept in their own wardrobe above.</p>
           </div>
 
           {/* Category Filter Pills */}
