@@ -57,6 +57,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   const featuredOutfits = publishedProducts.filter((p) => p.featured && p.productType !== 'combo');
   const comboSets = publishedProducts.filter((p) => p.productType === 'combo');
+  const heroFeature = featuredOutfits[0] || publishedProducts.find((p) => p.productType !== 'combo');
 
   const categories = [
     { id: 'all', label: 'All Curations' },
@@ -151,52 +152,64 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             </div>
 
-            {/* Right Editorial Campaign Graphic Billboard */}
+            {/* Editorial hero feature — uses a real published pick instead of a static brand panel */}
             <div className="lg:col-span-5 min-w-0 flex justify-center">
-              <div className="w-full max-w-md bg-gradient-to-br from-[#24211D] to-[#141312] border border-[#3E382E] p-5 sm:p-8 rounded-sm shadow-2xl space-y-6 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-[#F36A2E]/10 rounded-full blur-2xl pointer-events-none"></div>
-
-                <div className="flex items-center justify-between border-b border-white/10 pb-4 text-[10px] tracking-[0.25em] uppercase text-neutral-400">
-                  <span className="text-[#F36A2E] font-bold">OUTFIT FEVER EDITORIAL</span>
-                  <span>SEASON 2026</span>
+              <div className="relative w-full max-w-[430px]">
+                <div className="absolute -right-3 -top-4 z-20 flex h-20 w-20 rotate-6 flex-col items-center justify-center rounded-full border border-[#F36A2E]/70 bg-[#171717] text-center shadow-xl sm:-right-5 sm:-top-5 sm:h-24 sm:w-24">
+                  <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-[#F36A2E]">OUTFIT</span>
+                  <span className="font-serif text-xl italic text-white sm:text-2xl">FEVER</span>
+                  <span className="text-[7px] uppercase tracking-[0.18em] text-white/55">THE EDIT</span>
                 </div>
-
-                <div className="space-y-4 py-4">
-                  <div className="editorial-logo-frame w-full h-[112px] sm:h-[128px] bg-white rounded-sm overflow-hidden border border-white/10 shadow-lg relative">
-                    <img
-                      src="/assets/outfit-fever-brand-banner.png"
-                      alt="OUTFIT FEVER — Fashion, Apparel, Collection"
-                      className="editorial-logo-normal w-full h-full object-cover object-center"
-                      loading="eager"
-                      decoding="async"
-                    />
-                    <img
-                      src="/assets/diwali-brand-banner.jpg"
-                      alt="OUTFIT FEVER Diwali — Fashion, Apparel, Collection"
-                      className="editorial-logo-diwali w-full h-full object-cover object-center"
-                      loading="eager"
-                      decoding="async"
-                    />
+                <button
+                  type="button"
+                  onClick={() => heroFeature && onSelectOutfit(heroFeature.slug)}
+                  disabled={!heroFeature}
+                  aria-label={heroFeature ? 'Explore ' + heroFeature.title : 'Featured edit'}
+                  className="group relative block w-full overflow-hidden border border-white/15 bg-[#2A2621] text-left shadow-2xl disabled:cursor-default"
+                >
+                  <div className="aspect-[4/5] overflow-hidden">
+                    {heroFeature?.coverImageUrl ? (
+                      <img
+                        src={heroFeature.coverImageUrl}
+                        alt={heroFeature.title}
+                        className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.045]"
+                        loading="eager"
+                        fetchPriority="high"
+                        decoding="async"
+                      />
+                    ) : (
+                      <img
+                        src="/assets/outfit-fever-brand-banner.png"
+                        alt="OUTFIT FEVER editorial"
+                        className="h-full w-full object-cover"
+                        loading="eager"
+                        decoding="async"
+                      />
+                    )}
                   </div>
-                  <div className="text-center space-y-1">
-                    <h3 className="font-serif text-2xl font-bold uppercase tracking-wider text-white">
-                      {isDiwali ? 'The Diwali Edit' : 'Curated Runway Capsules'}
-                    </h3>
-                    <p className="text-xs text-neutral-400 max-w-xs mx-auto leading-relaxed">
-                      {isDiwali ? 'A little extra glow for your festive wardrobe. Discover considered looks for the celebrations.' : 'Considered outfit edits with direct links to regional Amazon storefronts where available.'}
-                    </p>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/95 via-[#171717]/10 to-transparent" />
+                  <div className="absolute left-5 right-5 top-5 flex items-center justify-between text-[8px] font-bold uppercase tracking-[0.2em] text-white/75 sm:left-7 sm:right-7 sm:top-7">
+                    <span>OUTFIT FEVER / EDITORIAL</span>
+                    <span>01 — 12</span>
                   </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3 pt-2 text-center text-[10px] tracking-wider uppercase font-mono">
-                  <div className="p-3 bg-white/5 border border-white/10 rounded">
-                    <div className="text-[#F36A2E] font-bold text-sm font-sans">M / W</div>
-                    <div className="text-neutral-400">Men &amp; Women</div>
+                  <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-7">
+                    <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-[#F36A2E]">
+                      {heroFeature?.productType === 'single_item' ? 'The individual edit' : 'The editor’s selection'}
+                    </span>
+                    <h2 className="mt-2 line-clamp-2 max-w-sm font-serif text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
+                      {heroFeature?.title || 'A considered wardrobe starts here.'}
+                    </h2>
+                    <div className="mt-5 flex items-center justify-between border-t border-white/25 pt-4 text-[9px] font-bold uppercase tracking-[0.18em] text-white">
+                      <span>{heroFeature?.category || 'Curated fashion discovery'}</span>
+                      <span className="inline-flex items-center gap-2 text-[#F36A2E]">
+                        Discover the pick <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </span>
+                    </div>
                   </div>
-                  <div className="p-3 bg-white/5 border border-white/10 rounded">
-                    <div className="text-white font-bold text-sm font-sans">NO CART</div>
-                    <div className="text-neutral-400">Checkout on Amazon</div>
-                  </div>
+                </button>
+                <div className="mt-4 flex items-center justify-between gap-3 text-[8px] uppercase tracking-[0.2em] text-neutral-400">
+                  <span>Independent fashion curation</span>
+                  <span>{MARKETPLACES[selectedMarketplace]?.flag} {MARKETPLACES[selectedMarketplace]?.name}</span>
                 </div>
               </div>
             </div>
