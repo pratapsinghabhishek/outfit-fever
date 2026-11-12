@@ -129,9 +129,39 @@ export default function App() {
   const [catalogError, setCatalogError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
-  // Keep private admin routes out of search results and set a clear page title.
+  // Keep private admin routes out of search results and give every public route a
+  // stable canonical URL and page-specific social/search metadata.
   useEffect(() => {
     const adminRoute = currentPath.startsWith('/admin');
+    const path = currentPath.split('?')[0].replace(/\/$/, '') || '/';
+    const productSlug = path.startsWith('/p/') ? path.slice(3) : '';
+    const product = products.find((item) => item.slug === productSlug);
+    const routeMeta: Record<string, { title: string; description: string }> = {
+      '/': { title: 'OUTFIT FEVER — Independent Fashion Lookbook', description: 'Explore an independent fashion lookbook of considered outfit edits and individual style finds. Transparent affiliate links to Amazon where available.' },
+      '/men': { title: "Men's Fashion Edit | OUTFIT FEVER", description: "Explore men's fashion picks and considered outfit edits, with clear affiliate disclosures and links to Amazon where available." },
+      '/women': { title: "Women's Fashion Edit | OUTFIT FEVER", description: "Explore women's fashion picks and considered outfit edits, with clear affiliate disclosures and links to Amazon where available." },
+      '/collections': { title: 'Fashion Collections | OUTFIT FEVER', description: 'Browse themed fashion collections and independent editorial selections from OUTFIT FEVER.' },
+      '/combos': { title: 'Combo Sets | OUTFIT FEVER', description: 'Explore complete, separately curated outfit combinations. Each published set lists its individual pieces and shopping destinations.' },
+      '/about': { title: 'About OUTFIT FEVER | Independent Fashion Discovery', description: 'Learn about the editorial approach behind OUTFIT FEVER, an independent fashion discovery lookbook.' },
+      '/contact': { title: 'Contact OUTFIT FEVER', description: 'Contact the OUTFIT FEVER editorial team with styling suggestions, feedback or partnership inquiries.' },
+      '/affiliate-disclosure': { title: 'Affiliate Disclosure | OUTFIT FEVER', description: 'Read how OUTFIT FEVER uses clearly labelled affiliate links and earns commissions from qualifying purchases.' },
+      '/privacy': { title: 'Privacy Policy | OUTFIT FEVER', description: 'Read the OUTFIT FEVER privacy policy and learn how limited site analytics and contact submissions are handled.' },
+      '/terms': { title: 'Terms of Service | OUTFIT FEVER', description: 'Read the terms governing use of the OUTFIT FEVER independent fashion discovery website.' },
+    };
+    const meta = product
+      ? { title: product.title + ' | OUTFIT FEVER', description: product.description.slice(0, 155) }
+      : routeMeta[path] || { title: 'OUTFIT FEVER — Independent Fashion Lookbook', description: 'Independent fashion discovery, considered outfit edits and individual style finds.' };
+    const canonicalUrl = 'https://outfitfever.store' + (adminRoute ? '/admin' : path);
+    const setMeta = (selector: string, attribute: string, value: string) => {
+      let element = document.querySelector(selector) as HTMLMetaElement | null;
+      if (!element) {
+        element = document.createElement('meta');
+        const [key, keyValue] = selector.match(/\[(name|property)="([^"]+)"\]/)?.slice(1) || [];
+        if (key && keyValue) element.setAttribute(key, keyValue);
+        document.head.appendChild(element);
+      }
+      element.setAttribute(attribute, value);
+    };
     let robots = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
     if (!robots) {
       robots = document.createElement('meta');
@@ -139,8 +169,21 @@ export default function App() {
       document.head.appendChild(robots);
     }
     robots.content = adminRoute ? 'noindex, nofollow' : 'index, follow';
-    document.title = adminRoute ? 'Private Admin | OUTFIT FEVER' : 'OUTFIT FEVER — Curated Fashion Discovery';
-  }, [currentPath]);
+    document.title = adminRoute ? 'Private Admin | OUTFIT FEVER' : meta.title;
+    setMeta('meta[name="description"]', 'content', meta.description);
+    setMeta('meta[property="og:title"]', 'content', meta.title);
+    setMeta('meta[property="og:description"]', 'content', meta.description);
+    setMeta('meta[property="og:url"]', 'content', canonicalUrl);
+    setMeta('meta[name="twitter:title"]', 'content', meta.title);
+    setMeta('meta[name="twitter:description"]', 'content', meta.description);
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = canonicalUrl;
+  }, [currentPath, products]);
   // Record public page and product views. Admin routes are excluded.
   useEffect(() => {
     if (currentPath.startsWith('/admin')) return;
