@@ -62,7 +62,7 @@ const setMeta = (html, title, description, canonical, image, robots) => {
 const writeRoute = async (route, title, description, content, image, robots = "index, follow") => {
   const destination = route === "/" ? path.join(outDir, "index.html") : path.join(outDir, route.slice(1), "index.html");
   if (route !== "/") await mkdir(path.dirname(destination), { recursive: true });
-  let html = setMeta(template, title, description, "https://outfitfever.store" + route, image || "https://outfitfever.store/assets/outfit-fever-brand-banner.png", robots);
+  let html = setMeta(template, title, description, "https://outfitfever.store" + (route === "/" ? "/" : route + "/"), image || "https://outfitfever.store/assets/outfit-fever-brand-banner.png", robots);
   const year = new Date().getUTCFullYear();
   html = html.replace('<div id="root"></div>', '<div id="root">' + nav + '<main class="seo-shell">' + content + disclosure + '<footer class="seo-footer">© ' + year + ' OUTFIT FEVER · Independent fashion discovery. Purchases, payments, delivery and returns are handled by Amazon.</footer></main></div>');
   await writeFile(destination, html, "utf8");
@@ -99,6 +99,6 @@ const simplePages = [
 for (const page of simplePages) await writeRoute(page[0], page[1], page[2], page[3]);
 const sitemapRoutes = ["/", "/men", "/women", "/collections", "/about", "/contact", "/affiliate-disclosure", "/privacy", "/terms", ...products.map((p) => "/p/" + p.slug)];
 const today = new Date().toISOString().slice(0, 10);
-const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + sitemapRoutes.map((route) => "  <url><loc>https://outfitfever.store" + route + "</loc><lastmod>" + today + "</lastmod></url>").join("\n") + "\n</urlset>\n";
+const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + sitemapRoutes.map((route) => "  <url><loc>https://outfitfever.store" + (route === "/" ? "/" : route + "/") + "</loc><lastmod>" + today + "</lastmod></url>").join("\n") + "\n</urlset>\n";
 await writeFile(path.join(outDir, "sitemap.xml"), sitemap, "utf8");
 console.log("Prerendered " + products.length + " product pages and " + (landingPages.length + simplePages.length) + " public landing pages; sitemap contains " + sitemapRoutes.length + " URLs.");
