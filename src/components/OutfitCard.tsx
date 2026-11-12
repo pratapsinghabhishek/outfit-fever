@@ -26,9 +26,11 @@ export const OutfitCard: React.FC<OutfitCardProps> = ({
   const isAvailableInSelectedMarket = availableCount > 0;
 
   return (
-    <article
+    <button
+      type="button"
       onClick={() => onSelect(outfit.slug)}
-      className="group flex flex-col bg-white border border-[#E5DDD0] rounded-sm overflow-hidden hover:border-[#171717] hover:shadow-xl transition-all duration-300 cursor-pointer editorial-card"
+      aria-label={`Explore ${outfit.title}`}
+      className="group flex w-full flex-col bg-white border border-[#E5DDD0] rounded-sm overflow-hidden text-left hover:border-[#171717] hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F36A2E] focus-visible:ring-offset-2 transition-all duration-300 cursor-pointer editorial-card"
     >
       {/* Visual Header / Cover Image or Branded Editorial Placeholder */}
       <div className="relative overflow-hidden bg-[#EFE9DF]">
@@ -116,6 +118,6 @@ export const OutfitCard: React.FC<OutfitCardProps> = ({
           </span>
         </div>
       </div>
-    </article>
+    </button>
   );
 };
