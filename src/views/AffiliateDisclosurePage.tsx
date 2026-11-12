@@ -70,14 +70,15 @@ export const AffiliateDisclosurePage: React.FC<AffiliateDisclosurePageProps> = (
             Supported Regional Marketplaces
           </h3>
           <p>
-            The storefront supports the following regional Amazon destinations. Only marketplaces where the site owner has an approved Associates account should have affiliate links enabled:
+            The currently published product links on this website use these approved Associates marketplaces:
           </p>
           <ul className="list-disc pl-5 space-y-1 pt-1 text-xs sm:text-sm">
-            <li><strong>India:</strong> amazon.in and amzn.in short-links</li>
-            <li><strong>United States:</strong> amazon.com and amzn.to short-links</li>
-            <li><strong>United Kingdom:</strong> amazon.co.uk and amzn.to short-links</li>
-            <li><strong>Canada:</strong> amazon.ca and amzn.to short-links</li>
+            <li><strong>India:</strong> amazon.in — India Associates tracking ID</li>
+            <li><strong>United States:</strong> amazon.com — US Associates tracking ID</li>
           </ul>
+          <p className="text-xs text-[#6B6356]">
+            Other Amazon marketplaces are not advertised as supported affiliate destinations unless and until the site operator has the required programme approval and adds correctly tagged links for that marketplace.
+          </p>
           <p className="pt-2 text-xs text-[#6B6356]">
             Our platform does NOT automatically redirect visitors to a different country if a product is unavailable in their chosen marketplace. Instead, we explicitly notify you that the item is unavailable in your selected region.
           </p>
