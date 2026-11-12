@@ -42,7 +42,12 @@ export const ComboSetsPage: React.FC<ComboSetsPageProps> = ({
           ))}
         </div>
       ) : (
-        <EmptyState categoryName="Combo Sets" title="No Combo Sets Yet" subtitle="New head-to-toe combinations will appear here soon." />
+        <EmptyState
+          categoryName="Combo Sets"
+          title="The next complete look is being styled."
+          subtitle="No combo set has been published yet. Individual pieces and curated outfits remain available in the main lookbook — each combo will appear here once its separate pieces and shopping links are ready."
+          onResetFilter={() => onNavigate('/')}
+        />
       )}
     </div>
   );

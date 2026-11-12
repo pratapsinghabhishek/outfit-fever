@@ -26,9 +26,11 @@ export const OutfitCard: React.FC<OutfitCardProps> = ({
   const isAvailableInSelectedMarket = availableCount > 0;
 
   return (
-    <article
+    <button
+      type="button"
       onClick={() => onSelect(outfit.slug)}
-      className="group flex flex-col bg-white border border-[#E5DDD0] rounded-sm overflow-hidden hover:border-[#171717] hover:shadow-xl transition-all duration-300 cursor-pointer editorial-card"
+      aria-label={`Explore ${outfit.title}`}
+      className="group flex w-full flex-col bg-white border border-[#E5DDD0] rounded-sm overflow-hidden text-left hover:border-[#171717] hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F36A2E] focus-visible:ring-offset-2 transition-all duration-300 cursor-pointer editorial-card"
     >
       {/* Visual Header / Cover Image or Branded Editorial Placeholder */}
       <div className="relative overflow-hidden bg-[#EFE9DF]">
@@ -55,6 +57,12 @@ export const OutfitCard: React.FC<OutfitCardProps> = ({
           </span>
           {outfit.productType === 'combo' && (
             <span className="px-2 py-0.5 text-[9px] uppercase tracking-[0.2em] font-bold bg-[#F36A2E] text-white rounded-none shadow-sm">Combo Set</span>
+          )}
+          {outfit.productType === 'single_item' && (
+            <span className="px-2 py-0.5 text-[9px] uppercase tracking-[0.2em] font-bold bg-white/95 text-[#171717] rounded-none shadow-sm">Individual Pick</span>
+          )}
+          {outfit.productType === 'outfit' && (
+            <span className="px-2 py-0.5 text-[9px] uppercase tracking-[0.2em] font-bold bg-white/95 text-[#171717] rounded-none shadow-sm">Outfit Edit</span>
           )}
           {outfit.featured && (
             <span className="px-2 py-0.5 text-[9px] uppercase tracking-[0.2em] font-bold bg-[#F36A2E] text-white rounded-none shadow-sm">
@@ -116,6 +124,6 @@ export const OutfitCard: React.FC<OutfitCardProps> = ({
           </span>
         </div>
       </div>
-    </article>
+    </button>
   );
 };
