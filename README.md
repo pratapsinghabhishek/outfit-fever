@@ -1,5 +1,39 @@
 # OUTFIT FEVER — Curated Fashion Discovery & Amazon Affiliate Storefront
 
+**Live:** https://outfit-fever.pages.dev
+**Type:** Freelance project — built for a friend's fashion business
+
+## What this is
+
+A curated fashion discovery storefront. Visitors browse editorial outfits and buy directly on Amazon in their country (India, USA, UK, Canada). No cart or checkout on this site — all purchases happen on Amazon.
+
+## Tech stack
+
+- React 19 + TypeScript + Vite
+- Tailwind CSS 4
+- Supabase (Postgres, Auth, Row Level Security)
+- Cloudflare Pages (hosting)
+- Node.js 20+
+
+## What I built
+
+- Editorial storefront with multi-country marketplace routing
+- Admin dashboard (`/admin`) with Supabase Auth and no public sign-up
+- Affiliate link validation with `(paid link)` labelling and `sponsored nofollow` links
+- Prerendered pages for SEO and Pinterest
+- Supabase setup and Cloudflare deployment docs
+
+## Run it locally
+
+```bash
+npm install
+cp .env.example .env.local
+# add your Supabase URL and key in .env.local
+npm run dev
+```
+
+---
+
 **OUTFIT FEVER** is a luxury digital fashion discovery platform and Amazon Associates affiliate storefront. It is engineered with an editorial lookbook aesthetic, distinct multi-regional marketplace routing (India, USA, UK, Canada), and a protected administrator dashboard.
 
 ---
