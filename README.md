@@ -1,6 +1,6 @@
 # OUTFIT FEVER — Curated Fashion Discovery & Amazon Affiliate Storefront
 
-**Live:** https://outfit-fever.pages.dev
+**Live:** https://outfitfever.store
 **Type:** Freelance project — built for a friend's fashion business
 
 ## What this is
