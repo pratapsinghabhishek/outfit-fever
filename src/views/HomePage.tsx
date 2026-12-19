@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Collection, Marketplace, MARKETPLACES, ProductOutfit } from '../types';
 import { OutfitCard } from '../components/OutfitCard';
 import { EmptyState } from '../components/EmptyState';
@@ -34,6 +34,109 @@ export const HomePage: React.FC<HomePageProps> = ({
   onSelectCollection,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const heroCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const heroRef = useRef<HTMLElement | null>(null);
+
+  // Golden silk-wave canvas + mouse parallax for the hero background.
+  useEffect(() => {
+    const canvas = heroCanvasRef.current;
+    const hero = heroRef.current;
+    if (!canvas || !hero) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf = 0;
+    let t = 0;
+    let mx = 0.5;
+    let my = 0.5;
+    let tx = 0.5;
+    let ty = 0.5;
+    const resize = () => {
+      const r = hero.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.max(1, Math.floor(r.width * dpr));
+      canvas.height = Math.max(1, Math.floor(r.height * dpr));
+    };
+    resize();
+    window.addEventListener('resize', resize);
+    const onMove = (e: PointerEvent) => {
+      const r = hero.getBoundingClientRect();
+      tx = (e.clientX - r.left) / Math.max(1, r.width);
+      ty = (e.clientY - r.top) / Math.max(1, r.height);
+    };
+    hero.addEventListener('pointermove', onMove);
+    const ribbons = [
+      { amp: 0.16, freq: 1.15, speed: 0.55, y: 0.30, width: 130, hue: 'rgba(243,210,122,ALPHA)' },
+      { amp: 0.20, freq: 0.85, speed: 0.38, y: 0.52, width: 190, hue: 'rgba(212,175,55,ALPHA)' },
+      { amp: 0.13, freq: 1.5, speed: 0.72, y: 0.72, width: 100, hue: 'rgba(255,243,196,ALPHA)' },
+      { amp: 0.24, freq: 0.62, speed: 0.27, y: 0.88, width: 240, hue: 'rgba(168,124,32,ALPHA)' },
+    ];
+    const draw = () => {
+      const W = canvas.width;
+      const H = canvas.height;
+      mx += (tx - mx) * 0.045;
+      my += (ty - my) * 0.045;
+      hero.style.setProperty('--of-mx', String(mx));
+      hero.style.setProperty('--of-my', String(my));
+      ctx.clearRect(0, 0, W, H);
+      // flowing golden glow orbs (gradient mesh)
+      const orbs: Array<[number, number, number, string]> = [
+        [0.78 + (mx - 0.5) * 0.10, 0.16 + (my - 0.5) * 0.08, 0.55, 'rgba(212,175,55,0.34)'],
+        [0.12 - (mx - 0.5) * 0.08, 0.92 - (my - 0.5) * 0.06, 0.48, 'rgba(243,106,46,0.20)'],
+        [0.45 + Math.sin(t * 0.22) * 0.06, 0.55 + Math.cos(t * 0.18) * 0.05, 0.42, 'rgba(243,210,122,0.16)'],
+      ];
+      for (const [ox, oy, orad, col] of orbs) {
+        const g = ctx.createRadialGradient(ox * W, oy * H, 0, ox * W, oy * H, orad * Math.max(W, H));
+        g.addColorStop(0, col);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+      }
+      // silk ribbons: layered sine waves with soft gradient fill
+      ribbons.forEach((rb, i) => {
+        const baseY = rb.y * H + (my - 0.5) * (i - 1.5) * 26;
+        const grad = ctx.createLinearGradient(0, baseY - rb.width, 0, baseY + rb.width);
+        grad.addColorStop(0, rb.hue.replace('ALPHA', '0'));
+        grad.addColorStop(0.5, rb.hue.replace('ALPHA', '0.20'));
+        grad.addColorStop(1, rb.hue.replace('ALPHA', '0'));
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += 14) {
+          const p = x / W;
+          const y = baseY
+            + Math.sin(p * Math.PI * 2 * rb.freq + t * rb.speed + i * 1.7) * rb.amp * H * 0.42
+            + Math.sin(p * Math.PI * 5.1 - t * rb.speed * 0.7 + i) * H * 0.028
+            + (mx - 0.5) * (p - 0.5) * H * 0.10;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.lineTo(W, baseY + rb.width * 1.6);
+        ctx.lineTo(0, baseY + rb.width * 1.6);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+        // bright silk edge line
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += 14) {
+          const p = x / W;
+          const y = baseY
+            + Math.sin(p * Math.PI * 2 * rb.freq + t * rb.speed + i * 1.7) * rb.amp * H * 0.42
+            + Math.sin(p * Math.PI * 5.1 - t * rb.speed * 0.7 + i) * H * 0.028
+            + (mx - 0.5) * (p - 0.5) * H * 0.10;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = rb.hue.replace('ALPHA', '0.38');
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      });
+      t += reduced ? 0 : 0.016;
+      if (!reduced) raf = requestAnimationFrame(draw);
+    };
+    draw();
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', resize);
+      hero.removeEventListener('pointermove', onMove);
+    };
+  }, []);
 
   const publishedProducts = products.filter((p) => p.status === 'published');
 
@@ -94,7 +197,9 @@ export const HomePage: React.FC<HomePageProps> = ({
       )}
 
       {/* Premium Editorial Hero Campaign Section */}
-      <section className="seasonal-hero relative bg-[#171717] text-[#F6F1E8] overflow-hidden py-24 sm:py-32 border-b border-neutral-800">
+      <section ref={heroRef} className="seasonal-hero of-hero relative bg-[#171717] text-[#F6F1E8] overflow-hidden border-b border-neutral-800">
+        <canvas ref={heroCanvasRef} className="of-hero-canvas" aria-hidden="true" />
+        <div className="of-cursor-glow" aria-hidden="true" />
         {/* Subtle geometric luxury grid overlay */}
         <div className="absolute inset-0 opacity-[0.07] pointer-events-none">
           <div className="w-full h-full border border-white/20 grid grid-cols-4 sm:grid-cols-8">
@@ -113,7 +218,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <span>{isDiwali ? 'Diwali Special • The Festival of Light' : 'Issue 01 • Curated Amazon Capsule Wardrobes'}</span>
               </div>
 
-              <h1 className="max-w-full break-words font-serif text-3xl sm:text-6xl md:text-7xl font-black tracking-tight uppercase leading-[0.98] sm:leading-[0.95] text-white">
+              <h1 className="of-hero-title max-w-full font-serif font-black tracking-tight uppercase text-white">
                 {isDiwali ? (
                   <>THE FESTIVAL <br /><span className="text-[#F36A2E] font-serif italic lowercase font-normal">of light &amp; style</span><br />BEGINS HERE.</>
                 ) : (
@@ -165,7 +270,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   onClick={() => heroFeature && onSelectOutfit(heroFeature.slug)}
                   disabled={!heroFeature}
                   aria-label={heroFeature ? 'Explore ' + heroFeature.title : 'Featured edit'}
-                  className="group relative block w-full overflow-hidden border border-white/15 bg-[#2A2621] text-left shadow-2xl disabled:cursor-default"
+                  className="of-hero-arch group relative block w-full overflow-hidden border border-white/15 bg-[#2A2621] text-left shadow-2xl disabled:cursor-default"
                 >
                   <div className="aspect-[4/5] overflow-hidden">
                     {heroFeature?.coverImageUrl ? (
