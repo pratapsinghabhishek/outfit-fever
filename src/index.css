@@ -384,3 +384,19 @@
 [data-season="diwali"] .editorial-logo-frame { background: transparent; border-color: rgba(236, 184, 87, .55); }
 [data-season="diwali"] .editorial-logo-normal { display: none; }
 [data-season="diwali"] .editorial-logo-diwali { display: block; }
+
+/* === Premium motion upgrade (19 Dec 2026) — portfolio showcase === */
+html{scroll-behavior:smooth}
+::selection{background:#C9A227;color:#111}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.seasonal-hero{background-image:radial-gradient(ellipse at 85% 10%,rgba(201,162,39,.28),transparent 45%),radial-gradient(ellipse at 5% 95%,rgba(243,106,46,.18),transparent 40%),linear-gradient(120deg,#0d0d0d,#1c1a17 55%,#0d0d0d)!important}
+.seasonal-hero h1{animation:ofRise 1s cubic-bezier(.16,1,.3,1) both}
+.seasonal-hero p{animation:ofRise 1s .15s cubic-bezier(.16,1,.3,1) both}
+@keyframes ofRise{from{opacity:0;transform:translateY(34px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.editorial-card{border-radius:14px;overflow:hidden;will-change:transform}
+.editorial-card:hover{transform:translateY(-8px);box-shadow:0 24px 50px -18px rgba(0,0,0,.35)}
+.editorial-card img{transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.editorial-card:hover img{transform:scale(1.06)}
+a,button{transition:all .25s ease}
+img{loading:lazy}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
