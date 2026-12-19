@@ -217,6 +217,13 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
+      {/* Golden marquee strip — full renew */}
+      <div className="of-marquee" aria-hidden="true">
+        <span className="of-marquee-track">
+          {'OUTFIT FEVER ✦ CURATED FASHION ✦ MEN ✦ WOMEN ✦ COMBO SETS ✦ NEW EDIT EVERY WEEK ✦ '.repeat(4)}
+        </span>
+      </div>
+
       {/* Dual Editorial Campaign Sections: Men & Women Split */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
