@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Marketplace, MARKETPLACES } from '../types';
-import { Search, Menu, X, ChevronDown } from 'lucide-react';
+import { Marketplace } from '../types';
+import { Search, Menu, X } from 'lucide-react';
 
 interface HeaderProps {
   currentPath: string;
@@ -20,10 +20,8 @@ export const Header: React.FC<HeaderProps> = ({
   onSearchChange,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [marketDropdownOpen, setMarketDropdownOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
-  const activeMarket = MARKETPLACES[selectedMarketplace] || MARKETPLACES.IN;
 
   const navLinks = [
     { label: 'Men', path: '/men' },
@@ -41,82 +39,20 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="sticky top-0 z-40 bg-[#F6F1E8]/95 backdrop-blur-md border-b border-[#E7DFD1] transition-all duration-200">
-      {/* Top micro banner: Amazon Affiliate statement & Selected Marketplace */}
+      {/* Top micro banner */}
       <div className="seasonal-topbar bg-[#171717] text-[#F6F1E8] text-[11px] py-1.5 px-4 tracking-wider uppercase flex items-center justify-between font-sans">
         <div className="flex items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap">
           <span className="seasonal-dot w-1.5 h-1.5 rounded-full bg-[#F36A2E] animate-pulse"></span>
           <span className="hidden sm:inline font-medium text-xs tracking-widest text-[#E8DFD1]">
-            Curated Fashion Discovery & Amazon Picks
+            Curated Fashion Discovery & Style Edits
           </span>
           <span className="sm:hidden font-semibold text-[10px] tracking-wider text-[#E8DFD1]">
-            OUTFIT FEVER • AMAZON PICKS
+            OUTFIT FEVER • STYLE EDITS
           </span>
           <span className="hidden md:inline text-neutral-400">|</span>
           <span className="hidden md:inline text-[10px] text-neutral-300">
-            Direct Amazon product links. No cart or on-site payments.
+            Complete looks, styled piece by piece.
           </span>
-        </div>
-
-        {/* Quick Country Switcher Pill */}
-        <div className="relative">
-          <button
-            onClick={() => setMarketDropdownOpen(!marketDropdownOpen)}
-            className="flex items-center gap-1.5 bg-[#252525] hover:bg-[#333333] px-2.5 py-0.5 rounded text-[11px] font-medium text-white transition-colors cursor-pointer border border-neutral-700"
-            aria-label="Select shopping marketplace"
-            aria-expanded={marketDropdownOpen}
-          >
-            {selectedMarketplace === 'GB' ? (
-              <span className="text-sm font-semibold">UK</span>
-            ) : (
-              <>
-                <span className="text-sm">{activeMarket.flag}</span>
-                <span>{activeMarket.shortName}</span>
-              </>
-            )}
-            <span className="text-[10px] text-[#F36A2E] font-mono">({activeMarket.domain})</span>
-            <ChevronDown className="w-3 h-3 text-neutral-400" />
-          </button>
-
-          {/* Marketplace Dropdown */}
-          {marketDropdownOpen && (
-            <div className="absolute right-0 mt-1.5 w-60 bg-[#171717] border border-neutral-700 rounded-md shadow-2xl py-1 z-50 animate-in fade-in zoom-in-95 duration-150">
-              <div className="px-3 py-1.5 border-b border-neutral-800 text-[10px] uppercase tracking-wider text-neutral-400 font-bold">
-                Select Shopping Destination
-              </div>
-              {(['IN', 'US'] as Marketplace[]).map((key) => {
-                const item = MARKETPLACES[key];
-                const isSelected = key === selectedMarketplace;
-                return (
-                  <button
-                    key={key}
-                    onClick={() => {
-                      onSelectMarketplace(key);
-                      setMarketDropdownOpen(false);
-                    }}
-                    className={`w-full flex items-center justify-between px-3 py-2 text-left text-xs cursor-pointer transition-colors ${
-                      isSelected
-                        ? 'bg-[#F36A2E] text-white font-medium'
-                        : 'text-neutral-200 hover:bg-neutral-800'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="text-base">{item.flag}</span>
-                      <div>
-                        <div className="font-medium">{item.name}</div>
-                        <div className={`text-[10px] ${isSelected ? 'text-white/80' : 'text-neutral-400'}`}>
-                          {item.domain}
-                        </div>
-                      </div>
-                    </div>
-                    {isSelected && <span className="text-[10px] uppercase font-bold tracking-wider">Active</span>}
-                  </button>
-                );
-              })}
-              <div className="p-2 border-t border-neutral-800 text-[10px] text-neutral-400 leading-tight">
-                India uses Amazon.in. The US link can use Amazon OneLink to redirect eligible international shoppers to their local Amazon store.
-              </div>
-            </div>
-          )}
         </div>
       </div>
 
@@ -166,7 +102,7 @@ export const Header: React.FC<HeaderProps> = ({
               <span>FEVER</span>
             </div>
             <span className="text-[9px] tracking-[0.35em] uppercase text-[#6E675C] mt-1 font-sans font-semibold">
-              Curated Amazon Lookbook
+              Curated Fashion Lookbook
             </span>
           </button>
         </div>
@@ -232,43 +168,12 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
             ))}
 
-            <div className="pt-2">
-              <div className="text-[10px] tracking-[0.25em] uppercase text-[#888073] font-bold mb-2">
-                Active Amazon Marketplace
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {(Object.keys(MARKETPLACES) as Marketplace[]).map((key) => {
-                  const item = MARKETPLACES[key];
-                  const isSelected = key === selectedMarketplace;
-                  return (
-                    <button
-                      key={key}
-                      onClick={() => onSelectMarketplace(key)}
-                      className={`p-2 text-xs rounded border text-left flex items-center gap-2 cursor-pointer transition-all ${
-                        isSelected
-                          ? 'border-[#F36A2E] bg-[#F36A2E] text-white font-bold shadow-sm'
-                          : 'border-[#D9CFBE] bg-white/70 text-[#171717] hover:bg-white'
-                      }`}
-                    >
-                      <span className="text-base">{item.flag}</span>
-                      <div className="truncate">
-                        <div className="text-[11px] leading-tight font-medium">{item.shortName}</div>
-                        <div className={`text-[9px] ${isSelected ? 'text-white/80' : 'text-neutral-500'}`}>
-                          {item.domain}
-                        </div>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
             <div className="pt-3 border-t border-[#E7DFD1] flex justify-between items-center text-xs">
               <button
                 onClick={() => handleNav('/affiliate-disclosure')}
                 className="text-[#6E675C] hover:text-[#171717] underline text-[11px]"
               >
-                Affiliate Disclosure (paid link)
+                Shopping Information
               </button>
             </div>
           </div>

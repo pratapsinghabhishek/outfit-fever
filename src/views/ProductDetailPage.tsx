@@ -149,13 +149,13 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 <span>Outfit Editorial Notes</span>
               </div>
               <p className="leading-relaxed">
-                This {outfit.productType === 'combo' ? 'combo set' : 'curation'} contains {outfit.components.length} separately shoppable pieces. Where a link is available for your selected marketplace, the piece opens its Amazon product page. This site does not process payments or add checkout markups.
+                This {outfit.productType === 'combo' ? 'combo set' : 'curation'} contains {outfit.components.length} separately shoppable pieces. Each piece is styled to work together as one complete look.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Right Column: Title, Editorial Story, Components & Amazon Affiliate CTAs */}
+        {/* Right Column: Title, Editorial Story & Components */}
         <div className="lg:col-span-7 xl:col-span-7 space-y-8">
           <div>
             <div className="flex flex-wrap items-center gap-2.5 text-xs uppercase tracking-[0.2em] text-[#888073] font-medium mb-2">
@@ -200,41 +200,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             </div>
           </div>
 
-          {/* Active Marketplace Selector Banner */}
-          <div className="bg-[#171717] text-white p-4 rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md">
-            <div>
-              <div className="text-[10px] uppercase tracking-[0.25em] text-[#F36A2E] font-bold">
-                Selected Shopping Destination
-              </div>
-              <div className="text-sm font-semibold flex items-center gap-2 mt-0.5">
-                <span>{currentMarket.flag}</span>
-                <span>{selectedMarketplace === 'US' ? 'Amazon US source link + OneLink' : 'India (amazon.in)'}</span>
-              </div>
-            </div>
-
-            {/* Quick Country Pill Switchers */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              {(['IN', 'US'] as Marketplace[]).map((mKey) => {
-                const isSelected = mKey === selectedMarketplace;
-                const m = MARKETPLACES[mKey];
-                return (
-                  <button
-                    key={mKey}
-                    onClick={() => onSelectMarketplace(mKey)}
-                    className={`px-2.5 py-1 text-xs rounded transition-all cursor-pointer font-medium ${
-                      isSelected
-                        ? 'bg-[#F36A2E] text-white shadow-sm'
-                        : 'bg-neutral-800 text-neutral-300 hover:bg-neutral-700'
-                    }`}
-                  >
-                    <><span>{m.flag}</span> <span className="text-[10px] uppercase font-mono">{m.code}</span></>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Outfit Components List & Individual Amazon CTAs */}
+          {/* Outfit Components List */}
           <div className="space-y-6">
             <div className="flex items-center justify-between">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#171717] flex items-center gap-2">
@@ -242,7 +208,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 <span>{outfit.productType === 'combo' ? 'Shoppable Combo Pieces' : 'Shoppable Outfit Pieces'} ({outfit.components.length})</span>
               </h2>
               <span className="text-xs text-[#6B6356] font-medium hidden sm:inline">
-                Direct Amazon Links
+                Piece by Piece
               </span>
             </div>
 
@@ -279,18 +245,18 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                         {isAvailable ? (
                           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                            <span>Shoppable on {currentMarket.domain}</span>
+                            <span>Available</span>
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] font-medium bg-amber-50 text-amber-900 border border-amber-200">
                             <ShieldAlert className="w-3.5 h-3.5 text-amber-600" />
-                            <span>Unavailable for Amazon {currentMarket.shortName}</span>
+                            <span>Currently unavailable</span>
                           </span>
                         )}
                       </div>
                     </div>
 
-                    {/* Amazon Affiliate CTA with mandatory (paid link) label */}
+                    {/* Product CTA */}
                     <div className="pt-3 border-t border-[#F0EAE0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       {isAvailable && url ? (
                         <div className="flex items-center flex-wrap gap-2">
@@ -301,30 +267,22 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                             rel={AFFILIATE_LINK_REL}
                             className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#171717] hover:bg-[#F36A2E] text-white text-xs uppercase tracking-widest font-bold transition-all shadow-sm hover:shadow-md cursor-pointer rounded-none group"
                           >
-                            <span>Shop on {isFallback ? 'Amazon US' : currentMarket.domain}</span>
-                            <span className="text-[#F36A2E] group-hover:text-white font-normal lowercase tracking-normal text-[11px]">
-                              (paid link)
-                            </span>
+                            <span>View Product</span>
                             <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                           </a>
 
                           <span className="text-[10px] text-[#807769] uppercase tracking-wider font-medium">
-                            {isFallback ? 'Opens the US Amazon listing; price, stock and international delivery are set by Amazon' : 'Opens Amazon product page'}
+                            {'Opens the product page'}
                           </span>
-                          {selectedMarketplace === 'US' && (
-                            <p className="basis-full text-[11px] leading-relaxed text-[#6E675C]">
-                              Shopping from the UK, Canada or another supported country? Tap the link above. If OneLink is enabled for your country, Amazon may open the same product or the closest local match on your Amazon store.
-                            </p>
-                          )}
                         </div>
                       ) : (
                         <div className="p-3 bg-[#FAF7F2] border border-[#E8DFC2] text-xs text-[#6B6150] rounded-sm w-full flex items-start gap-2">
                           <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                           <div>
                             <span className="font-semibold text-[#171717]">
-                              No direct Amazon {currentMarket.shortName} link for this piece.
+                              This piece is not available right now.
                             </span>{' '}
-                            This piece does not currently have an affiliate listing for this store. Try another available marketplace.
+                            Please check back soon, or explore the other pieces in this look.
                           </div>
                         </div>
                       )}
@@ -335,15 +293,6 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             </div>
           </div>
 
-          {/* FTC & Amazon Associates Mandatory Compliance Banner */}
-          <div className="p-4 bg-[#EFE9DF] border border-[#DCD3C4] rounded-sm text-xs text-[#524B40] space-y-1">
-            <p className="font-bold text-[#171717] uppercase tracking-wider text-[11px]">
-              Transparency & Affiliate Disclosure
-            </p>
-            <p className="leading-relaxed">
-              Some links may be affiliate links. When an approved tagged link is used and a qualifying purchase is made, the site owner may earn a commission at no extra cost. Any purchase is completed directly on Amazon.
-            </p>
-          </div>
         </div>
       </div>
     </div>

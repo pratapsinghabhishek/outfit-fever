@@ -60,7 +60,7 @@ export const MenPage: React.FC<MenPageProps> = ({
               Men&apos;s Collection
             </h1>
             <p className="text-sm text-[#5C5549] max-w-xl font-sans leading-relaxed">
-              Tailored linen, architectural blazers, pleated trousers, knit polos, and Italian leather accessories—curated into complete shoppable Amazon outfits.
+              Tailored linen, architectural blazers, pleated trousers, knit polos, and Italian leather accessories—curated into complete shoppable outfits.
             </p>
           </div>
 

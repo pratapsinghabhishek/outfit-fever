@@ -404,7 +404,7 @@ img{loading:lazy}
 /* ============================================================
    OUTFIT FEVER — FULL RENEW (19 Dec 2026)
    Golden editorial theme: particles, shimmer, 3D tilt, parallax.
-   Design-only layer; data, routes and Amazon links untouched.
+   Design-only layer; data and routes untouched.
    ============================================================ */
 :root{--gold:#D4AF37;--gold-2:#F3D27A;--gold-3:#8A6D1F;--ink:#0B0A08}
 html{scroll-behavior:smooth}
@@ -568,3 +568,22 @@ main input::placeholder{color:#9A8F76!important}
 .editorial-card h2,.editorial-card h3,.editorial-card h4{color:#FFF8E6!important}
 .editorial-card p,.editorial-card span{color:#D8CFBB!important}
 footer *{color:#D8CFBB}footer h2,footer h3,footer .font-serif{color:#F3D27A!important}
+
+/* === CONTRAST FIX (25 Dec 2026): cream header/sections par dark text === */
+/* Diwali theme me header cream hai, isliye nav/logo/search dark rakho (topbar dark hi rahega) */
+[data-season="diwali"] header.sticky{color:#281707}
+[data-season="diwali"] header.sticky nav button,
+[data-season="diwali"] header.sticky>div:not(.seasonal-topbar) button,
+[data-season="diwali"] header.sticky>div:not(.seasonal-topbar) span,
+[data-season="diwali"] header.sticky>div:not(.seasonal-topbar) input{color:#281707!important}
+[data-season="diwali"] header.sticky>div:not(.seasonal-topbar) button:hover{color:#B75C21!important}
+[data-season="diwali"] header.sticky .seasonal-topbar,
+[data-season="diwali"] header.sticky .seasonal-topbar span{color:#E8DFD1!important}
+/* Cream/light containers ke andar text dark (Combo Wardrobe jaisi sections) */
+main [class*="bg-[#EDE4D5]"],main [class*="bg-[#EFE9DF]"],main [class*="bg-[#EAE3D6]"],main [class*="bg-[#F1EDE5]"],main [class*="bg-[#FAF7F2]"],main [class*="bg-[#FDFCFB]"]{color:#211D18!important}
+main [class*="bg-[#EDE4D5]"] *,main [class*="bg-[#EFE9DF]"] *,main [class*="bg-[#EAE3D6]"] *,main [class*="bg-[#F1EDE5]"] *,main [class*="bg-[#FAF7F2]"] *,main [class*="bg-[#FDFCFB]"] *{color:#3A332A!important}
+main [class*="bg-[#EDE4D5]"] h2,main [class*="bg-[#EDE4D5]"] h3,main [class*="bg-[#EFE9DF]"] h2,main [class*="bg-[#EFE9DF]"] h3,main [class*="bg-[#FAF7F2]"] h2,main [class*="bg-[#FAF7F2]"] h3,main [class*="bg-[#FDFCFB]"] h2,main [class*="bg-[#FDFCFB]"] h3{color:#211D18!important}
+main [class*="bg-[#EDE4D5]"] p,main [class*="bg-[#EFE9DF]"] p,main [class*="bg-[#FAF7F2]"] p,main [class*="bg-[#FDFCFB]"] p{color:#655B4D!important}
+/* Dark button cream section ke andar white text hi rakhe */
+main [class*="bg-[#211D18]"],main [class*="bg-[#171717]"]{color:#FFF8E6!important}
+main [class*="bg-[#211D18]"] *,main [class*="bg-[#171717]"] *{color:#FFF8E6!important}

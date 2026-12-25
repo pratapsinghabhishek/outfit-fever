@@ -1,5 +1,5 @@
 import React from 'react';
-import { Marketplace, MARKETPLACES } from '../types';
+import { Marketplace } from '../types';
 import { ExternalLink, Instagram } from 'lucide-react';
 
 interface FooterProps {
@@ -25,7 +25,7 @@ export const Footer: React.FC<FooterProps> = ({
               <span>FEVER</span>
             </div>
             <p className="text-xs text-neutral-400 leading-relaxed font-sans">
-              A curated digital lookbook translating modern runway trends and timeless aesthetics into effortless, shoppable capsules directly through Amazon.
+              A curated digital lookbook translating modern runway trends and timeless aesthetics into effortless, shoppable capsules.
             </p>
             <div className="pt-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-neutral-800 text-[11px] text-[#F36A2E] font-medium border border-neutral-700">
@@ -104,42 +104,10 @@ export const Footer: React.FC<FooterProps> = ({
             </ul>
           </div>
 
-          {/* Supported Amazon Marketplaces */}
-          <div>
-            <h4 className="text-[11px] font-bold tracking-[0.25em] uppercase text-white mb-4 font-serif">
-              Shop On Amazon
-            </h4>
-            <div className="space-y-2 text-xs">
-              {(['IN', 'US'] as Marketplace[]).map((key) => {
-                const item = MARKETPLACES[key];
-                const isActive = key === selectedMarketplace;
-                return (
-                  <button
-                    key={key}
-                    onClick={() => onSelectMarketplace(key)}
-                    className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded text-left transition-colors cursor-pointer border ${
-                      isActive
-                        ? 'bg-[#F36A2E]/15 border-[#F36A2E] text-white font-medium'
-                        : 'border-neutral-800 hover:border-neutral-700 text-neutral-400 hover:text-white'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2">
-                      <span>{item.flag}</span>
-                      <span>{item.name}</span>
-                    </span>
-                    <span className="text-[10px] text-neutral-500 font-mono">
-                      {item.domain}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
           {/* Legal, Disclosures, & Admin */}
           <div>
             <h4 className="text-[11px] font-bold tracking-[0.25em] uppercase text-white mb-4 font-serif">
-              Compliance & Legal
+              Information & Legal
             </h4>
             <ul className="space-y-2.5 text-xs text-neutral-400">
               <li>
@@ -147,7 +115,7 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={() => onNavigate('/affiliate-disclosure')}
                   className="hover:text-[#F36A2E] transition-colors cursor-pointer flex items-center gap-1 text-white font-medium"
                 >
-                  <span>Affiliate Disclosure (paid link)</span>
+                  <span>Shopping Information</span>
                   <ExternalLink className="w-3 h-3 text-[#F36A2E]" />
                 </button>
               </li>
@@ -187,27 +155,14 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
         </div>
 
-        {/* Amazon Associates Compliance Full Notice Box */}
-        <div className="pt-8 text-neutral-400 text-[11px] leading-relaxed space-y-2.5 font-sans">
-          <p className="font-semibold text-white tracking-wide">
-            As an Amazon Associate I earn from qualifying purchases.
-          </p>
-          <p>
-            Some product links are affiliate links and are marked “(paid link)”. If you click one and make a qualifying purchase, the site operator may earn a commission at no additional cost to you.
-          </p>
-          <p>
-            OUTFIT FEVER is an independent fashion discovery website. Some links may be affiliate links. When a visitor clicks a tagged link and makes a qualifying purchase, the site may earn a commission at no additional cost to the customer. Amazon handles product pricing, availability, checkout, delivery, returns, and customer support.
-          </p>
-          <p className="text-neutral-500">
-            All shopping cart operations, payments, order fulfillments, and customer support occur exclusively on Amazon. Product prices, sizing availability, and delivery guarantees are authoritative on Amazon at the moment of checkout.
-          </p>
+        <div className="pt-8 text-neutral-400 text-[11px] leading-relaxed font-sans">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-4 text-neutral-500 text-[10px] border-t border-neutral-900 gap-2">
             <div>
               &copy; {new Date().getFullYear()} OUTFIT FEVER. All rights reserved. Curated fashion discovery platform.
             </div>
             <div className="flex gap-4">
-              <span>No cart or payment collected on-site</span>
-              <span>All checkout directly on Amazon</span>
+              <span>Curated looks, updated weekly</span>
+              <span>Men • Women • Combo Sets</span>
             </div>
           </div>
         </div>

@@ -152,10 +152,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onBack }) => {
           Get in Touch
         </span>
         <h1 className="font-serif text-3xl sm:text-5xl font-black text-[#171717] uppercase tracking-tight">
-          Editorial & Affiliate Inquiries
+          Editorial Inquiries
         </h1>
         <p className="text-sm text-[#5C5549] font-sans">
-          Have an outfit recommendation, stylist partnership proposal, or feedback on regional Amazon links?
+          Have an outfit recommendation, stylist partnership proposal, or feedback for our editors?
         </p>
       </div>
 
@@ -245,8 +245,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onBack }) => {
               className="w-full px-3.5 py-2.5 text-xs border border-[#DDD3C2] rounded-none focus:outline-none focus:border-[#171717] bg-[#FDFCFB]"
             >
               <option value="Editorial Inquiry">Editorial & Styling Suggestion</option>
-              <option value="Affiliate Partnership">Amazon Affiliate / Program Inquiry</option>
-              <option value="Regional Link Report">Report a Broken Amazon Regional Link</option>
+              <option value="Partnership">Partnership Inquiry</option>
+              <option value="Link Report">Report a Broken Product Link</option>
               <option value="Brand Collaboration">Brand Lookbook Collaboration</option>
             </select>
           </div>

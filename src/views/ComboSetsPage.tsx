@@ -31,7 +31,7 @@ export const ComboSetsPage: React.FC<ComboSetsPageProps> = ({
         </div>
         <h1 className="font-serif text-3xl sm:text-5xl font-black text-[#171717] uppercase tracking-tight">Combo Sets</h1>
         <p className="text-sm text-[#5C5549] max-w-2xl leading-relaxed">
-          Complete combinations selected by our editors. Explore every piece in a set and shop the items individually through Amazon.
+          Complete combinations selected by our editors. Explore every piece in a set, styled as one complete look.
         </p>
       </div>
 

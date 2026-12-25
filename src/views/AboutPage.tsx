@@ -34,10 +34,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onBack, onExplore }) => {
           Why OUTFIT FEVER Exists
         </h2>
         <p>
-          Amazon boasts millions of apparel and accessories items, yet unearthing truly tasteful, coordinated outfits often feels like digging through an endless digital warehouse. Traditional fast-fashion stores push impulse buys, while luxury fashion magazines showcase outfits that cost thousands of dollars.
+          Online stores list millions of apparel and accessories items, yet unearthing truly tasteful, coordinated outfits often feels like digging through an endless digital warehouse. Traditional fast-fashion stores push impulse buys, while luxury fashion magazines showcase outfits that cost thousands of dollars.
         </p>
         <p>
-          <strong className="text-[#171717]">OUTFIT FEVER</strong> bridges this gap. We operate as an independent digital fashion magazine and discovery platform. We study runway silhouettes, vintage tailoring, and contemporary street aesthetics, assemble complete outfits, and link selected pieces to the relevant Amazon marketplace when regional links are available.
+          <strong className="text-[#171717]">OUTFIT FEVER</strong> bridges this gap. We operate as an independent digital fashion magazine and discovery platform. We study runway silhouettes, vintage tailoring, and contemporary street aesthetics, assemble complete outfits, styled piece by piece.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 my-8 not-prose">
@@ -53,15 +53,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onBack, onExplore }) => {
             <span className="text-[10px] uppercase tracking-widest text-[#F36A2E] font-bold">02 / Pure Discovery</span>
             <h3 className="font-serif text-lg font-bold text-[#171717]">Zero Checkout Hassle</h3>
             <p className="text-xs text-[#5C5549] leading-relaxed">
-              No new accounts, no payment gateways, no third-party logistics. You checkout directly through your trusted Amazon account.
+              Every look is presented as a complete ensemble, so you always see how the pieces work together.
             </p>
           </div>
 
           <div className="p-6 bg-white border border-[#E5DDD0] rounded-sm space-y-2">
-            <span className="text-[10px] uppercase tracking-widest text-[#F36A2E] font-bold">03 / Multi-Marketplace</span>
+            <span className="text-[10px] uppercase tracking-widest text-[#F36A2E] font-bold">03 / Weekly Edits</span>
             <h3 className="font-serif text-lg font-bold text-[#171717]">Global Curations</h3>
             <p className="text-xs text-[#5C5549] leading-relaxed">
-              A marketplace selector helps visitors browse the regional Amazon storefront relevant to them. Prices and availability are confirmed on Amazon.
+              New curated edits for men, women and combo sets are added every week.
             </p>
           </div>
         </div>

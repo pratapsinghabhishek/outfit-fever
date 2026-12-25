@@ -60,7 +60,7 @@ export const WomenPage: React.FC<WomenPageProps> = ({
               Women&apos;s Collection
             </h1>
             <p className="text-sm text-[#5C5549] max-w-xl font-sans leading-relaxed">
-              Sculptural tailoring, fluid trench coats, minimalist coordinates, and statement accessories curated into complete shoppable Amazon outfits.
+              Sculptural tailoring, fluid trench coats, minimalist coordinates, and statement accessories curated into complete shoppable outfits.
             </p>
           </div>
 

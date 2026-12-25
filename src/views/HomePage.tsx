@@ -215,7 +215,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="lg:col-span-7 min-w-0 space-y-6 text-center lg:text-left">
               <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 px-3.5 py-1 bg-white/10 text-white rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.25em] font-semibold backdrop-blur-sm border border-white/10">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#F36A2E] animate-pulse"></span>
-                <span>{isDiwali ? 'Diwali Special • The Festival of Light' : 'Issue 01 • Curated Amazon Capsule Wardrobes'}</span>
+                <span>{isDiwali ? 'Diwali Special • The Festival of Light' : 'Issue 01 • Curated Capsule Wardrobes'}</span>
               </div>
 
               <h1 className="of-hero-title max-w-full font-serif font-black tracking-tight uppercase text-white">
@@ -227,7 +227,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </h1>
 
               <p className="max-w-xl text-sm sm:text-base text-neutral-300 font-sans leading-relaxed tracking-wide">
-                {isDiwali ? 'Celebrate the season of light with thoughtfully curated looks, warm festive details and direct links to the relevant Amazon marketplace when a piece is available in your region.' : 'High-fashion editorial discovery without the boutique markup. Explore cohesive, runway-inspired outfits with direct links to the relevant Amazon marketplace when a piece is available in your region.'}
+                {isDiwali ? 'Celebrate the season of light with thoughtfully curated looks, warm festive details and complete looks styled piece by piece.' : 'High-fashion editorial discovery without the boutique markup. Explore cohesive, runway-inspired outfits, styled as complete looks.'}
               </p>
 
               <div className="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-4">
@@ -249,11 +249,11 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
 
               <div className="pt-6 text-[11px] uppercase tracking-[0.2em] text-neutral-400 font-mono flex items-center justify-center lg:justify-start gap-4 sm:gap-6">
-                <span>Direct Amazon Links</span>
+                <span>Complete Looks</span>
                 <span>•</span>
                 <span>No Cart Markup</span>
                 <span>•</span>
-                <span>INDIA • US + ONELINK</span>
+                <span>MEN • WOMEN • COMBOS</span>
               </div>
             </div>
 
@@ -314,7 +314,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </button>
                 <div className="mt-4 flex items-center justify-between gap-3 text-[8px] uppercase tracking-[0.2em] text-neutral-400">
                   <span>Independent fashion curation</span>
-                  <span>{MARKETPLACES[selectedMarketplace]?.flag} {MARKETPLACES[selectedMarketplace]?.name}</span>
+                  <span>New Edit Every Week</span>
                 </div>
               </div>
             </div>
@@ -392,7 +392,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </h2>
             </div>
             <p className="text-xs text-[#6B6356] font-sans">
-              Hand-picked head-to-toe styling with multi-marketplace Amazon links
+              Hand-picked head-to-toe styling, piece by piece
             </p>
           </div>
 
@@ -577,10 +577,10 @@ export const HomePage: React.FC<HomePageProps> = ({
             The OUTFIT FEVER Philosophy
           </span>
           <h3 className="font-serif text-2xl sm:text-3xl font-black text-[#171717] uppercase">
-            Curated Taste. Direct Amazon Commerce.
+            Curated Taste. Complete Looks.
           </h3>
           <p className="text-xs sm:text-sm text-[#5C5549] max-w-xl mx-auto leading-relaxed">
-            We eliminate hours of scrolling through endless product pages. Every look is styled as a complete ensemble. India uses its local Amazon link, while eligible international shoppers can be redirected through Amazon OneLink.
+            We eliminate hours of scrolling through endless product pages. Every look is styled as a complete ensemble, so you can see exactly how each piece works together.
           </p>
           <div className="pt-2">
             <button

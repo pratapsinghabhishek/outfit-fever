@@ -98,7 +98,6 @@ export default function App() {
   }, []);
 
   // Detect the visitor's country at Cloudflare's edge. India uses its own Associates
-  // link; all other regions use the US source link, where Amazon OneLink can localize
   // eligible destinations such as the UK and Canada.
   useEffect(() => {
     let cancelled = false;
@@ -137,14 +136,14 @@ export default function App() {
     const productSlug = path.startsWith('/p/') ? path.slice(3) : '';
     const product = products.find((item) => item.slug === productSlug);
     const routeMeta: Record<string, { title: string; description: string }> = {
-      '/': { title: 'OUTFIT FEVER — Independent Fashion Lookbook', description: 'Explore an independent fashion lookbook of considered outfit edits and individual style finds. Transparent affiliate links to Amazon where available.' },
-      '/men': { title: "Men's Fashion Edit | OUTFIT FEVER", description: "Explore men's fashion picks and considered outfit edits, with clear affiliate disclosures and links to Amazon where available." },
-      '/women': { title: "Women's Fashion Edit | OUTFIT FEVER", description: "Explore women's fashion picks and considered outfit edits, with clear affiliate disclosures and links to Amazon where available." },
+      '/': { title: 'OUTFIT FEVER — Independent Fashion Lookbook', description: 'Explore an independent fashion lookbook of considered outfit edits and individual style finds.' },
+      '/men': { title: "Men's Fashion Edit | OUTFIT FEVER", description: "Explore men's fashion picks and considered outfit edits." },
+      '/women': { title: "Women's Fashion Edit | OUTFIT FEVER", description: "Explore women's fashion picks and considered outfit edits." },
       '/collections': { title: 'Fashion Collections | OUTFIT FEVER', description: 'Browse themed fashion collections and independent editorial selections from OUTFIT FEVER.' },
       '/combos': { title: 'Combo Sets | OUTFIT FEVER', description: 'Explore complete, separately curated outfit combinations. Each published set lists its individual pieces and shopping destinations.' },
       '/about': { title: 'About OUTFIT FEVER | Independent Fashion Discovery', description: 'Learn about the editorial approach behind OUTFIT FEVER, an independent fashion discovery lookbook.' },
       '/contact': { title: 'Contact OUTFIT FEVER', description: 'Contact the OUTFIT FEVER editorial team with styling suggestions, feedback or partnership inquiries.' },
-      '/affiliate-disclosure': { title: 'Affiliate Disclosure | OUTFIT FEVER', description: 'Read how OUTFIT FEVER uses clearly labelled affiliate links and earns commissions from qualifying purchases.' },
+      '/affiliate-disclosure': { title: 'Shopping Information | OUTFIT FEVER', description: 'How shopping works on OUTFIT FEVER.' },
       '/privacy': { title: 'Privacy Policy | OUTFIT FEVER', description: 'Read the OUTFIT FEVER privacy policy and learn how limited site analytics and contact submissions are handled.' },
       '/terms': { title: 'Terms of Service | OUTFIT FEVER', description: 'Read the terms governing use of the OUTFIT FEVER independent fashion discovery website.' },
     };
@@ -477,7 +476,7 @@ export default function App() {
       return <ContactPage onBack={() => navigate('/')} />;
     }
 
-    // 8. Affiliate Disclosure: /affiliate-disclosure
+    // 8. Shopping information (legacy path kept)
     if (currentPath === '/affiliate-disclosure') {
       return <AffiliateDisclosurePage onBack={() => navigate('/')} />;
     }

@@ -36,22 +36,22 @@ export const LegalPages: React.FC<LegalPageProps> = ({ type, onBack }) => {
           <>
             <h2 className="font-serif text-xl font-bold text-[#171717]">1. Minimalist Data Philosophy</h2>
             <p>
-              OUTFIT FEVER does not operate user accounts for public shoppers. We do not require registration, collect credit card details, store billing or shipping addresses, or execute ecommerce checkout transactions. All shopping carts and transactions are completed exclusively on Amazon.
+              OUTFIT FEVER does not operate user accounts for public shoppers. We do not require registration, collect credit card details, store billing or shipping addresses, or execute ecommerce checkout transactions. Product pages open outside this lookbook, where price and availability are shown.
             </p>
 
             <h2 className="font-serif text-xl font-bold text-[#171717]">2. Local Storage & Country Preference</h2>
             <p>
-              Your selected marketplace is saved locally in your browser&apos;s <code className="bg-[#EFE9DF] px-1 py-0.5 rounded text-xs font-mono">localStorage</code> so the site can remember your preference. This preference is stored on your device.
+              Your browsing preference is saved locally in your browser&apos;s <code className="bg-[#EFE9DF] px-1 py-0.5 rounded text-xs font-mono">localStorage</code> so the site can remember your preference. This preference is stored on your device.
             </p>
 
-            <h2 className="font-serif text-xl font-bold text-[#171717]">3. Amazon Associates & Third-Party Cookies</h2>
+            <h2 className="font-serif text-xl font-bold text-[#171717]">3. Third-Party Cookies</h2>
             <p>
-              When you click on shoppable outbound links to Amazon marketplaces, Amazon may employ tracking cookies to record qualifying referral sales in accordance with the Amazon Associates Operating Agreement. Please review Amazon&apos;s Privacy Notice for complete details regarding how they process customer data.
+              When you open a product page from this lookbook, that store may use its own cookies. Please review that store&apos;s privacy notice for complete details regarding how they process customer data.
             </p>
 
             <h2 className="font-serif text-xl font-bold text-[#171717]">4. Anonymous Storefront Analytics</h2>
             <p>
-              We collect limited first-party storefront activity counts such as public page views, product detail views and clicks on outbound Amazon links. A random session identifier is stored in sessionStorage for the current browser tab session so we can count approximate sessions; it is not linked to your name or email. Our analytics table does not store raw IP addresses, names, email addresses or the products you purchase. For contact-form abuse prevention, Cloudflare Turnstile processes an anti-spam verification request and may receive your IP address and browser/device signals. Our server also derives a salted, one-way SHA-256 hash from the network identifier for rate limiting; the hash, rather than the raw address, is stored in a restricted rate-limit table. Some browsers or privacy tools may block analytics events, so counts are estimates rather than a complete record of every visitor. Analytics records are accessible only to authorized administrators and are used to understand storefront performance.
+              We collect limited first-party storefront activity counts such as public page views, product detail views and clicks on outbound product links. A random session identifier is stored in sessionStorage for the current browser tab session so we can count approximate sessions; it is not linked to your name or email. Our analytics table does not store raw IP addresses, names, email addresses or the products you purchase. For contact-form abuse prevention, Cloudflare Turnstile processes an anti-spam verification request and may receive your IP address and browser/device signals. Our server also derives a salted, one-way SHA-256 hash from the network identifier for rate limiting; the hash, rather than the raw address, is stored in a restricted rate-limit table. Some browsers or privacy tools may block analytics events, so counts are estimates rather than a complete record of every visitor. Analytics records are accessible only to authorized administrators and are used to understand storefront performance.
             </p>
 
             <h2 className="font-serif text-xl font-bold text-[#171717]">5. Contact & Editorial Inquiries</h2>
@@ -66,19 +66,19 @@ export const LegalPages: React.FC<LegalPageProps> = ({ type, onBack }) => {
               By accessing OUTFIT FEVER, you agree to these Terms of Service. If you disagree with any portion of these terms, please discontinue use of this website.
             </p>
 
-            <h2 className="font-serif text-xl font-bold text-[#171717]">2. Nature of Service: Affiliate Discovery</h2>
+            <h2 className="font-serif text-xl font-bold text-[#171717]">2. Nature of Service: Fashion Discovery</h2>
             <p>
-              OUTFIT FEVER is a fashion discovery and affiliate-link website, not a retailer, manufacturer or shipping provider. Product listings on Amazon may be sold by Amazon or third-party marketplace merchants. Any purchase is completed on Amazon under the terms shown on the relevant product and checkout pages.
+              OUTFIT FEVER is a fashion discovery lookbook. Product details, pricing and availability are shown on the linked product page under the terms displayed there.
             </p>
 
             <h2 className="font-serif text-xl font-bold text-[#171717]">3. Pricing, Sizing & Merchant Disclaimers</h2>
             <p>
-              Product availability, pricing, sizes, seller details and delivery options can change. OUTFIT FEVER does not guarantee stock, fit, quality, pricing or delivery. Review the Amazon listing before purchasing. Questions about orders, returns, refunds or fulfilment must be addressed to Amazon or the seller shown on the order.
+              Product availability, pricing, sizes, seller details and delivery options can change. OUTFIT FEVER does not guarantee stock, fit, quality, pricing or delivery. Review the product page before purchasing. Questions about orders, returns, refunds or fulfilment must be addressed to the seller shown on the order.
             </p>
 
             <h2 className="font-serif text-xl font-bold text-[#171717]">4. Intellectual Property</h2>
             <p>
-              The OUTFIT FEVER name, original site copy and design assets are owned by or licensed to the site operator. Product images, marketplace marks and third-party brand names remain the property of their respective rights holders and must be used only where permitted. Amazon and Amazon Associates are trademarks of Amazon.com, Inc. or its affiliates.
+              The OUTFIT FEVER name, original site copy and design assets are owned by or licensed to the site operator. Product images and third-party brand names remain the property of their respective rights holders and must be used only where permitted.
             </p>
           </>
         )}

@@ -17,7 +17,7 @@ export const OutfitCard: React.FC<OutfitCardProps> = ({
 }) => {
   const currentMarket = MARKETPLACES[selectedMarketplace] || MARKETPLACES.IN;
 
-  // Check how many components have affiliate links for the selected marketplace
+  // Check how many components have product links
   const availableCount = outfit.components.filter(
     (c) => getComponentMarketplaceLink(c.affiliateUrls, selectedMarketplace).isAvailable
   ).length;
@@ -106,8 +106,8 @@ export const OutfitCard: React.FC<OutfitCardProps> = ({
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                 <span>
                   {availableCount === totalComponents
-                    ? 'All items linked on Amazon'
-                    : `${availableCount}/${totalComponents} items linked on Amazon`}
+                    ? 'All pieces in this look'
+                    : `${availableCount}/${totalComponents} pieces in this look`}
                 </span>
               </span>
             ) : (
