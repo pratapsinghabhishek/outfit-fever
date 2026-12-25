@@ -386,11 +386,11 @@ export async function toggleProductStatus(
         if (urls.length > 0 && !item.name?.trim()) return { success: false, error: 'Every shoppable outfit piece needs a name.' };
         for (const entry of urls) {
           const check = validateAmazonUrl(entry.url!, entry.market);
-          if (!check.isValid) return { success: false, error: 'A saved affiliate URL is invalid: ' + check.error };
+          if (!check.isValid) return { success: false, error: 'A saved product URL is invalid: ' + check.error };
           hasValidAffiliateUrl = true;
         }
       }
-      if (!hasValidAffiliateUrl) return { success: false, error: 'Add at least one valid HTTPS Amazon affiliate URL before publishing.' };
+      if (!hasValidAffiliateUrl) return { success: false, error: 'Add at least one valid HTTPS product URL before publishing.' };
     }
     const { error } = await supabase.from('products').update({ status: nextStatus }).eq('id', id);
     if (error) return { success: false, error: error.message };

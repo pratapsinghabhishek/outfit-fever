@@ -359,13 +359,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         errors.coverImage = 'Cover image is required before publishing';
       }
 
-      // Check that at least one valid Amazon affiliate URL exists across components
+      // Check that at least one valid product URL exists across components
       const hasAnyAffiliateUrl = formComponents.some((c) =>
         Object.values(c.affiliateUrls || {}).some((url) => Boolean(url && url.trim()))
       );
 
       if (!hasAnyAffiliateUrl) {
-        errors.components = 'At least one valid HTTPS Amazon affiliate URL is required to publish this outfit.';
+        errors.components = 'At least one valid HTTPS product URL is required to publish this outfit.';
       }
     }
 
@@ -732,7 +732,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       <th className="py-3 px-4">Audience / Category</th>
                       <th className="py-3 px-4">Collection</th>
                       <th className="py-3 px-4">Status</th>
-                      <th className="py-3 px-4">India / OneLink</th>
+                      <th className="py-3 px-4">Product Links</th>
                       <th className="py-3 px-4 text-right">Actions</th>
                     </tr>
                   </thead>
@@ -810,7 +810,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                 className={`px-1.5 py-0.5 rounded border ${
                                   hasIN ? 'bg-emerald-100 text-emerald-900 border-emerald-300' : 'bg-neutral-100 text-neutral-400 border-neutral-200'
                                 }`}
-                                title="India (amazon.in)"
+                                title="India link"
                               >
                                 IN
                               </span>
@@ -818,7 +818,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                 className={`px-1.5 py-0.5 rounded border ${
                                   hasUS ? 'bg-emerald-100 text-emerald-900 border-emerald-300' : 'bg-neutral-100 text-neutral-400 border-neutral-200'
                                 }`}
-                                title="USA (amazon.com)"
+                                title="USA link"
                               >
                                 US
                               </span>
@@ -896,7 +896,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 <p className="text-xs text-[#5C5549] max-w-md mx-auto leading-relaxed">
                   {searchFilter || statusFilter !== 'all' || audienceFilter !== 'all'
                     ? 'No products match your active search filter.'
-                    : 'Your catalog is clean and empty. Upload genuine product imagery, configure independently shoppable items, and paste your approved Amazon Associates URLs.'}
+                    : 'Your catalog is clean and empty. Upload genuine product imagery, configure independently shoppable items, and paste your product URLs.'}
                 </p>
                 <div className="pt-2">
                   <button
@@ -932,13 +932,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               </button>
             </div>
 
-            {/* Associates Tag Warning */}
+            {/* Product Link Notice */}
             <div className="p-4 bg-amber-50/80 border border-amber-200 rounded text-xs text-amber-900 flex items-start gap-3">
               <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
               <div>
-                <span className="font-bold">Amazon Associates Tag Notice:</span>
+                <span className="font-bold">Product Link Notice:</span>
                 <p className="mt-0.5 leading-relaxed">
-                  URL validation checks approved Amazon hostnames, including Amazon regional domains and supported Amazon short links, but cannot verify your Associates program approval or tracking tag status. Ensure every link has been generated through your active Associates account.
+                  URL validation checks that product links use HTTPS and point to a supported store domain. Always open a saved link once to confirm it reaches the intended product.
                 </p>
               </div>
             </div>
@@ -1203,7 +1203,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       3. Shoppable Outfit Pieces ({formComponents.length})
                     </h3>
                     <p className="text-xs text-[#5C5549]">
-                      Add one piece for a single look or multiple pieces for a combo set. Add one India link and one US source link per piece; Amazon OneLink may localize eligible US-link clicks.
+                      Add one piece for a single look or multiple pieces for a combo set. Add one India link and one US link per piece.
                     </p>
                   </div>
 
@@ -1291,13 +1291,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         </div>
                       </div>
 
-                      {/* 4 Marketplace Regional URLs */}
+                      {/* Regional Product URLs */}
                       <div className="pt-2">
                         <label className="block text-[11px] uppercase tracking-wider font-bold text-[#171717] mb-2">
-                          Amazon Regional Affiliate URLs:
+                          Regional Product URLs:
                         </label>
                         <p className="text-[10px] text-[#6E675C] mb-2">
-                          India uses its India Associates link. For US, UK and Canada shoppers, use the US Associates link; Amazon OneLink handles eligible international redirection when Adarsh has completed the OneLink country and tracking-ID setup.
+                          Add the India product link and the US product link for this piece.
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           {(['IN', 'US'] as Marketplace[]).map((mKey) => {
@@ -1312,15 +1312,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                     <span>{market.flag}</span>
                                     <span>{market.name}</span>
                                   </span>
-                                  <span className="text-[10px] font-mono text-[#888073]">
-                                    {market.domain}
-                                  </span>
                                 </div>
                                 <input
                                   type="url"
                                   value={currentUrl}
                                   onChange={(e) => updateComponentMarketplaceUrl(idx, mKey, e.target.value)}
-                                  placeholder={`https://www.${market.domain}/dp/...`}
+                                  placeholder="https://…"
                                   className={`w-full px-2.5 py-1.5 text-xs border rounded-none focus:outline-none font-mono ${
                                     errorForUrl ? 'border-red-500 bg-red-50/50' : 'border-[#DDD3C2]'
                                   }`}
@@ -1329,11 +1326,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                   <p className="text-[10px] text-red-600">{errorForUrl}</p>
                                 ) : (
                                   <p className="text-[9px] text-[#888073]">
-                                    Accepts {market.domain} or supported Amazon shortlinks
+                                    Paste the full product page link
                                   </p>
-                                )}
-                                {mKey === 'US' && (
-                                  <p className="text-[9px] leading-relaxed text-[#6E675C]">For eligible shoppers in the UK, Canada and other supported countries, Amazon OneLink may redirect this US link to their local Amazon store once the country and tracking ID are connected in Associates Central.</p>
                                 )}
                               </div>
                             );

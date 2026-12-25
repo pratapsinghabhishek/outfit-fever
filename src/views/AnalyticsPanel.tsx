@@ -106,8 +106,8 @@ export const AnalyticsPanel: React.FC = () => {
           <div className="flex items-center gap-2 text-[#F36A2E] text-[10px] uppercase tracking-[0.25em] font-bold">
             <Activity className="w-4 h-4" /> Storefront performance
           </div>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#171717]">Views & Amazon Clicks</h2>
-          <p className="text-xs text-[#6B6356]">Anonymous website activity. Amazon orders and commissions are reported separately by Amazon.</p>
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#171717]">Views & Product Clicks</h2>
+          <p className="text-xs text-[#6B6356]">Anonymous website activity.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <label className="sr-only" htmlFor="analytics-period">Analytics date range</label>
@@ -179,7 +179,7 @@ export const AnalyticsPanel: React.FC = () => {
         </div>
         <div className="p-5 bg-white border border-[#DDD3C2] shadow-sm space-y-2">
           <div className="flex items-center justify-between text-[10px] uppercase tracking-wider font-bold text-[#6B6356]">
-            Amazon clicks <MousePointerClick className="w-4 h-4 text-[#F36A2E]" />
+            Product clicks <MousePointerClick className="w-4 h-4 text-[#F36A2E]" />
           </div>
           <div className="font-serif text-3xl font-bold text-[#F36A2E] tabular-nums">{loading ? '—' : number(totals.amazon_clicks)}</div>
           <p className="text-[10px] text-[#807769]">Click-through rate: {ctr}</p>
@@ -191,7 +191,7 @@ export const AnalyticsPanel: React.FC = () => {
           <div className="flex items-center justify-between gap-3">
             <div>
               <h3 className="font-serif text-xl font-bold text-[#171717]">Performance trend</h3>
-              <p className="text-[10px] text-[#807769]">{useMonthly ? 'Monthly totals' : 'Daily totals'} · product views and Amazon clicks</p>
+              <p className="text-[10px] text-[#807769]">{useMonthly ? 'Monthly totals' : 'Daily totals'} · product views and Product clicks</p>
             </div>
             <BarChart3 className="w-5 h-5 text-[#F36A2E]" />
           </div>
@@ -215,7 +215,7 @@ export const AnalyticsPanel: React.FC = () => {
               ))}
               <div className="flex flex-wrap gap-4 pt-2 text-[10px] text-[#6B6356]">
                 <span className="flex items-center gap-1.5"><span className="w-2 h-2 bg-[#171717] rounded-full" /> Product views</span>
-                <span className="flex items-center gap-1.5"><span className="w-2 h-2 bg-[#F36A2E] rounded-full" /> Amazon clicks</span>
+                <span className="flex items-center gap-1.5"><span className="w-2 h-2 bg-[#F36A2E] rounded-full" /> Product clicks</span>
               </div>
             </div>
           )}
@@ -225,7 +225,7 @@ export const AnalyticsPanel: React.FC = () => {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="font-serif text-xl font-bold text-[#171717]">Top products</h3>
-              <p className="text-[10px] text-[#807769]">Ranked by Amazon outbound clicks</p>
+              <p className="text-[10px] text-[#807769]">Ranked by outbound product clicks</p>
             </div>
             <CalendarDays className="w-5 h-5 text-[#F36A2E]" />
           </div>
@@ -249,7 +249,7 @@ export const AnalyticsPanel: React.FC = () => {
 
       <div className="p-4 bg-[#EFE9DF] border border-[#DDD3C2] text-[11px] leading-relaxed text-[#5C5549] space-y-1">
         <p className="font-bold text-[#171717]">How to read these numbers</p>
-        <p>Visitor sessions are approximate browser sessions, not verified unique people. Some visitors may block analytics. Website clicks count the outbound button press; Amazon independently reports clicks, orders, dispatched items and commissions in Associates Central.</p>
+        <p>Visitor sessions are approximate browser sessions, not verified unique people. Some visitors may block analytics. Website clicks count the outbound button press.</p>
         <p>Tracking starts when this analytics release is deployed. Earlier visits and clicks cannot be reconstructed, so no historical numbers are invented.</p>
       </div>
     </div>

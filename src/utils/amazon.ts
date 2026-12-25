@@ -46,7 +46,7 @@ export function validateAmazonUrl(inputUrl: string, expectedMarketplace?: Market
 
   // Affiliate destinations must use HTTPS and must not embed credentials or custom ports.
   if (parsed.protocol !== 'https:') {
-    return { isValid: false, error: 'Amazon affiliate URLs must use HTTPS.' };
+    return { isValid: false, error: 'Product URLs must use HTTPS.' };
   }
   if (parsed.username || parsed.password || parsed.port) {
     return { isValid: false, error: 'URL credentials and custom ports are not allowed.' };
@@ -82,7 +82,7 @@ export function validateAmazonUrl(inputUrl: string, expectedMarketplace?: Market
     return {
       isValid: false,
       hostname,
-      error: 'Short links cannot be verified for this marketplace. Paste a link generated from the matching marketplace Associates account.',
+      error: 'Short links cannot be verified for this region. Paste the full product page link.',
     };
   }
 
